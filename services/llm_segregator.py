@@ -1,8 +1,6 @@
-from openai import OpenAI
 import json
 
-import os
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+from services import llm
 
 CATEGORIES = [
     "claim_forms",
@@ -66,13 +64,7 @@ Text:
 {input_text}
 """
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0
-    )
-
-    content = response.choices[0].message.content.strip()
+    content = llm.chat(prompt).strip()
 
     # 🔥 CLEAN markdown JSON if present
     if content.startswith("```"):

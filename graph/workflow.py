@@ -1,11 +1,8 @@
 from langgraph.graph import StateGraph
 from typing import TypedDict
-from openai import OpenAI
 import json
 
-# 🔑 Use your working key here (for assignment simplicity)
-import os
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+from services import llm
 
 
 # ✅ State Schema
@@ -63,13 +60,8 @@ def id_agent_node(state: GraphState):
     """
 
     try:
-        res = client.chat.completions.create(
-            model="gpt-4o-mini",
-            response_format={"type": "json_object"},
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0
-        )
-        return {"id_data": json.loads(res.choices[0].message.content)}
+        content = llm.chat(prompt, json_mode=True)
+        return {"id_data": json.loads(content)}
     except:
         return {"id_data": {}}
 
@@ -103,13 +95,8 @@ Text:
 """
 
     try:
-        res = client.chat.completions.create(
-            model="gpt-4o-mini",
-            response_format={"type": "json_object"},
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0
-        )
-        return {"discharge_data": json.loads(res.choices[0].message.content)}
+        content = llm.chat(prompt, json_mode=True)
+        return {"discharge_data": json.loads(content)}
     except:
         return {"discharge_data": {}}
 
@@ -140,13 +127,8 @@ Text:
 """
 
     try:
-        res = client.chat.completions.create(
-            model="gpt-4o-mini",
-            response_format={"type": "json_object"},
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0
-        )
-        return {"billing_data": json.loads(res.choices[0].message.content)}
+        content = llm.chat(prompt, json_mode=True)
+        return {"billing_data": json.loads(content)}
     except:
         return {"billing_data": {}}
 
