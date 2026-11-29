@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+xfail_strict = true
+
+[tool.coverage.run]
+source = ["app", "graph", "services"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
