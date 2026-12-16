@@ -27,7 +27,7 @@ def replies(fake_llm, monkeypatch):
     # Keep the API test independent of a local tesseract install.
     monkeypatch.setattr(pdf_loader, "extract_text_from_image", lambda b: "HOSPITAL ID CARD (ocr)")
     fake_llm.responses.update({
-        "segregator": {"claim_forms": [0], "discharge_summary": [1], "itemized_bill": [2], "identity_document": [3]},
+        "segregator": {"categories": ["claim_forms", "discharge_summary", "itemized_bill", "identity_document"]},
         "id": ID_REPLY,
         "discharge": DISCHARGE_REPLY,
         "bill": BILL_REPLY,

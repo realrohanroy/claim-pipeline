@@ -24,6 +24,7 @@ CHARS_PER_TOKEN = 4
 PROMPT = """
 You are a medical document classification system.
 
+Below are {n} pages from a health insurance claim, numbered 1 to {n}.
 Classify EACH page into ONE category:
 
 - claim_forms: an insurance claim or reimbursement form filled in by the insured
@@ -37,24 +38,13 @@ Classify EACH page into ONE category:
 - other: anything else (letters, notices, blank pages, price lists)
 
 Rules:
-- Every page MUST be classified
-- Return ONLY JSON
-- Do NOT skip any page
+- Return exactly {n} categories, one per page, in page order
+- Use only the category names above
 
-Return format:
-{{
-  "claim_forms": [],
-  "cheque_or_bank_details": [],
-  "identity_document": [],
-  "itemized_bill": [],
-  "discharge_summary": [],
-  "prescription": [],
-  "investigation_report": [],
-  "cash_receipt": [],
-  "other": []
-}}
-Return ONLY page numbers as integers (e.g., 0,1,2). Do NOT return "Page 0".
-Text:
+Return ONLY JSON in this format:
+{{"categories": ["<category of page 1>", "<category of page 2>", ...]}}
+
+Pages:
 {input_text}
 """
 
@@ -82,29 +72,36 @@ def _parse(content: str):
 
 
 def _classify_batch(batch: list, token_budget: int) -> dict:
-    """Classify one batch; returns {category: [page numbers]} for pages in this batch only."""
+    """Classify one batch; returns {category: [page numbers]} for pages in this batch only.
+
+    The model returns one category per page in order, and pages are matched
+    by position. Asking it to repeat page numbers was unreliable: it sometimes
+    counted from 1, and those pages were lost.
+    """
+    n = len(batch)
     input_text = "".join(
-        f"\nPage {page['page_number']}:\n{_page_excerpt(page['text'], token_budget)}\n" for page in batch
+        f"\n--- Page {k} of {n} ---\n{_page_excerpt(page['text'], token_budget)}\n"
+        for k, page in enumerate(batch, 1)
     )
-    content = llm.chat(PROMPT.format(input_text=input_text), name="segregator")
+    content = llm.chat(PROMPT.format(n=n, input_text=input_text), json_mode=True, name="segregator")
+    numbers = [page["page_number"] for page in batch]
     try:
         result = _parse(content)
     except json.JSONDecodeError:
-        logger.warning("segregator returned invalid JSON for pages %s", [p["page_number"] for p in batch])
+        logger.warning("segregator returned invalid JSON for pages %s", numbers)
         return {}
-    if not isinstance(result, dict):
+    categories = result.get("categories") if isinstance(result, dict) else None
+    if not isinstance(categories, list) or len(categories) != n:
+        logger.warning("segregator returned %s categories for %d pages %s",
+                       len(categories) if isinstance(categories, list) else "no", n, numbers)
         return {}
 
-    valid = {page["page_number"] for page in batch}
-    seen = set()
     out = {}
-    for category in CATEGORIES:
-        numbers = result.get(category) or []
-        for n in numbers if isinstance(numbers, list) else []:
-            # Keep only page numbers from this batch, each in one category (first wins).
-            if isinstance(n, int) and not isinstance(n, bool) and n in valid and n not in seen:
-                out.setdefault(category, []).append(n)
-                seen.add(n)
+    for number, category in zip(numbers, categories):
+        if category not in CATEGORIES:
+            logger.warning("segregator returned unknown category %r for page %s", category, number)
+            continue  # falls through to "other"
+        out.setdefault(category, []).append(number)
     return out
 
 

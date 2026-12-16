@@ -2,16 +2,14 @@ import json
 
 from evals import run as eval_run
 from graph.workflow import build_graph
+from conftest import positional_reply
 from services import pdf_loader
 
 
 def _oracle(fake_llm, label):
     """Make the fake LLM answer exactly what the label says."""
-    cls = {}
-    for p in label["pages"]:
-        cls.setdefault(p["type"], []).append(p["page"])
     fake_llm.responses.update({
-        "segregator": cls,
+        "segregator": positional_reply([p["type"] for p in label["pages"]]),
         "id": label["expected"]["id"] or {},
         "discharge": label["expected"]["discharge"] or {},
         "bill": label["expected"]["bill"] or {},

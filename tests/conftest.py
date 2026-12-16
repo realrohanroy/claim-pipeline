@@ -115,3 +115,19 @@ def tesseract_available() -> bool:
 requires_tesseract = pytest.mark.skipif(
     not tesseract_available(), reason="tesseract binary not installed"
 )
+
+
+def positional_reply(types: list[str]):
+    """Fake segregator reply: hands out `types` in page order across batches."""
+    import re
+
+    state = {"next": 0}
+
+    def reply(prompt):
+        n = int(re.search(r"numbered 1 to (\d+)", prompt).group(1))
+        out = types[state["next"]: state["next"] + n]
+        state["next"] += n
+        return {"categories": out}
+
+    return reply
+
