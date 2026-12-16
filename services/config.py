@@ -16,6 +16,8 @@ class Settings:
     llm_api_key: str | None
     llm_base_url: str | None
     tesseract_cmd: str | None
+    segregator_batch_pages: int = 8
+    segregator_page_tokens: int = 400
 
 
 def get_settings() -> Settings:
@@ -26,4 +28,7 @@ def get_settings() -> Settings:
         llm_api_key=os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY") or None,
         llm_base_url=os.getenv("LLM_BASE_URL") or None,
         tesseract_cmd=os.getenv("TESSERACT_CMD") or None,
+        # Pages per classification call, and how much of each page the classifier sees.
+        segregator_batch_pages=int(os.getenv("SEGREGATOR_BATCH_PAGES", "8")),
+        segregator_page_tokens=int(os.getenv("SEGREGATOR_PAGE_TOKENS", "400")),
     )

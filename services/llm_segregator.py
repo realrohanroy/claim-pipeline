@@ -1,6 +1,10 @@
 import json
+import logging
 
 from services import llm
+from services.config import get_settings
+
+logger = logging.getLogger(__name__)
 
 CATEGORIES = [
     "claim_forms",
@@ -14,20 +18,10 @@ CATEGORIES = [
     "other"
 ]
 
+# Rough English-text ratio. Good enough for a budget; avoids a tokenizer dependency.
+CHARS_PER_TOKEN = 4
 
-
-
-
-
-def llm_segregator(pages: list) -> dict:
-    classification = {key: [] for key in CATEGORIES}
-
-    # 🔥 Build input (LIMIT to 10 pages to avoid overload)
-    input_text = ""
-    for page in pages[:10]:
-        input_text += f"\nPage {page['page_number']}:\n{page['text'][:800]}\n"
-
-    prompt = f"""
+PROMPT = """
 You are a medical document classification system.
 
 Classify EACH page into ONE category:
@@ -64,35 +58,72 @@ Text:
 {input_text}
 """
 
-    content = llm.chat(prompt, name="segregator").strip()
 
-    # 🔥 CLEAN markdown JSON if present
+def _page_excerpt(text: str, token_budget: int) -> str:
+    """The start of the page, cut at a word boundary within the budget.
+
+    Titles and headers that identify a document type sit at the top of a page.
+    """
+    limit = token_budget * CHARS_PER_TOKEN
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    return cut[: cut.rfind(" ")] if " " in cut else cut
+
+
+def _parse(content: str):
+    content = content.strip()
     if content.startswith("```"):
         content = content.split("```")[1]
         if content.startswith("json"):
             content = content[4:]
         content = content.strip()
+    return json.loads(content)
 
+
+def _classify_batch(batch: list, token_budget: int) -> dict:
+    """Classify one batch; returns {category: [page numbers]} for pages in this batch only."""
+    input_text = "".join(
+        f"\nPage {page['page_number']}:\n{_page_excerpt(page['text'], token_budget)}\n" for page in batch
+    )
+    content = llm.chat(PROMPT.format(input_text=input_text), name="segregator")
     try:
-        result = json.loads(content)
-    except:
-        return classification
+        result = _parse(content)
+    except json.JSONDecodeError:
+        logger.warning("segregator returned invalid JSON for pages %s", [p["page_number"] for p in batch])
+        return {}
+    if not isinstance(result, dict):
+        return {}
 
-    # 🔥 Direct assignment (correct logic)
+    valid = {page["page_number"] for page in batch}
+    seen = set()
+    out = {}
     for category in CATEGORIES:
-        if category in result:
-            classification[category] = result[category]
+        numbers = result.get(category) or []
+        for n in numbers if isinstance(numbers, list) else []:
+            # Keep only page numbers from this batch, each in one category (first wins).
+            if isinstance(n, int) and not isinstance(n, bool) and n in valid and n not in seen:
+                out.setdefault(category, []).append(n)
+                seen.add(n)
+    return out
 
-    # 🔥 Ensure no page is missed
-    all_pages = {page["page_number"] for page in pages}
-    classified_pages = set()
 
-    for pages_list in classification.values():
-        classified_pages.update(pages_list)
+def llm_segregator(pages: list) -> dict:
+    """Classify every page, in batches, into one of CATEGORIES.
 
-    missing_pages = all_pages - classified_pages
+    Pages the model skips, or pages from a batch whose reply cannot be parsed,
+    go to "other" so no page silently disappears.
+    """
+    settings = get_settings()
+    classification = {key: [] for key in CATEGORIES}
+    size = max(1, settings.segregator_batch_pages)
 
-    if missing_pages:
-        classification["other"].extend(list(missing_pages))
+    for start in range(0, len(pages), size):
+        batch_result = _classify_batch(pages[start:start + size], settings.segregator_page_tokens)
+        for category, numbers in batch_result.items():
+            classification[category].extend(numbers)
 
+    classified = {n for numbers in classification.values() for n in numbers}
+    missing = [page["page_number"] for page in pages if page["page_number"] not in classified]
+    classification["other"].extend(missing)
     return classification

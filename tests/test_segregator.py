@@ -36,38 +36,52 @@ def test_unknown_categories_are_ignored(fake_llm):
     assert result["other"] == [1]
 
 
-def test_invalid_json_returns_empty_classification(fake_llm):
+def test_invalid_json_sends_batch_pages_to_other(fake_llm):
     fake_llm.responses["segregator"] = "not json at all"
     result = llm_segregator(_pages(2))
-    # Current behaviour: every list is empty, so the pages vanish from the output.
-    assert all(v == [] for v in result.values())
+    assert result["other"] == [0, 1]  # no page disappears
+    assert sum(len(v) for v in result.values()) == 2
 
 
-def test_prompt_truncates_each_page_to_800_chars(fake_llm):
-    page = {"page_number": 0, "text": "A" * 800 + "B" * 50}
+def test_page_numbers_outside_batch_or_duplicated_are_dropped(fake_llm):
+    fake_llm.responses["segregator"] = {"claim_forms": [0, 0, "1", 99, True], "itemized_bill": [0, 1]}
+    result = llm_segregator(_pages(2))
+    assert result["claim_forms"] == [0]
+    assert result["itemized_bill"] == [1]
+    assert result["other"] == []
+
+
+def test_each_page_gets_a_token_budget(fake_llm, monkeypatch):
+    monkeypatch.setenv("SEGREGATOR_PAGE_TOKENS", "10")  # 40 characters
+    page = {"page_number": 0, "text": "TITLE " + "word " * 20 + "TAIL"}
     llm_segregator([page])
     prompt = fake_llm.calls[0]["prompt"]
-    assert "A" * 800 in prompt
-    assert "B" not in prompt
+    assert "TITLE" in prompt and "TAIL" not in prompt
+    excerpt = prompt.split("Page 0:\n")[1].split("\n")[0]
+    assert len(excerpt) <= 40 and not excerpt.endswith("wor")  # cut on a word boundary
 
 
-def test_only_first_10_pages_reach_the_model(fake_llm):
-    """Documents the current limit: pages 10+ are never shown to the model."""
-    fake_llm.responses["segregator"] = {"itemized_bill": list(range(10))}
-    result = llm_segregator(_pages(12))
-    prompt = fake_llm.calls[0]["prompt"]
-    assert "Page 9:" in prompt
-    assert "Page 10:" not in prompt
-    assert sorted(result["other"]) == [10, 11]
-
-
-@pytest.mark.xfail(reason="Known gap, fixed in Phase 2: pages after the 10th are never classified")
-def test_long_documents_are_fully_classified(fake_llm):
+def test_long_documents_are_classified_in_batches(fake_llm, monkeypatch):
+    monkeypatch.setenv("SEGREGATOR_BATCH_PAGES", "5")
     fake_llm.responses["segregator"] = lambda prompt: {
         "itemized_bill": [i for i in range(12) if f"Page {i}:" in prompt]
     }
     result = llm_segregator(_pages(12))
+    batches = fake_llm.calls_for("segregator")
+    assert len(batches) == 3
+    assert "Page 4:" in batches[0]["prompt"] and "Page 5:" not in batches[0]["prompt"]
     assert sorted(result["itemized_bill"]) == list(range(12))
+    assert result["other"] == []
+
+
+def test_one_bad_batch_does_not_lose_the_others(fake_llm, monkeypatch):
+    monkeypatch.setenv("SEGREGATOR_BATCH_PAGES", "2")
+    fake_llm.responses["segregator"] = lambda prompt: "oops" if "Page 2:" in prompt else {
+        "prescription": [i for i in range(4) if f"Page {i}:" in prompt]
+    }
+    result = llm_segregator(_pages(4))
+    assert result["prescription"] == [0, 1]
+    assert result["other"] == [2, 3]
 
 
 def test_api_error_propagates(fake_llm):
