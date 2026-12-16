@@ -1,0 +1,26 @@
+{
+  "id": "h001",
+  "split": "holdout",
+  "label_version": 1,
+  "description": "claim_forms",
+  "tags": [
+    "normal"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Neel Penhallow",
+      "date_of_birth": "1966-01-26",
+      "policy_number": "TST-466794-E"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

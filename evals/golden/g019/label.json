@@ -1,0 +1,27 @@
+{
+  "id": "g019",
+  "split": "golden",
+  "label_version": 1,
+  "description": "identity_document, 1 page(s), hard case: blurry",
+  "tags": [
+    "hard",
+    "blurry"
+  ],
+  "smoke": true,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "blurry"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Kabir Larkmoor",
+      "date_of_birth": "1984-02-04",
+      "policy_number": null
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

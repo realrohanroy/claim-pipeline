@@ -1,0 +1,27 @@
+{
+  "id": "h014",
+  "split": "holdout",
+  "label_version": 1,
+  "description": "identity_document, 1 page(s), hard case: missing",
+  "tags": [
+    "hard",
+    "missing"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Anika Dellacourt",
+      "date_of_birth": null,
+      "policy_number": null
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "g066",
+  "split": "golden",
+  "label_version": 1,
+  "description": "claim bundle, 11 pages",
+  "tags": [
+    "bundle",
+    "over_10_pages"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "identity_document",
+      "scanned": "no"
+    },
+    {
+      "page": 2,
+      "type": "discharge_summary",
+      "scanned": "no"
+    },
+    {
+      "page": 3,
+      "type": "discharge_summary",
+      "scanned": "no"
+    },
+    {
+      "page": 4,
+      "type": "itemized_bill",
+      "scanned": "no"
+    },
+    {
+      "page": 5,
+      "type": "itemized_bill",
+      "scanned": "no"
+    },
+    {
+      "page": 6,
+      "type": "cash_receipt",
+      "scanned": "no"
+    },
+    {
+      "page": 7,
+      "type": "prescription",
+      "scanned": "no"
+    },
+    {
+      "page": 8,
+      "type": "investigation_report",
+      "scanned": "no"
+    },
+    {
+      "page": 9,
+      "type": "cheque_or_bank_details",
+      "scanned": "no"
+    },
+    {
+      "page": 10,
+      "type": "other",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Ira Ashgrove",
+      "date_of_birth": "1950-01-08",
+      "policy_number": "TST-177639-C"
+    },
+    "discharge": {
+      "diagnosis": "Acute appendicitis",
+      "admission_date": "2026-04-11",
+      "discharge_date": "2026-04-16",
+      "physician_name": "Dr. Arjun Penhallow"
+    },
+    "bill": {
+      "items": [
+        {
+          "name": "Pharmacy",
+          "amount": 1350.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 3200.0
+        },
+        {
+          "name": "IV fluids",
+          "amount": 900.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 1950.0
+        },
+        {
+          "name": "Anaesthesia charges",
+          "amount": 7950.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 850.0
+        },
+        {
+          "name": "Nursing charges",
+          "amount": 3000.0
+        }
+      ],
+      "total_amount": 19200.0
+    }
+  }
+}

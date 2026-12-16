@@ -1,0 +1,23 @@
+{
+  "id": "g047",
+  "split": "golden",
+  "label_version": 1,
+  "description": "investigation_report, 1 page(s), hard case: blurry",
+  "tags": [
+    "hard",
+    "blurry"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "investigation_report",
+      "scanned": "blurry"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": null
+  }
+}

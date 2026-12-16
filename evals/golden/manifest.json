@@ -1,0 +1,581 @@
+[
+  {
+    "id": "g001",
+    "description": "claim_forms, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g002",
+    "description": "claim_forms, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g003",
+    "description": "claim_forms, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g004",
+    "description": "claim_forms, 1 page(s), hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g005",
+    "description": "claim_forms, 1 page(s), hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g006",
+    "description": "claim_forms, 1 page(s), hard case: mixed",
+    "tags": [
+      "hard",
+      "mixed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g007",
+    "description": "claim_forms, 1 page(s), hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g008",
+    "description": "cheque_or_bank_details, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g009",
+    "description": "cheque_or_bank_details, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g010",
+    "description": "cheque_or_bank_details, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g011",
+    "description": "cheque_or_bank_details, 1 page(s), hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g012",
+    "description": "cheque_or_bank_details, 1 page(s), hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g013",
+    "description": "cheque_or_bank_details, 1 page(s), hard case: missing",
+    "tags": [
+      "hard",
+      "missing"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g014",
+    "description": "cheque_or_bank_details, 1 page(s), hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g015",
+    "description": "identity_document, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g016",
+    "description": "identity_document, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g017",
+    "description": "identity_document, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g018",
+    "description": "identity_document, 1 page(s), hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g019",
+    "description": "identity_document, 1 page(s), hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g020",
+    "description": "identity_document, 1 page(s), hard case: mixed",
+    "tags": [
+      "hard",
+      "mixed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g021",
+    "description": "identity_document, 1 page(s), hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g022",
+    "description": "itemized_bill, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g023",
+    "description": "itemized_bill, 2 page(s)",
+    "tags": [
+      "normal",
+      "multi_page"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g024",
+    "description": "itemized_bill, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g025",
+    "description": "itemized_bill, 1 page(s), hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g026",
+    "description": "itemized_bill, 1 page(s), hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g027",
+    "description": "itemized_bill, 1 page(s), hard case: missing",
+    "tags": [
+      "hard",
+      "missing"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g028",
+    "description": "itemized_bill, 1 page(s), hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g029",
+    "description": "discharge_summary, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g030",
+    "description": "discharge_summary, 2 page(s)",
+    "tags": [
+      "normal",
+      "multi_page"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g031",
+    "description": "discharge_summary, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g032",
+    "description": "discharge_summary, 1 page(s), hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g033",
+    "description": "discharge_summary, 1 page(s), hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g034",
+    "description": "discharge_summary, 1 page(s), hard case: mixed",
+    "tags": [
+      "hard",
+      "mixed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g035",
+    "description": "discharge_summary, 1 page(s), hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g036",
+    "description": "prescription, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g037",
+    "description": "prescription, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g038",
+    "description": "prescription, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g039",
+    "description": "prescription, 1 page(s), hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g040",
+    "description": "prescription, 1 page(s), hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g041",
+    "description": "prescription, 1 page(s), hard case: mixed",
+    "tags": [
+      "hard",
+      "mixed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g042",
+    "description": "prescription, 1 page(s), hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g043",
+    "description": "investigation_report, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g044",
+    "description": "investigation_report, 2 page(s)",
+    "tags": [
+      "normal",
+      "multi_page"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g045",
+    "description": "investigation_report, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g046",
+    "description": "investigation_report, 1 page(s), hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g047",
+    "description": "investigation_report, 1 page(s), hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g048",
+    "description": "investigation_report, 1 page(s), hard case: missing",
+    "tags": [
+      "hard",
+      "missing"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g049",
+    "description": "investigation_report, 1 page(s), hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g050",
+    "description": "cash_receipt, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g051",
+    "description": "cash_receipt, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g052",
+    "description": "cash_receipt, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g053",
+    "description": "cash_receipt, 1 page(s), hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g054",
+    "description": "cash_receipt, 1 page(s), hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g055",
+    "description": "cash_receipt, 1 page(s), hard case: mixed",
+    "tags": [
+      "hard",
+      "mixed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g056",
+    "description": "cash_receipt, 1 page(s), hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g057",
+    "description": "other, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g058",
+    "description": "other, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g059",
+    "description": "other, 1 page(s)",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g060",
+    "description": "other, 1 page(s), hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g061",
+    "description": "other, 1 page(s), hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g062",
+    "description": "other, 1 page(s), hard case: blank",
+    "tags": [
+      "hard",
+      "blank"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g063",
+    "description": "other, 1 page(s), hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g064",
+    "description": "claim bundle, 9 pages",
+    "tags": [
+      "bundle"
+    ],
+    "smoke": true
+  },
+  {
+    "id": "g065",
+    "description": "claim bundle, 10 pages",
+    "tags": [
+      "bundle",
+      "scanned_pages"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g066",
+    "description": "claim bundle, 11 pages",
+    "tags": [
+      "bundle",
+      "over_10_pages"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "g067",
+    "description": "claim bundle, 14 pages",
+    "tags": [
+      "bundle",
+      "scanned_pages",
+      "over_10_pages"
+    ],
+    "smoke": true
+  }
+]

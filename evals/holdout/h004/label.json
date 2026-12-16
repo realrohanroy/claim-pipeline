@@ -1,0 +1,46 @@
+{
+  "id": "h004",
+  "split": "holdout",
+  "label_version": 1,
+  "description": "itemized_bill",
+  "tags": [
+    "normal"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "IV fluids",
+          "amount": 900.0
+        },
+        {
+          "name": "Doctor consultation",
+          "amount": 650.0
+        },
+        {
+          "name": "Surgical consumables",
+          "amount": 8100.0
+        },
+        {
+          "name": "Nursing charges",
+          "amount": 3000.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 2400.0
+        }
+      ],
+      "total_amount": 15050.0
+    }
+  }
+}

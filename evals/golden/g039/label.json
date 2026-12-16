@@ -1,0 +1,23 @@
+{
+  "id": "g039",
+  "split": "golden",
+  "label_version": 1,
+  "description": "prescription, 1 page(s), hard case: scan_clean",
+  "tags": [
+    "hard",
+    "scan_clean"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "prescription",
+      "scanned": "clean"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": null
+  }
+}

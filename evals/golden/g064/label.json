@@ -1,0 +1,103 @@
+{
+  "id": "g064",
+  "split": "golden",
+  "label_version": 1,
+  "description": "claim bundle, 9 pages",
+  "tags": [
+    "bundle"
+  ],
+  "smoke": true,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "identity_document",
+      "scanned": "no"
+    },
+    {
+      "page": 2,
+      "type": "discharge_summary",
+      "scanned": "no"
+    },
+    {
+      "page": 3,
+      "type": "itemized_bill",
+      "scanned": "no"
+    },
+    {
+      "page": 4,
+      "type": "cash_receipt",
+      "scanned": "no"
+    },
+    {
+      "page": 5,
+      "type": "prescription",
+      "scanned": "no"
+    },
+    {
+      "page": 6,
+      "type": "investigation_report",
+      "scanned": "no"
+    },
+    {
+      "page": 7,
+      "type": "cheque_or_bank_details",
+      "scanned": "no"
+    },
+    {
+      "page": 8,
+      "type": "other",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Leela Oakhaven",
+      "date_of_birth": "1989-10-24",
+      "policy_number": "TST-601088-H"
+    },
+    "discharge": {
+      "diagnosis": "Dengue fever",
+      "admission_date": "2026-10-15",
+      "discharge_date": "2026-10-19",
+      "physician_name": "Dr. Dev Brackenridge"
+    },
+    "bill": {
+      "items": [
+        {
+          "name": "Blood transfusion charges",
+          "amount": 2500.0
+        },
+        {
+          "name": "X-ray chest PA view",
+          "amount": 1650.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 2200.0
+        },
+        {
+          "name": "Anaesthesia charges",
+          "amount": 5650.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 1400.0
+        },
+        {
+          "name": "ECG",
+          "amount": 700.0
+        },
+        {
+          "name": "Dietician consultation",
+          "amount": 900.0
+        }
+      ],
+      "total_amount": 15000.0
+    }
+  }
+}

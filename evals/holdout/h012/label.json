@@ -1,0 +1,27 @@
+{
+  "id": "h012",
+  "split": "holdout",
+  "label_version": 1,
+  "description": "claim_forms, 1 page(s), hard case: missing",
+  "tags": [
+    "hard",
+    "missing"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Riya Ashgrove",
+      "date_of_birth": null,
+      "policy_number": "TST-391322-C"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

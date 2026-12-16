@@ -1,0 +1,32 @@
+{
+  "id": "g034",
+  "split": "golden",
+  "label_version": 1,
+  "description": "discharge_summary, 1 page(s), hard case: mixed",
+  "tags": [
+    "hard",
+    "mixed"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Kavya Vesperline",
+      "date_of_birth": "2003-07-25",
+      "policy_number": "TST-528936-B"
+    },
+    "discharge": {
+      "diagnosis": "Acute appendicitis",
+      "admission_date": "2026-08-21",
+      "discharge_date": "2026-08-27",
+      "physician_name": "Dr. Sana Oakhaven"
+    },
+    "bill": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "g033",
+  "split": "golden",
+  "label_version": 1,
+  "description": "discharge_summary, 1 page(s), hard case: blurry",
+  "tags": [
+    "hard",
+    "blurry"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "blurry"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Ira Wrenfield",
+      "date_of_birth": null,
+      "policy_number": null
+    },
+    "discharge": {
+      "diagnosis": "Acute gastroenteritis with dehydration",
+      "admission_date": "2026-05-04",
+      "discharge_date": "2026-05-05",
+      "physician_name": "Dr. Tara Wrenfield"
+    },
+    "bill": null
+  }
+}

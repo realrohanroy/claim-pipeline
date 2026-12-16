@@ -1,0 +1,55 @@
+{
+  "id": "g027",
+  "split": "golden",
+  "label_version": 1,
+  "description": "itemized_bill, 1 page(s), hard case: missing",
+  "tags": [
+    "hard",
+    "missing"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Room charges (general ward)",
+          "amount": 7750.0
+        },
+        {
+          "name": "Anaesthesia charges",
+          "amount": 4300.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 1300.0
+        },
+        {
+          "name": "Operation theatre charges",
+          "amount": 37500.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 1900.0
+        },
+        {
+          "name": "IV fluids",
+          "amount": 700.0
+        },
+        {
+          "name": "Ambulance charges",
+          "amount": 7050.0
+        }
+      ],
+      "total_amount": 60500.0
+    }
+  }
+}

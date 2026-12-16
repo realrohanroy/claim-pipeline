@@ -1,0 +1,32 @@
+{
+  "id": "h011",
+  "split": "holdout",
+  "label_version": 1,
+  "description": "discharge_summary, 1 page(s), hard case: mixed",
+  "tags": [
+    "hard",
+    "mixed"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Sana Quillfeather",
+      "date_of_birth": "1960-05-07",
+      "policy_number": null
+    },
+    "discharge": {
+      "diagnosis": "Acute bronchitis",
+      "admission_date": "2026-04-25",
+      "discharge_date": "2026-04-28",
+      "physician_name": "Dr. Farhan Vesperline"
+    },
+    "bill": null
+  }
+}

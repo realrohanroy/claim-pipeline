@@ -1,0 +1,43 @@
+{
+  "id": "g028",
+  "split": "golden",
+  "label_version": 1,
+  "description": "itemized_bill, 1 page(s), hard case: lookalike",
+  "tags": [
+    "hard",
+    "lookalike"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "ECG",
+          "amount": 1200.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 7650.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 550.0
+        },
+        {
+          "name": "X-ray chest PA view",
+          "amount": 650.0
+        }
+      ],
+      "total_amount": 10050.0
+    }
+  }
+}

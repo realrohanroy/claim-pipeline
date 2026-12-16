@@ -1,0 +1,27 @@
+{
+  "id": "g021",
+  "split": "golden",
+  "label_version": 1,
+  "description": "identity_document, 1 page(s), hard case: lookalike",
+  "tags": [
+    "hard",
+    "lookalike"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Ira Corvane",
+      "date_of_birth": "1961-02-21",
+      "policy_number": "TST-606564-D"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

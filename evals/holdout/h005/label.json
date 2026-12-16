@@ -1,0 +1,32 @@
+{
+  "id": "h005",
+  "split": "holdout",
+  "label_version": 1,
+  "description": "discharge_summary, hard case: scan_clean",
+  "tags": [
+    "hard",
+    "scan_clean"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "clean"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Farhan Vesperline",
+      "date_of_birth": null,
+      "policy_number": null
+    },
+    "discharge": {
+      "diagnosis": "Cellulitis of right leg",
+      "admission_date": "2026-04-25",
+      "discharge_date": "2026-05-03",
+      "physician_name": "Dr. Omar Vesperline"
+    },
+    "bill": null
+  }
+}
