@@ -60,7 +60,7 @@ def id_agent_node(state: GraphState):
     """
 
     try:
-        content = llm.chat(prompt, json_mode=True)
+        content = llm.chat(prompt, json_mode=True, name="id_agent")
         return {"id_data": json.loads(content)}
     except:
         return {"id_data": {}}
@@ -95,7 +95,7 @@ Text:
 """
 
     try:
-        content = llm.chat(prompt, json_mode=True)
+        content = llm.chat(prompt, json_mode=True, name="discharge_agent")
         return {"discharge_data": json.loads(content)}
     except:
         return {"discharge_data": {}}
@@ -127,7 +127,7 @@ Text:
 """
 
     try:
-        content = llm.chat(prompt, json_mode=True)
+        content = llm.chat(prompt, json_mode=True, name="bill_agent")
         return {"billing_data": json.loads(content)}
     except:
         return {"billing_data": {}}

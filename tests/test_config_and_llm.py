@@ -67,3 +67,22 @@ def test_chat_uses_configured_model(fake_llm, monkeypatch):
 def test_chat_without_json_mode(fake_llm):
     llm.chat("medical document classification system")
     assert "response_format" not in fake_llm.calls[0]["kwargs"]
+
+
+def test_track_usage_records_each_call(fake_llm):
+    import pytest
+
+    fake_llm.responses["id"] = '{"a": 1}'
+    fake_llm.responses["bill"] = RuntimeError("boom")
+    with llm.track_usage() as usage:
+        llm.chat("Extract patient identity details " + "x" * 40, json_mode=True, name="id_agent")
+        with pytest.raises(RuntimeError):
+            llm.chat("medical billing extraction system", name="bill_agent")
+    llm.chat("Extract patient identity details")  # outside the block: not recorded
+
+    assert [c.name for c in usage.calls] == ["id_agent", "bill_agent"]
+    ok, failed = usage.calls
+    assert ok.prompt_tokens > 0 and ok.completion_tokens == len('{"a": 1}') // 4
+    assert ok.error is None and ok.latency_s >= 0
+    assert failed.error == "RuntimeError" and failed.prompt_tokens is None
+    assert usage.prompt_tokens == ok.prompt_tokens

@@ -59,7 +59,9 @@ class FakeLLM:
         if isinstance(reply, dict):
             reply = json.dumps(reply)
         message = types.SimpleNamespace(content=reply)
-        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=message)])
+        # Deterministic fake token counts so usage tracking can be asserted.
+        usage = types.SimpleNamespace(prompt_tokens=len(prompt) // 4, completion_tokens=len(reply) // 4)
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=message)], usage=usage)
 
     def calls_for(self, agent: str) -> list[dict]:
         return [c for c in self.calls if c["agent"] == agent]

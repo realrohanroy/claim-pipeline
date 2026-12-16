@@ -64,7 +64,7 @@ Text:
 {input_text}
 """
 
-    content = llm.chat(prompt).strip()
+    content = llm.chat(prompt, name="segregator").strip()
 
     # 🔥 CLEAN markdown JSON if present
     if content.startswith("```"):
