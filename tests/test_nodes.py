@@ -65,6 +65,23 @@ def test_node_skips_llm_without_relevant_pages(fake_llm, node, agent, key, reply
 
 
 @node_cases
+def test_node_labels_each_page_with_its_type(fake_llm, node, agent, key, reply, included, excluded):
+    node(STATE)
+    prompt = fake_llm.calls_for(agent)[0]["prompt"]
+    for number, doc_type in ((0, "claim_forms"), (1, "identity_document"),
+                             (2, "discharge_summary"), (3, "itemized_bill")):
+        if PAGES[number]["text"] in prompt:
+            assert f"--- Page {number} ({doc_type}) ---\n{PAGES[number]['text']}" in prompt
+
+
+@node_cases
+def test_node_ignores_blank_pages(fake_llm, node, agent, key, reply, included, excluded):
+    blank = [dict(p, text="   ") for p in PAGES]
+    assert node({"pages": blank, "classification": CLASSIFICATION}) == {key: {}}
+    assert fake_llm.calls == []
+
+
+@node_cases
 def test_node_truncates_each_page_to_1500_chars(fake_llm, node, agent, key, reply, included, excluded):
     long_pages = [dict(p, text=p["text"] + " " + "x" * 1600 + "TAIL") for p in PAGES]
     node({"pages": long_pages, "classification": CLASSIFICATION})
@@ -90,3 +107,18 @@ def test_aggregator_maps_agent_outputs():
 
 def test_aggregator_handles_missing_agents():
     assert aggregator_node({}) == {"id": None, "discharge_summary": None, "itemized_bill": None}
+
+
+def test_id_prompt_rules_out_hospital_numbers_and_allows_null(fake_llm):
+    """h011: an IP no. on a discharge summary was returned as the policy number."""
+    id_agent_node(STATE)
+    prompt = fake_llm.calls_for("id")[0]["prompt"]
+    assert "IP no." in prompt and "NOT" in prompt
+    assert "null" in prompt and "DO NOT return null" not in prompt
+
+
+def test_bill_prompt_forbids_computed_totals(fake_llm):
+    """g063: a tariff card routed here came back with a total that was never printed."""
+    bill_agent_node(STATE)
+    prompt = fake_llm.calls_for("bill")[0]["prompt"]
+    assert "Do not compute a total" in prompt and "tariff" in prompt
