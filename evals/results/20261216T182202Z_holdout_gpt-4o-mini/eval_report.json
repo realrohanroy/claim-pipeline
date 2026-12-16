@@ -1,0 +1,2254 @@
+{
+  "meta": {
+    "split": "holdout",
+    "model": "gpt-4o-mini",
+    "started_at": "2026-12-16T18:22:02Z",
+    "git_commit": "c656712",
+    "documents": 15,
+    "label_version": 2,
+    "limit": null
+  },
+  "headline": {
+    "routing_page_accuracy": 1.0,
+    "id_f1": 1.0,
+    "discharge_f1": 1.0,
+    "bill_f1": 1.0,
+    "schema_validity": 1.0
+  },
+  "metrics": {
+    "routing": {
+      "page_accuracy": 1.0,
+      "pages_correct": 28,
+      "pages_total": 28,
+      "documents_fully_correct": 15,
+      "documents_total": 15,
+      "per_class": {
+        "claim_forms": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "cheque_or_bank_details": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        },
+        "identity_document": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3
+        },
+        "itemized_bill": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "support": 5
+        },
+        "discharge_summary": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "support": 4
+        },
+        "prescription": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        },
+        "investigation_report": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "support": 5
+        },
+        "cash_receipt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        },
+        "other": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "claim_forms": {
+          "claim_forms": 3
+        },
+        "cheque_or_bank_details": {
+          "cheque_or_bank_details": 2
+        },
+        "identity_document": {
+          "identity_document": 3
+        },
+        "itemized_bill": {
+          "itemized_bill": 5
+        },
+        "discharge_summary": {
+          "discharge_summary": 4
+        },
+        "prescription": {
+          "prescription": 2
+        },
+        "investigation_report": {
+          "investigation_report": 5
+        },
+        "cash_receipt": {
+          "cash_receipt": 2
+        },
+        "other": {
+          "other": 2
+        }
+      }
+    },
+    "fields": {
+      "agents": {
+        "id": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "per_field": {
+            "patient_name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 7,
+              "fp": 0,
+              "fn": 0
+            },
+            "date_of_birth": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "policy_number": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "discharge": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "per_field": {
+            "diagnosis": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "admission_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "discharge_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "physician_name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "diagnosis_fuzzy_match": {
+            "match": 3,
+            "total": 3
+          }
+        },
+        "bill": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 28,
+          "fp": 0,
+          "fn": 0,
+          "per_field": {
+            "total_amount": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "line_items": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 25,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        }
+      },
+      "macro_f1": 1.0,
+      "documents_exact_match": 15,
+      "documents_total": 15,
+      "exact_match_rate": 1.0
+    },
+    "schema": {
+      "validity": 1.0,
+      "valid": 13,
+      "final_validity": 1.0,
+      "valid_after_retries": 13,
+      "total": 13,
+      "retries": 0,
+      "per_agent": {
+        "id": {
+          "runs": 7,
+          "valid_first_try": 7,
+          "valid_after_retries": 7,
+          "call_error": 0
+        },
+        "discharge": {
+          "runs": 3,
+          "valid_first_try": 3,
+          "valid_after_retries": 3,
+          "call_error": 0
+        },
+        "bill": {
+          "runs": 3,
+          "valid_first_try": 3,
+          "valid_after_retries": 3,
+          "call_error": 0
+        }
+      }
+    },
+    "review": {
+      "fields_judged": 36,
+      "wrong_fields": 0,
+      "flagged_fields": 0,
+      "wrong_and_flagged": 0,
+      "catch_rate": null,
+      "review_rate": 0.0,
+      "flag_precision": null,
+      "flag_reasons": {},
+      "confidence_threshold": 0.9,
+      "confidence_buckets": {
+        "high": {
+          "fields": 30,
+          "wrong": 0
+        },
+        "low": {}
+      },
+      "checks": {
+        "bill_items_sum_to_total:pass": 3,
+        "bill_items_sum_to_total:skipped": 12,
+        "bill_line_qty_times_rate:pass": 3,
+        "birth_before_admission:pass": 4,
+        "birth_before_admission:skipped": 11,
+        "discharge_not_before_admission:pass": 3,
+        "discharge_not_before_admission:skipped": 12
+      }
+    },
+    "stress": null,
+    "runtime": {
+      "job_success_rate": 1.0,
+      "jobs_ok": 15,
+      "jobs_total": 15,
+      "latency_p50_s": 1.9997605999815278,
+      "latency_p95_s": 8.810504369996488,
+      "prompt_tokens_per_doc": 763.4,
+      "completion_tokens_per_doc": 110.66666666666667,
+      "cost_per_doc_usd": null,
+      "cost_note": "No verified price for this model in evals/pricing.json, so cost is not reported."
+    }
+  },
+  "documents": [
+    {
+      "id": "h001",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Neel Penhallow",
+          "date_of_birth": "26 Jan 1966",
+          "policy_number": "TST-466794-E"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "pass",
+            "fields": [
+              "id.date_of_birth"
+            ],
+            "detail": "born 1966-01-26"
+          }
+        ],
+        "confidence": {
+          "id.patient_name": 1.0,
+          "id.date_of_birth": 1.0,
+          "id.policy_number": 1.0
+        }
+      },
+      "agent_meta": {
+        "id": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "patient_name": 1.0,
+            "date_of_birth": 1.0,
+            "policy_number": 1.0
+          }
+        },
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.8646635000477545,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 357,
+          "completion_tokens": 8,
+          "latency_s": 1.447,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 267,
+          "completion_tokens": 39,
+          "latency_s": 1.396,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 624,
+      "completion_tokens": 47,
+      "cost_usd": null
+    },
+    {
+      "id": "h002",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cheque_or_bank_details"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {}
+      },
+      "agent_meta": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [
+          0
+        ],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.2855667999829166,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 292,
+          "completion_tokens": 11,
+          "latency_s": 0.857,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 292,
+      "completion_tokens": 11,
+      "cost_usd": null
+    },
+    {
+      "id": "h003",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "identity_document"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Leela Corvane",
+          "date_of_birth": "06/11/1990",
+          "policy_number": "TST-209615-C"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "pass",
+            "fields": [
+              "id.date_of_birth"
+            ],
+            "detail": "born 1990-11-06"
+          }
+        ],
+        "confidence": {
+          "id.patient_name": 1.0,
+          "id.date_of_birth": 1.0,
+          "id.policy_number": 1.0
+        }
+      },
+      "agent_meta": {
+        "id": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "patient_name": 1.0,
+            "date_of_birth": 1.0,
+            "policy_number": 1.0
+          }
+        },
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [
+          0
+        ],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.061353400000371,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 329,
+          "completion_tokens": 8,
+          "latency_s": 0.767,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 239,
+          "completion_tokens": 41,
+          "latency_s": 1.286,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 568,
+      "completion_tokens": 49,
+      "cost_usd": null
+    },
+    {
+      "id": "h004",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {
+          "items": [
+            {
+              "name": "IV fluids",
+              "qty": 2.0,
+              "rate": 450.0,
+              "amount": 900.0
+            },
+            {
+              "name": "Doctor consultation",
+              "qty": 1.0,
+              "rate": 650.0,
+              "amount": 650.0
+            },
+            {
+              "name": "Surgical consumables",
+              "qty": 2.0,
+              "rate": 4050.0,
+              "amount": 8100.0
+            },
+            {
+              "name": "Nursing charges",
+              "qty": 6.0,
+              "rate": 500.0,
+              "amount": 3000.0
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": 3.0,
+              "rate": 800.0,
+              "amount": 2400.0
+            }
+          ],
+          "total_amount": 15050.0
+        }
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": "ok"
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "pass",
+            "fields": [
+              "itemized_bill.total_amount"
+            ],
+            "detail": "items sum to 15050.00, total is 15050.00"
+          },
+          {
+            "name": "bill_line_qty_times_rate",
+            "status": "pass",
+            "fields": [],
+            "detail": ""
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {
+          "itemized_bill.items[0].name": 1.0,
+          "itemized_bill.items[0].qty": 1.0,
+          "itemized_bill.items[0].rate": 0.9992,
+          "itemized_bill.items[0].amount": 1.0,
+          "itemized_bill.items[0]": 0.9999,
+          "itemized_bill.items[1].name": 1.0,
+          "itemized_bill.items[1].qty": 1.0,
+          "itemized_bill.items[1].rate": 1.0,
+          "itemized_bill.items[1].amount": 1.0,
+          "itemized_bill.items[1]": 1.0,
+          "itemized_bill.items[2].name": 1.0,
+          "itemized_bill.items[2].qty": 1.0,
+          "itemized_bill.items[2].rate": 1.0,
+          "itemized_bill.items[2].amount": 1.0,
+          "itemized_bill.items[2]": 1.0,
+          "itemized_bill.items[3].name": 1.0,
+          "itemized_bill.items[3].qty": 1.0,
+          "itemized_bill.items[3].rate": 1.0,
+          "itemized_bill.items[3].amount": 1.0,
+          "itemized_bill.items[3]": 1.0,
+          "itemized_bill.items[4].name": 1.0,
+          "itemized_bill.items[4].qty": 1.0,
+          "itemized_bill.items[4].rate": 1.0,
+          "itemized_bill.items[4].amount": 1.0,
+          "itemized_bill.items[4]": 1.0,
+          "itemized_bill.items": 1.0,
+          "itemized_bill.total_amount": 1.0
+        }
+      },
+      "agent_meta": {
+        "id": null,
+        "discharge": null,
+        "bill": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "items[0].name": 1.0,
+            "items[0].qty": 1.0,
+            "items[0].rate": 0.9992,
+            "items[0].amount": 1.0,
+            "items[0]": 0.9999,
+            "items[1].name": 1.0,
+            "items[1].qty": 1.0,
+            "items[1].rate": 1.0,
+            "items[1].amount": 1.0,
+            "items[1]": 1.0,
+            "items[2].name": 1.0,
+            "items[2].qty": 1.0,
+            "items[2].rate": 1.0,
+            "items[2].amount": 1.0,
+            "items[2]": 1.0,
+            "items[3].name": 1.0,
+            "items[3].qty": 1.0,
+            "items[3].rate": 1.0,
+            "items[3].amount": 1.0,
+            "items[3]": 1.0,
+            "items[4].name": 1.0,
+            "items[4].qty": 1.0,
+            "items[4].rate": 1.0,
+            "items[4].amount": 1.0,
+            "items[4]": 1.0,
+            "items": 1.0,
+            "total_amount": 1.0
+          }
+        }
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [
+          0
+        ],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 4.256230300001334,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 403,
+          "completion_tokens": 9,
+          "latency_s": 0.668,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 351,
+          "completion_tokens": 214,
+          "latency_s": 3.579,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 754,
+      "completion_tokens": 223,
+      "cost_usd": null
+    },
+    {
+      "id": "h005",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "discharge_summary"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Farhan Vesperline",
+          "date_of_birth": null,
+          "policy_number": null
+        },
+        "discharge": {
+          "diagnosis": "Cellulitis of right leg",
+          "admission_date": "25 Apr 2026",
+          "discharge_date": "03 May 2026",
+          "physician_name": "Dr. Omar Vesperline"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "pass",
+            "fields": [
+              "discharge_summary.admission_date",
+              "discharge_summary.discharge_date"
+            ],
+            "detail": "admitted 2026-04-25, discharged 2026-05-03"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {
+          "id.patient_name": 1.0,
+          "id.date_of_birth": 1.0,
+          "id.policy_number": 1.0,
+          "discharge_summary.diagnosis": 1.0,
+          "discharge_summary.admission_date": 1.0,
+          "discharge_summary.discharge_date": 1.0,
+          "discharge_summary.physician_name": 1.0
+        }
+      },
+      "agent_meta": {
+        "id": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "patient_name": 1.0,
+            "date_of_birth": 1.0,
+            "policy_number": 1.0
+          }
+        },
+        "discharge": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "diagnosis": 1.0,
+            "admission_date": 1.0,
+            "discharge_date": 1.0,
+            "physician_name": 1.0
+          }
+        },
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [
+          0
+        ],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.8752873999765143,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 400,
+          "completion_tokens": 9,
+          "latency_s": 0.984,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 288,
+          "completion_tokens": 55,
+          "latency_s": 1.079,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 311,
+          "completion_tokens": 29,
+          "latency_s": 1.225,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 999,
+      "completion_tokens": 93,
+      "cost_usd": null
+    },
+    {
+      "id": "h006",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "prescription"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {}
+      },
+      "agent_meta": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [
+          0
+        ],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.8107748999609612,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 350,
+          "completion_tokens": 8,
+          "latency_s": 0.805,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 350,
+      "completion_tokens": 8,
+      "cost_usd": null
+    },
+    {
+      "id": "h007",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "investigation_report"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {}
+      },
+      "agent_meta": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [
+          0
+        ],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.8244902000296861,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 422,
+          "completion_tokens": 9,
+          "latency_s": 0.818,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 422,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "h008",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cash_receipt"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {}
+      },
+      "agent_meta": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [
+          0
+        ],
+        "other": []
+      },
+      "latency_s": 0.8143900000141002,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 308,
+          "completion_tokens": 9,
+          "latency_s": 0.809,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 308,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "h009",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "other"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {}
+      },
+      "agent_meta": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": [
+          0
+        ]
+      },
+      "latency_s": 1.0064494999824092,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 272,
+          "completion_tokens": 7,
+          "latency_s": 0.672,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 272,
+      "completion_tokens": 7,
+      "cost_usd": null
+    },
+    {
+      "id": "h010",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "itemized_bill",
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {
+          "items": [
+            {
+              "name": "Doctor consultation",
+              "qty": 2.0,
+              "rate": 650.0,
+              "amount": 1300.0
+            },
+            {
+              "name": "Operation theatre charges",
+              "qty": 3.0,
+              "rate": 11400.0,
+              "amount": 34200.0
+            },
+            {
+              "name": "X-ray chest PA view",
+              "qty": 1.0,
+              "rate": 800.0,
+              "amount": 800.0
+            },
+            {
+              "name": "Dietician consultation",
+              "qty": 1.0,
+              "rate": 400.0,
+              "amount": 400.0
+            },
+            {
+              "name": "Blood transfusion charges",
+              "qty": 3.0,
+              "rate": 1900.0,
+              "amount": 5700.0
+            },
+            {
+              "name": "Anaesthesia charges",
+              "qty": 1.0,
+              "rate": 5600.0,
+              "amount": 5600.0
+            },
+            {
+              "name": "ECG",
+              "qty": 2.0,
+              "rate": 350.0,
+              "amount": 700.0
+            },
+            {
+              "name": "Ultrasound abdomen",
+              "qty": 1.0,
+              "rate": 1400.0,
+              "amount": 1400.0
+            },
+            {
+              "name": "Room charges (general ward)",
+              "qty": 8.0,
+              "rate": 3100.0,
+              "amount": 24800.0
+            },
+            {
+              "name": "Laboratory tests",
+              "qty": 3.0,
+              "rate": 2150.0,
+              "amount": 6450.0
+            },
+            {
+              "name": "IV fluids",
+              "qty": 2.0,
+              "rate": 350.0,
+              "amount": 700.0
+            },
+            {
+              "name": "Pharmacy",
+              "qty": 1.0,
+              "rate": 1650.0,
+              "amount": 1650.0
+            },
+            {
+              "name": "Nursing charges",
+              "qty": 8.0,
+              "rate": 850.0,
+              "amount": 6800.0
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": 3.0,
+              "rate": 800.0,
+              "amount": 2400.0
+            }
+          ],
+          "total_amount": 92900.0
+        }
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": "ok"
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "pass",
+            "fields": [
+              "itemized_bill.total_amount"
+            ],
+            "detail": "items sum to 92900.00, total is 92900.00"
+          },
+          {
+            "name": "bill_line_qty_times_rate",
+            "status": "pass",
+            "fields": [],
+            "detail": ""
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {
+          "itemized_bill.items[0].name": 1.0,
+          "itemized_bill.items[0].qty": 1.0,
+          "itemized_bill.items[0].rate": 0.9982,
+          "itemized_bill.items[0].amount": 1.0,
+          "itemized_bill.items[0]": 0.9996,
+          "itemized_bill.items[1].name": 1.0,
+          "itemized_bill.items[1].qty": 1.0,
+          "itemized_bill.items[1].rate": 1.0,
+          "itemized_bill.items[1].amount": 1.0,
+          "itemized_bill.items[1]": 1.0,
+          "itemized_bill.items[2].name": 1.0,
+          "itemized_bill.items[2].qty": 1.0,
+          "itemized_bill.items[2].rate": 1.0,
+          "itemized_bill.items[2].amount": 1.0,
+          "itemized_bill.items[2]": 1.0,
+          "itemized_bill.items[3].name": 1.0,
+          "itemized_bill.items[3].qty": 1.0,
+          "itemized_bill.items[3].rate": 1.0,
+          "itemized_bill.items[3].amount": 1.0,
+          "itemized_bill.items[3]": 1.0,
+          "itemized_bill.items[4].name": 1.0,
+          "itemized_bill.items[4].qty": 1.0,
+          "itemized_bill.items[4].rate": 1.0,
+          "itemized_bill.items[4].amount": 1.0,
+          "itemized_bill.items[4]": 1.0,
+          "itemized_bill.items[5].name": 1.0,
+          "itemized_bill.items[5].qty": 1.0,
+          "itemized_bill.items[5].rate": 1.0,
+          "itemized_bill.items[5].amount": 1.0,
+          "itemized_bill.items[5]": 1.0,
+          "itemized_bill.items[6].name": 1.0,
+          "itemized_bill.items[6].qty": 1.0,
+          "itemized_bill.items[6].rate": 1.0,
+          "itemized_bill.items[6].amount": 1.0,
+          "itemized_bill.items[6]": 1.0,
+          "itemized_bill.items[7].name": 1.0,
+          "itemized_bill.items[7].qty": 1.0,
+          "itemized_bill.items[7].rate": 1.0,
+          "itemized_bill.items[7].amount": 1.0,
+          "itemized_bill.items[7]": 1.0,
+          "itemized_bill.items[8].name": 1.0,
+          "itemized_bill.items[8].qty": 1.0,
+          "itemized_bill.items[8].rate": 1.0,
+          "itemized_bill.items[8].amount": 1.0,
+          "itemized_bill.items[8]": 1.0,
+          "itemized_bill.items[9].name": 1.0,
+          "itemized_bill.items[9].qty": 1.0,
+          "itemized_bill.items[9].rate": 1.0,
+          "itemized_bill.items[9].amount": 1.0,
+          "itemized_bill.items[9]": 1.0,
+          "itemized_bill.items[10].name": 1.0,
+          "itemized_bill.items[10].qty": 1.0,
+          "itemized_bill.items[10].rate": 1.0,
+          "itemized_bill.items[10].amount": 1.0,
+          "itemized_bill.items[10]": 1.0,
+          "itemized_bill.items[11].name": 1.0,
+          "itemized_bill.items[11].qty": 1.0,
+          "itemized_bill.items[11].rate": 1.0,
+          "itemized_bill.items[11].amount": 1.0,
+          "itemized_bill.items[11]": 1.0,
+          "itemized_bill.items[12].name": 1.0,
+          "itemized_bill.items[12].qty": 1.0,
+          "itemized_bill.items[12].rate": 1.0,
+          "itemized_bill.items[12].amount": 1.0,
+          "itemized_bill.items[12]": 1.0,
+          "itemized_bill.items[13].name": 1.0,
+          "itemized_bill.items[13].qty": 1.0,
+          "itemized_bill.items[13].rate": 1.0,
+          "itemized_bill.items[13].amount": 1.0,
+          "itemized_bill.items[13]": 1.0,
+          "itemized_bill.items": 1.0,
+          "itemized_bill.total_amount": 1.0
+        }
+      },
+      "agent_meta": {
+        "id": null,
+        "discharge": null,
+        "bill": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "items[0].name": 1.0,
+            "items[0].qty": 1.0,
+            "items[0].rate": 0.9982,
+            "items[0].amount": 1.0,
+            "items[0]": 0.9996,
+            "items[1].name": 1.0,
+            "items[1].qty": 1.0,
+            "items[1].rate": 1.0,
+            "items[1].amount": 1.0,
+            "items[1]": 1.0,
+            "items[2].name": 1.0,
+            "items[2].qty": 1.0,
+            "items[2].rate": 1.0,
+            "items[2].amount": 1.0,
+            "items[2]": 1.0,
+            "items[3].name": 1.0,
+            "items[3].qty": 1.0,
+            "items[3].rate": 1.0,
+            "items[3].amount": 1.0,
+            "items[3]": 1.0,
+            "items[4].name": 1.0,
+            "items[4].qty": 1.0,
+            "items[4].rate": 1.0,
+            "items[4].amount": 1.0,
+            "items[4]": 1.0,
+            "items[5].name": 1.0,
+            "items[5].qty": 1.0,
+            "items[5].rate": 1.0,
+            "items[5].amount": 1.0,
+            "items[5]": 1.0,
+            "items[6].name": 1.0,
+            "items[6].qty": 1.0,
+            "items[6].rate": 1.0,
+            "items[6].amount": 1.0,
+            "items[6]": 1.0,
+            "items[7].name": 1.0,
+            "items[7].qty": 1.0,
+            "items[7].rate": 1.0,
+            "items[7].amount": 1.0,
+            "items[7]": 1.0,
+            "items[8].name": 1.0,
+            "items[8].qty": 1.0,
+            "items[8].rate": 1.0,
+            "items[8].amount": 1.0,
+            "items[8]": 1.0,
+            "items[9].name": 1.0,
+            "items[9].qty": 1.0,
+            "items[9].rate": 1.0,
+            "items[9].amount": 1.0,
+            "items[9]": 1.0,
+            "items[10].name": 1.0,
+            "items[10].qty": 1.0,
+            "items[10].rate": 1.0,
+            "items[10].amount": 1.0,
+            "items[10]": 1.0,
+            "items[11].name": 1.0,
+            "items[11].qty": 1.0,
+            "items[11].rate": 1.0,
+            "items[11].amount": 1.0,
+            "items[11]": 1.0,
+            "items[12].name": 1.0,
+            "items[12].qty": 1.0,
+            "items[12].rate": 1.0,
+            "items[12].amount": 1.0,
+            "items[12]": 1.0,
+            "items[13].name": 1.0,
+            "items[13].qty": 1.0,
+            "items[13].rate": 1.0,
+            "items[13].amount": 1.0,
+            "items[13]": 1.0,
+            "items": 1.0,
+            "total_amount": 1.0
+          }
+        }
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [
+          0,
+          1
+        ],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 11.136059699987527,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 603,
+          "completion_tokens": 14,
+          "latency_s": 1.238,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 553,
+          "completion_tokens": 572,
+          "latency_s": 9.885,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 1156,
+      "completion_tokens": 586,
+      "cost_usd": null
+    },
+    {
+      "id": "h011",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "discharge_summary"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Sana Quillfeather",
+          "date_of_birth": "07-05-1960",
+          "policy_number": null
+        },
+        "discharge": {
+          "diagnosis": "Acute bronchitis",
+          "admission_date": "25-04-2026",
+          "discharge_date": "28-04-2026",
+          "physician_name": "Dr. Farhan Vesperline"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "pass",
+            "fields": [
+              "discharge_summary.admission_date",
+              "discharge_summary.discharge_date"
+            ],
+            "detail": "admitted 2026-04-25, discharged 2026-04-28"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "pass",
+            "fields": [
+              "id.date_of_birth"
+            ],
+            "detail": "born 1960-05-07"
+          }
+        ],
+        "confidence": {
+          "id.patient_name": 1.0,
+          "id.date_of_birth": 1.0,
+          "id.policy_number": 1.0,
+          "discharge_summary.diagnosis": 1.0,
+          "discharge_summary.admission_date": 1.0,
+          "discharge_summary.discharge_date": 1.0,
+          "discharge_summary.physician_name": 1.0
+        }
+      },
+      "agent_meta": {
+        "id": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "patient_name": 1.0,
+            "date_of_birth": 1.0,
+            "policy_number": 1.0
+          }
+        },
+        "discharge": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "diagnosis": 1.0,
+            "admission_date": 1.0,
+            "discharge_date": 1.0,
+            "physician_name": 1.0
+          }
+        },
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [
+          0
+        ],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.4369067000225186,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 426,
+          "completion_tokens": 9,
+          "latency_s": 0.813,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 314,
+          "completion_tokens": 56,
+          "latency_s": 1.362,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 337,
+          "completion_tokens": 36,
+          "latency_s": 1.611,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 1077,
+      "completion_tokens": 101,
+      "cost_usd": null
+    },
+    {
+      "id": "h012",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Riya Ashgrove",
+          "date_of_birth": null,
+          "policy_number": "TST-391322-C"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {
+          "id.patient_name": 1.0,
+          "id.date_of_birth": 1.0,
+          "id.policy_number": 1.0
+        }
+      },
+      "agent_meta": {
+        "id": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "patient_name": 1.0,
+            "date_of_birth": 1.0,
+            "policy_number": 1.0
+          }
+        },
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.9997605999815278,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 352,
+          "completion_tokens": 8,
+          "latency_s": 0.766,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 262,
+          "completion_tokens": 35,
+          "latency_s": 1.227,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 614,
+      "completion_tokens": 43,
+      "cost_usd": null
+    },
+    {
+      "id": "h013",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "investigation_report",
+        "investigation_report"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {}
+      },
+      "agent_meta": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [
+          0,
+          1
+        ],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.823785400018096,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 487,
+          "completion_tokens": 14,
+          "latency_s": 0.817,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 487,
+      "completion_tokens": 14,
+      "cost_usd": null
+    },
+    {
+      "id": "h014",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "identity_document"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Anika Dellacourt",
+          "date_of_birth": null,
+          "policy_number": null
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "skipped",
+            "fields": [],
+            "detail": "total or an item amount is missing"
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "a date is missing or unreadable"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "skipped",
+            "fields": [],
+            "detail": "date of birth missing or unreadable"
+          }
+        ],
+        "confidence": {
+          "id.patient_name": 1.0,
+          "id.date_of_birth": 1.0,
+          "id.policy_number": 1.0
+        }
+      },
+      "agent_meta": {
+        "id": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "patient_name": 1.0,
+            "date_of_birth": 1.0,
+            "policy_number": 1.0
+          }
+        },
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [
+          0
+        ],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.9650486999889836,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 283,
+          "completion_tokens": 8,
+          "latency_s": 0.836,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 193,
+          "completion_tokens": 29,
+          "latency_s": 1.123,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 476,
+      "completion_tokens": 37,
+      "cost_usd": null
+    },
+    {
+      "id": "h015",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms",
+        "other",
+        "identity_document",
+        "prescription",
+        "investigation_report",
+        "investigation_report",
+        "cheque_or_bank_details",
+        "cash_receipt",
+        "discharge_summary",
+        "discharge_summary",
+        "itemized_bill",
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Kavya Ashgrove",
+          "date_of_birth": "04/10/1980",
+          "policy_number": "TST-112074-C"
+        },
+        "discharge": {
+          "diagnosis": "Acute gastroenteritis with dehydration",
+          "admission_date": "20/09/2026",
+          "discharge_date": "21/09/2026",
+          "physician_name": "Dr. Asha Marrowind"
+        },
+        "bill": {
+          "items": [
+            {
+              "name": "ECG",
+              "qty": 2.0,
+              "rate": 450.0,
+              "amount": 900.0
+            },
+            {
+              "name": "Dietician consultation",
+              "qty": 1.0,
+              "rate": 450.0,
+              "amount": 450.0
+            },
+            {
+              "name": "Ultrasound abdomen",
+              "qty": 1.0,
+              "rate": 1000.0,
+              "amount": 1000.0
+            },
+            {
+              "name": "Blood transfusion charges",
+              "qty": 3.0,
+              "rate": 2950.0,
+              "amount": 8850.0
+            },
+            {
+              "name": "Laboratory tests",
+              "qty": 2.0,
+              "rate": 1500.0,
+              "amount": 3000.0
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": 3.0,
+              "rate": 850.0,
+              "amount": 2550.0
+            }
+          ],
+          "total_amount": 16750.0
+        }
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": "ok"
+      },
+      "errors": [],
+      "review": {
+        "needs_review": [],
+        "checks": [
+          {
+            "name": "bill_items_sum_to_total",
+            "status": "pass",
+            "fields": [
+              "itemized_bill.total_amount"
+            ],
+            "detail": "items sum to 16750.00, total is 16750.00"
+          },
+          {
+            "name": "bill_line_qty_times_rate",
+            "status": "pass",
+            "fields": [],
+            "detail": ""
+          },
+          {
+            "name": "discharge_not_before_admission",
+            "status": "pass",
+            "fields": [
+              "discharge_summary.admission_date",
+              "discharge_summary.discharge_date"
+            ],
+            "detail": "admitted 2026-09-20, discharged 2026-09-21"
+          },
+          {
+            "name": "birth_before_admission",
+            "status": "pass",
+            "fields": [
+              "id.date_of_birth"
+            ],
+            "detail": "born 1980-10-04"
+          }
+        ],
+        "confidence": {
+          "id.patient_name": 1.0,
+          "id.date_of_birth": 1.0,
+          "id.policy_number": 1.0,
+          "discharge_summary.diagnosis": 1.0,
+          "discharge_summary.admission_date": 1.0,
+          "discharge_summary.discharge_date": 1.0,
+          "discharge_summary.physician_name": 1.0,
+          "itemized_bill.items[0].name": 1.0,
+          "itemized_bill.items[0].qty": 1.0,
+          "itemized_bill.items[0].rate": 0.9986,
+          "itemized_bill.items[0].amount": 1.0,
+          "itemized_bill.items[0]": 0.9996,
+          "itemized_bill.items[1].name": 1.0,
+          "itemized_bill.items[1].qty": 1.0,
+          "itemized_bill.items[1].rate": 1.0,
+          "itemized_bill.items[1].amount": 1.0,
+          "itemized_bill.items[1]": 1.0,
+          "itemized_bill.items[2].name": 1.0,
+          "itemized_bill.items[2].qty": 1.0,
+          "itemized_bill.items[2].rate": 1.0,
+          "itemized_bill.items[2].amount": 1.0,
+          "itemized_bill.items[2]": 1.0,
+          "itemized_bill.items[3].name": 1.0,
+          "itemized_bill.items[3].qty": 1.0,
+          "itemized_bill.items[3].rate": 1.0,
+          "itemized_bill.items[3].amount": 1.0,
+          "itemized_bill.items[3]": 1.0,
+          "itemized_bill.items[4].name": 1.0,
+          "itemized_bill.items[4].qty": 1.0,
+          "itemized_bill.items[4].rate": 1.0,
+          "itemized_bill.items[4].amount": 1.0,
+          "itemized_bill.items[4]": 1.0,
+          "itemized_bill.items[5].name": 1.0,
+          "itemized_bill.items[5].qty": 1.0,
+          "itemized_bill.items[5].rate": 1.0,
+          "itemized_bill.items[5].amount": 1.0,
+          "itemized_bill.items[5]": 1.0,
+          "itemized_bill.items": 0.9999,
+          "itemized_bill.total_amount": 1.0
+        }
+      },
+      "agent_meta": {
+        "id": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "patient_name": 1.0,
+            "date_of_birth": 1.0,
+            "policy_number": 1.0
+          }
+        },
+        "discharge": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "diagnosis": 1.0,
+            "admission_date": 1.0,
+            "discharge_date": 1.0,
+            "physician_name": 1.0
+          }
+        },
+        "bill": {
+          "attempts": [
+            "valid"
+          ],
+          "confidence": {
+            "items[0].name": 1.0,
+            "items[0].qty": 1.0,
+            "items[0].rate": 0.9986,
+            "items[0].amount": 1.0,
+            "items[0]": 0.9996,
+            "items[1].name": 1.0,
+            "items[1].qty": 1.0,
+            "items[1].rate": 1.0,
+            "items[1].amount": 1.0,
+            "items[1]": 1.0,
+            "items[2].name": 1.0,
+            "items[2].qty": 1.0,
+            "items[2].rate": 1.0,
+            "items[2].amount": 1.0,
+            "items[2]": 1.0,
+            "items[3].name": 1.0,
+            "items[3].qty": 1.0,
+            "items[3].rate": 1.0,
+            "items[3].amount": 1.0,
+            "items[3]": 1.0,
+            "items[4].name": 1.0,
+            "items[4].qty": 1.0,
+            "items[4].rate": 1.0,
+            "items[4].amount": 1.0,
+            "items[4]": 1.0,
+            "items[5].name": 1.0,
+            "items[5].qty": 1.0,
+            "items[5].rate": 1.0,
+            "items[5].amount": 1.0,
+            "items[5]": 1.0,
+            "items": 0.9999,
+            "total_amount": 1.0
+          }
+        }
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [
+          6
+        ],
+        "identity_document": [
+          2
+        ],
+        "itemized_bill": [
+          10,
+          11
+        ],
+        "discharge_summary": [
+          8,
+          9
+        ],
+        "prescription": [
+          3
+        ],
+        "investigation_report": [
+          4,
+          5
+        ],
+        "cash_receipt": [
+          7
+        ],
+        "other": [
+          1
+        ]
+      },
+      "latency_s": 7.813837800000329,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 958,
+          "completion_tokens": 41,
+          "latency_s": 1.246,
+          "error": null
+        },
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 718,
+          "completion_tokens": 24,
+          "latency_s": 0.965,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 367,
+          "completion_tokens": 59,
+          "latency_s": 1.221,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 588,
+          "completion_tokens": 42,
+          "latency_s": 1.289,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 421,
+          "completion_tokens": 257,
+          "latency_s": 4.514,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 3052,
+      "completion_tokens": 423,
+      "cost_usd": null
+    }
+  ]
+}
