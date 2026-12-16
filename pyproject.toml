@@ -4,7 +4,7 @@ testpaths = ["tests"]
 xfail_strict = true
 
 [tool.coverage.run]
-source = ["app", "graph", "services"]
+source = ["app", "graph", "services", "evals"]
 branch = true
 
 [tool.coverage.report]

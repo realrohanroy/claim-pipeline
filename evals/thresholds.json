@@ -1,0 +1,10 @@
+{
+  "_note": "PRD starting targets. Adjust once after the first real baseline, then freeze. enforce_targets stays false until then.",
+  "max_drop_points": 2,
+  "enforce_targets": false,
+  "routing_accuracy_min": 0.95,
+  "per_type_recall_min": 0.85,
+  "field_f1_min": 0.90,
+  "schema_validity_min": 0.98,
+  "job_success_min": 0.99
+}
