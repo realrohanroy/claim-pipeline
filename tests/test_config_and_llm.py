@@ -76,7 +76,7 @@ def test_track_usage_records_each_call(fake_llm):
     fake_llm.responses["bill"] = RuntimeError("boom")
     with llm.track_usage() as usage:
         llm.chat("Extract patient identity details " + "x" * 40, json_mode=True, name="id_agent")
-        with pytest.raises(RuntimeError):
+        with pytest.raises(llm.LLMCallError):  # the provider's RuntimeError, typed
             llm.chat("medical billing extraction system", name="bill_agent")
     llm.chat("Extract patient identity details")  # outside the block: not recorded
 

@@ -1,8 +1,9 @@
-import json
 import logging
 
 from services import llm
 from services.config import get_settings
+from services.errors import LLMResponseError, error_record
+from services.text import excerpt as _page_excerpt
 
 logger = logging.getLogger(__name__)
 
@@ -17,9 +18,6 @@ CATEGORIES = [
     "cash_receipt",
     "other"
 ]
-
-# Rough English-text ratio. Good enough for a budget; avoids a tokenizer dependency.
-CHARS_PER_TOKEN = 4
 
 PROMPT = """
 You are a medical document classification system.
@@ -49,28 +47,6 @@ Pages:
 """
 
 
-def _page_excerpt(text: str, token_budget: int) -> str:
-    """The start of the page, cut at a word boundary within the budget.
-
-    Titles and headers that identify a document type sit at the top of a page.
-    """
-    limit = token_budget * CHARS_PER_TOKEN
-    if len(text) <= limit:
-        return text
-    cut = text[:limit]
-    return cut[: cut.rfind(" ")] if " " in cut else cut
-
-
-def _parse(content: str):
-    content = content.strip()
-    if content.startswith("```"):
-        content = content.split("```")[1]
-        if content.startswith("json"):
-            content = content[4:]
-        content = content.strip()
-    return json.loads(content)
-
-
 def _classify_batch(batch: list, token_budget: int) -> dict:
     """Classify one batch; returns {category: [page numbers]} for pages in this batch only.
 
@@ -83,40 +59,44 @@ def _classify_batch(batch: list, token_budget: int) -> dict:
         f"\n--- Page {k} of {n} ---\n{_page_excerpt(page['text'], token_budget)}\n"
         for k, page in enumerate(batch, 1)
     )
-    content = llm.chat(PROMPT.format(n=n, input_text=input_text), json_mode=True, name="segregator")
+    result = llm.chat_json(PROMPT.format(n=n, input_text=input_text), name="segregator")
     numbers = [page["page_number"] for page in batch]
-    try:
-        result = _parse(content)
-    except json.JSONDecodeError:
-        logger.warning("segregator returned invalid JSON for pages %s", numbers)
-        return {}
-    categories = result.get("categories") if isinstance(result, dict) else None
+    categories = result.get("categories")
     if not isinstance(categories, list) or len(categories) != n:
-        logger.warning("segregator returned %s categories for %d pages %s",
-                       len(categories) if isinstance(categories, list) else "no", n, numbers)
-        return {}
+        got = len(categories) if isinstance(categories, list) else "no"
+        raise LLMResponseError(f"expected {n} categories, got {got}", stage="segregator")
 
     out = {}
     for number, category in zip(numbers, categories):
         if category not in CATEGORIES:
-            logger.warning("segregator returned unknown category %r for page %s", category, number)
+            logger.warning("unknown category", extra={"page": number})
             continue  # falls through to "other"
         out.setdefault(category, []).append(number)
     return out
 
 
-def llm_segregator(pages: list) -> dict:
+def llm_segregator(pages: list, errors: list | None = None) -> dict:
     """Classify every page, in batches, into one of CATEGORIES.
 
-    Pages the model skips, or pages from a batch whose reply cannot be parsed,
-    go to "other" so no page silently disappears.
+    A batch whose reply is unusable goes to "other" and, when `errors` is
+    given, is recorded there; pages the model skips also go to "other", so no
+    page silently disappears. A failed provider call (LLMCallError) is raised:
+    without a classification nothing else can run.
     """
     settings = get_settings()
     classification = {key: [] for key in CATEGORIES}
     size = max(1, settings.segregator_batch_pages)
 
     for start in range(0, len(pages), size):
-        batch_result = _classify_batch(pages[start:start + size], settings.segregator_page_tokens)
+        batch = pages[start:start + size]
+        try:
+            batch_result = _classify_batch(batch, settings.segregator_page_tokens)
+        except LLMResponseError as exc:
+            numbers = [p["page_number"] for p in batch]
+            logger.warning("segregator batch unusable", extra={"pages": numbers, "error_code": exc.code})
+            if errors is not None:
+                errors.append(error_record(exc, pages=numbers))
+            continue
         for category, numbers in batch_result.items():
             classification[category].extend(numbers)
 

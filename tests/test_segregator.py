@@ -3,6 +3,7 @@ import json
 import pytest
 
 from conftest import positional_reply
+from services.errors import LLMCallError
 from services.llm_segregator import CATEGORIES, llm_segregator
 
 
@@ -90,10 +91,23 @@ def test_one_bad_batch_does_not_lose_the_others(fake_llm, monkeypatch):
     assert result["other"] == [2, 3]
 
 
-def test_api_error_propagates(fake_llm):
+def test_api_error_propagates_as_llm_call_error(fake_llm):
     fake_llm.responses["segregator"] = RuntimeError("provider down")
-    with pytest.raises(RuntimeError):
+    with pytest.raises(LLMCallError) as info:
         llm_segregator(_pages(1))
+    assert info.value.stage == "segregator" and "provider down" in str(info.value)
+
+
+def test_unusable_batch_is_recorded_in_errors(fake_llm, monkeypatch):
+    monkeypatch.setenv("SEGREGATOR_BATCH_PAGES", "2")
+    fake_llm.responses["segregator"] = lambda prompt: (
+        {"categories": ["other"]} if "text of page 2" in prompt else {"categories": ["prescription"] * 2}
+    )
+    errors = []
+    result = llm_segregator(_pages(4), errors)
+    assert result["other"] == [2, 3]
+    assert errors == [{"stage": "segregator", "code": "llm_bad_response",
+                       "message": "expected 2 categories, got 1", "pages": [2, 3]}]
 
 
 def test_prompt_defines_every_category(fake_llm):

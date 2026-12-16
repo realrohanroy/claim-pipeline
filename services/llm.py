@@ -9,6 +9,8 @@ active. It is process-wide and meant for sequential runs such as the eval
 suite; per-request tracing for the API comes with the observability milestone.
 """
 
+import json
+import logging
 import threading
 import time
 from contextlib import contextmanager
@@ -18,6 +20,9 @@ from functools import lru_cache
 from openai import OpenAI
 
 from services.config import get_settings
+from services.errors import LLMCallError, LLMResponseError
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -75,6 +80,8 @@ def chat(prompt: str, *, json_mode: bool = False, name: str = "llm") -> str:
     """Send a single-turn prompt and return the raw text of the reply.
 
     `name` labels the call (e.g. "segregator", "bill_agent") in usage logs.
+    Raises LLMCallError if the provider call fails and LLMResponseError if the
+    reply was cut off at the token limit.
     """
     settings = get_settings()
     model = settings.llm_model
@@ -89,14 +96,43 @@ def chat(prompt: str, *, json_mode: bool = False, name: str = "llm") -> str:
             **kwargs,
         )
     except Exception as exc:
-        _record(CallRecord(name, model, None, None, time.perf_counter() - start, type(exc).__name__))
-        raise
+        latency = time.perf_counter() - start
+        _record(CallRecord(name, model, None, None, latency, type(exc).__name__))
+        logger.warning("llm call failed", extra={"call": name, "model": model, "error_type": type(exc).__name__,
+                                                 "latency_ms": round(latency * 1000)})
+        raise LLMCallError(f"{type(exc).__name__}: {exc}", stage=name) from exc
+    latency = time.perf_counter() - start
     usage = getattr(response, "usage", None)
-    _record(CallRecord(
-        name,
-        model,
-        getattr(usage, "prompt_tokens", None),
-        getattr(usage, "completion_tokens", None),
-        time.perf_counter() - start,
-    ))
-    return response.choices[0].message.content
+    choice = response.choices[0]
+    truncated = getattr(choice, "finish_reason", None) == "length"
+    rec = CallRecord(name, model, getattr(usage, "prompt_tokens", None), getattr(usage, "completion_tokens", None),
+                     latency, "truncated" if truncated else None)
+    _record(rec)
+    logger.info("llm call", extra={"call": name, "model": model, "prompt_tokens": rec.prompt_tokens,
+                                   "completion_tokens": rec.completion_tokens, "latency_ms": round(latency * 1000),
+                                   "truncated": truncated})
+    if truncated:
+        raise LLMResponseError(f"reply cut off at max_tokens={settings.llm_max_tokens}", stage=name)
+    return choice.message.content
+
+
+def parse_json_object(content: str, *, stage: str) -> dict:
+    """Parse a reply that must be one JSON object; strips a ``` fence if present."""
+    text = (content or "").strip()
+    if text.startswith("```"):
+        text = text.split("```")[1]
+        if text.startswith("json"):
+            text = text[4:]
+        text = text.strip()
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise LLMResponseError(f"reply is not valid JSON ({exc.msg})", stage=stage) from exc
+    if not isinstance(data, dict):
+        raise LLMResponseError(f"reply is JSON {type(data).__name__}, expected an object", stage=stage)
+    return data
+
+
+def chat_json(prompt: str, *, name: str) -> dict:
+    """chat() in JSON mode, parsed. Raises LLMCallError or LLMResponseError."""
+    return parse_json_object(chat(prompt, json_mode=True, name=name), stage=name)
