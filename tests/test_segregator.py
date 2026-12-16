@@ -88,3 +88,11 @@ def test_api_error_propagates(fake_llm):
     fake_llm.responses["segregator"] = RuntimeError("provider down")
     with pytest.raises(RuntimeError):
         llm_segregator(_pages(1))
+
+
+def test_prompt_defines_every_category(fake_llm):
+    """Undefined categories left insurance e-cards ambiguous next to claim paperwork."""
+    llm_segregator(_pages(1))
+    prompt = fake_llm.calls[0]["prompt"]
+    for category in CATEGORIES:
+        assert f"- {category}: " in prompt, category
