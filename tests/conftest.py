@@ -5,6 +5,7 @@ No test in this suite touches the network. `fake_llm` replaces
 """
 
 import json
+import re
 import shutil
 import threading
 import types
@@ -42,6 +43,8 @@ class FakeLLM:
     def __init__(self):
         self.responses: dict = {}
         self.calls: list[dict] = []
+        # Substrings of a reply whose tokens get logprob -3 (p ~= 0.05); all others get 0 (p = 1).
+        self.uncertain: set[str] = set()
         self._lock = threading.Lock()  # LangGraph runs parallel nodes in threads
         self.chat = types.SimpleNamespace(completions=types.SimpleNamespace(create=self._create))
 
@@ -59,9 +62,21 @@ class FakeLLM:
         if isinstance(reply, dict):
             reply = json.dumps(reply)
         message = types.SimpleNamespace(content=reply)
+        logprobs = self._logprobs(reply) if kwargs.get("logprobs") else None
         # Deterministic fake token counts so usage tracking can be asserted.
         usage = types.SimpleNamespace(prompt_tokens=len(prompt) // 4, completion_tokens=len(reply) // 4)
-        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=message)], usage=usage)
+        choice = types.SimpleNamespace(message=message, finish_reason="stop", logprobs=logprobs)
+        return types.SimpleNamespace(choices=[choice], usage=usage)
+
+    def _logprobs(self, reply: str):
+        low = [m.span() for u in self.uncertain for m in re.finditer(re.escape(u), reply)]
+        content, pos = [], 0
+        for tok in re.findall(r"\w+|\s+|[^\w\s]", reply):
+            end = pos + len(tok)
+            lp = -3.0 if any(a < end and pos < b for a, b in low) else 0.0
+            content.append(types.SimpleNamespace(token=tok, logprob=lp))
+            pos = end
+        return types.SimpleNamespace(content=content)
 
     def calls_for(self, agent: str) -> list[dict]:
         return [c for c in self.calls if c["agent"] == agent]

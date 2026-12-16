@@ -16,9 +16,13 @@ import time
 from typing import Annotated, TypedDict
 
 from langgraph.graph import END, StateGraph
+from pydantic import ValidationError
+
+from app.schemas import DischargeSummary, IdentityData, ItemizedBill
 
 from services import llm
 from services.config import get_settings
+from services.confidence import field_confidence
 from services.errors import LLMCallError, LLMResponseError, error_record
 from services.llm_segregator import llm_segregator
 from services.text import fit_to_budget
@@ -37,6 +41,8 @@ class GraphState(TypedDict, total=False):
 
     # Every node may add to this; LangGraph concatenates the lists.
     errors: Annotated[list, operator.add]
+    # Per agent: attempt outcomes and per-field confidence. Merged across parallel agents.
+    agent_meta: Annotated[dict, operator.or_]
     result: dict
 
 
@@ -93,11 +99,22 @@ Rules:
 """
 
 
-# node name -> (prompt, page types it reads, state key, key in the result)
+RETRY_SUFFIX = """
+
+Your previous reply was rejected.
+Previous reply:
+{reply}
+
+Problem: {problem}
+Return corrected JSON only."""
+
+# node name -> (prompt, page types it reads, state key, key in the result, output model)
 AGENTS = {
-    "id_agent": (ID_PROMPT, ["identity_document", "claim_forms", "discharge_summary"], "id_data", "id"),
-    "discharge_agent": (DISCHARGE_PROMPT, ["discharge_summary"], "discharge_data", "discharge_summary"),
-    "bill_agent": (BILL_PROMPT, ["itemized_bill"], "billing_data", "itemized_bill"),
+    "id_agent": (ID_PROMPT, ["identity_document", "claim_forms", "discharge_summary"], "id_data", "id",
+                 IdentityData),
+    "discharge_agent": (DISCHARGE_PROMPT, ["discharge_summary"], "discharge_data", "discharge_summary",
+                        DischargeSummary),
+    "bill_agent": (BILL_PROMPT, ["itemized_bill"], "billing_data", "itemized_bill", ItemizedBill),
 }
 
 
@@ -138,24 +155,58 @@ def segregator_node(state: GraphState):
 def route_to_agents(state: GraphState) -> list[str]:
     """Agents whose page types are present; the aggregator if there are none."""
     classification = state.get("classification", {})
-    nodes = [name for name, (_, types, _, _) in AGENTS.items() if any(classification.get(t) for t in types)]
+    nodes = [name for name, (_, types, *_) in AGENTS.items() if any(classification.get(t) for t in types)]
     return nodes or ["aggregator"]
 
 
+def _describe(exc: ValidationError) -> str:
+    """Compact schema errors for the retry prompt and the errors list, without the offending values."""
+    return "; ".join(f"{'.'.join(map(str, e['loc'])) or 'reply'}: {e['msg']}" for e in exc.errors()[:10])
+
+
 def _run_agent(node: str, state: GraphState) -> dict:
-    prompt, doc_types, key, _ = AGENTS[node]
+    """Extract, validate against the agent's model, and retry with the problem fed back.
+
+    Up to AGENT_MAX_RETRIES extra attempts after a reply that is not JSON or
+    fails the schema. A failed provider call is not retried here.
+    """
+    prompt, doc_types, key, _, model = AGENTS[node]
+    settings = get_settings()
     start = time.perf_counter()
     text = _labelled_pages(state, doc_types)
     if not text:  # its pages are all blank
         logger.info("agent skipped", extra=_log_extra(state, node, start, reason="no text"))
         return {key: None}
-    try:
-        data = llm.chat_json(prompt.format(pages=text), name=node)
-    except (LLMCallError, LLMResponseError) as exc:
-        logger.warning("agent failed", extra=_log_extra(state, node, start, error_code=exc.code))
-        return {key: None, "errors": [error_record(exc)]}
-    logger.info("agent finished", extra=_log_extra(state, node, start))
-    return {key: data}
+
+    base = prompt.format(pages=text)
+    current, attempts, problem = base, [], ""
+    for _ in range(settings.agent_max_retries + 1):
+        reply = None
+        try:
+            reply = llm.complete(current, json_mode=True, name=node, logprobs=settings.llm_logprobs)
+            data = model.model_validate(llm.parse_json_object(reply.text, stage=node)).model_dump()
+        except LLMCallError as exc:
+            attempts.append("call_error")
+            logger.warning("agent failed", extra=_log_extra(state, node, start, error_code=exc.code))
+            return {key: None, "errors": [error_record(exc)], "agent_meta": {node: {"attempts": attempts}}}
+        except LLMResponseError as exc:
+            attempts.append("bad_response")
+            # Bad JSON: show it back. Truncated reply: no usable text to show.
+            problem, previous = str(exc), reply.text if reply else ""
+        except ValidationError as exc:
+            attempts.append("schema_error")
+            problem, previous = _describe(exc), reply.text
+        else:
+            attempts.append("valid")
+            meta = {"attempts": attempts, "confidence": field_confidence(reply.text, reply.logprobs)}
+            logger.info("agent finished", extra=_log_extra(state, node, start, attempts=len(attempts)))
+            return {key: data, "agent_meta": {node: meta}}
+        current = base + RETRY_SUFFIX.format(reply=(previous or "")[:2000], problem=problem)
+        logger.info("agent retry", extra=_log_extra(state, node, start, attempt=len(attempts), reason=attempts[-1]))
+
+    exc = LLMResponseError(f"output still invalid after {len(attempts)} attempts: {problem}", stage=node)
+    logger.warning("agent failed", extra=_log_extra(state, node, start, error_code=exc.code))
+    return {key: None, "errors": [error_record(exc)], "agent_meta": {node: {"attempts": attempts}}}
 
 
 def id_agent_node(state: GraphState):
@@ -175,7 +226,7 @@ def aggregator_node(state: GraphState):
     return {"result": {
         "claim_id": state.get("claim_id"),
         "classification": state.get("classification", {}),
-        "extracted": {out: state.get(key) for _, (_, _, key, out) in AGENTS.items()},
+        "extracted": {out: state.get(key) for _, (_, _, key, out, _) in AGENTS.items()},
         "errors": state.get("errors", []),
     }}
 

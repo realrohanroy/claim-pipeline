@@ -49,7 +49,10 @@ node_cases = pytest.mark.parametrize("node,agent,key,reply,included,excluded", N
 @node_cases
 def test_node_extracts_from_its_pages_only(fake_llm, node, agent, key, reply, included, excluded):
     fake_llm.responses[agent] = reply
-    assert node(STATE) == {key: reply}
+    out = node(STATE)
+    assert out[key] == reply
+    [meta] = out["agent_meta"].values()
+    assert meta["attempts"] == ["valid"]
     call = fake_llm.calls_for(agent)[0]
     assert call["kwargs"]["response_format"] == {"type": "json_object"}
     for text in included:
@@ -153,3 +156,72 @@ def test_bill_prompt_asks_for_plain_json_numbers(fake_llm):
     bill_agent_node(STATE)
     prompt = fake_llm.calls_for("bill")[0]["prompt"]
     assert "plain JSON number" in prompt and "as printed" not in prompt
+
+
+# --- Phase 3: validation, retries, confidence ---
+
+def test_schema_error_is_fed_back_and_retried(fake_llm):
+    bad = {"items": [{"name": "room", "amount": "Rs. 100"}], "total_amount": 100}
+    replies = iter([bad, BILL_REPLY])
+    fake_llm.responses["bill"] = lambda prompt: next(replies)
+    out = bill_agent_node(STATE)
+    assert out["billing_data"] == BILL_REPLY
+    assert out["agent_meta"]["bill_agent"]["attempts"] == ["schema_error", "valid"]
+    retry = fake_llm.calls_for("bill")[1]["prompt"]
+    assert "Previous reply:" in retry and "Rs. 100" in retry
+    assert "items.0.amount: Input should be a valid number" in retry
+
+
+def test_extra_keys_fail_the_schema(fake_llm):
+    replies = iter([dict(ID_REPLY, gender="F"), ID_REPLY])
+    fake_llm.responses["id"] = lambda prompt: next(replies)
+    out = id_agent_node(STATE)
+    assert out["agent_meta"]["id_agent"]["attempts"] == ["schema_error", "valid"]
+    assert "gender: Extra inputs are not permitted" in fake_llm.calls_for("id")[1]["prompt"]
+
+
+def test_gives_up_after_two_retries(fake_llm):
+    fake_llm.responses["discharge"] = "not json"
+    out = discharge_agent_node(STATE)
+    assert out["discharge_data"] is None
+    assert out["agent_meta"]["discharge_agent"]["attempts"] == ["bad_response"] * 3
+    assert len(fake_llm.calls_for("discharge")) == 3
+    [err] = out["errors"]
+    assert err["code"] == "llm_bad_response" and "after 3 attempts" in err["message"]
+
+
+def test_retry_count_is_configurable(fake_llm, monkeypatch):
+    monkeypatch.setenv("AGENT_MAX_RETRIES", "0")
+    fake_llm.responses["discharge"] = "not json"
+    discharge_agent_node(STATE)
+    assert len(fake_llm.calls_for("discharge")) == 1
+
+
+def test_provider_failure_is_not_retried(fake_llm):
+    fake_llm.responses["bill"] = RuntimeError("provider down")
+    out = bill_agent_node(STATE)
+    assert len(fake_llm.calls_for("bill")) == 1
+    assert out["agent_meta"]["bill_agent"]["attempts"] == ["call_error"]
+
+
+def test_schema_error_messages_do_not_carry_values(fake_llm):
+    fake_llm.responses["bill"] = {"items": [], "total_amount": "SECRET-VALUE"}
+    out = bill_agent_node(STATE)
+    assert "SECRET-VALUE" not in str(out["errors"])
+
+
+def test_confidence_comes_from_logprobs(fake_llm):
+    fake_llm.responses["id"] = ID_REPLY
+    fake_llm.uncertain = {"TEST-0001"}
+    conf = id_agent_node(STATE)["agent_meta"]["id_agent"]["confidence"]
+    assert conf["patient_name"] == 1.0
+    assert conf["policy_number"] < 0.5
+    assert fake_llm.calls_for("id")[0]["kwargs"]["logprobs"] is True
+
+
+def test_no_logprobs_means_no_confidence(fake_llm, monkeypatch):
+    monkeypatch.setenv("LLM_LOGPROBS", "false")
+    fake_llm.responses["id"] = ID_REPLY
+    out = id_agent_node(STATE)
+    assert out["agent_meta"]["id_agent"]["confidence"] == {}
+    assert "logprobs" not in fake_llm.calls_for("id")[0]["kwargs"]

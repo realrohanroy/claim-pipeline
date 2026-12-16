@@ -76,8 +76,15 @@ def get_llm() -> OpenAI:
     return OpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url)
 
 
-def chat(prompt: str, *, json_mode: bool = False, name: str = "llm") -> str:
-    """Send a single-turn prompt and return the raw text of the reply.
+@dataclass
+class Completion:
+    text: str
+    # (token, logprob) for each reply token, when logprobs were requested and the provider returned them.
+    logprobs: list[tuple[str, float]] | None = None
+
+
+def complete(prompt: str, *, json_mode: bool = False, name: str = "llm", logprobs: bool = False) -> Completion:
+    """Send a single-turn prompt; return the reply text and, if asked for, token logprobs.
 
     `name` labels the call (e.g. "segregator", "bill_agent") in usage logs.
     Raises LLMCallError if the provider call fails and LLMResponseError if the
@@ -86,6 +93,8 @@ def chat(prompt: str, *, json_mode: bool = False, name: str = "llm") -> str:
     settings = get_settings()
     model = settings.llm_model
     kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
+    if logprobs:
+        kwargs["logprobs"] = True
     start = time.perf_counter()
     try:
         response = get_llm().chat.completions.create(
@@ -113,7 +122,16 @@ def chat(prompt: str, *, json_mode: bool = False, name: str = "llm") -> str:
                                    "truncated": truncated})
     if truncated:
         raise LLMResponseError(f"reply cut off at max_tokens={settings.llm_max_tokens}", stage=name)
-    return choice.message.content
+    tokens = getattr(getattr(choice, "logprobs", None), "content", None)
+    return Completion(
+        text=choice.message.content,
+        logprobs=[(t.token, t.logprob) for t in tokens] if tokens else None,
+    )
+
+
+def chat(prompt: str, *, json_mode: bool = False, name: str = "llm") -> str:
+    """complete() without logprobs, returning just the reply text."""
+    return complete(prompt, json_mode=json_mode, name=name).text
 
 
 def parse_json_object(content: str, *, stage: str) -> dict:

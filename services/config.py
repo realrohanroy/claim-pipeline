@@ -21,6 +21,9 @@ class Settings:
     ocr_dpi: int = 300
     llm_max_tokens: int = 2048
     agent_input_tokens: int = 3000
+    agent_max_retries: int = 2
+    llm_logprobs: bool = True
+    review_confidence_threshold: float = 0.9
 
 
 def get_settings() -> Settings:
@@ -41,4 +44,10 @@ def get_settings() -> Settings:
         llm_max_tokens=int(os.getenv("LLM_MAX_TOKENS", "2048")),
         # Page text each extraction agent sees, shared across its pages.
         agent_input_tokens=int(os.getenv("AGENT_INPUT_TOKENS", "3000")),
+        # Extra attempts when an agent's reply is not valid JSON or fails its schema.
+        agent_max_retries=int(os.getenv("AGENT_MAX_RETRIES", "2")),
+        # Token logprobs for per-field confidence; turn off for providers without them.
+        llm_logprobs=os.getenv("LLM_LOGPROBS", "true").lower() not in ("0", "false", "no"),
+        # Fields below this confidence go on the needs_review list. Not tuned on the golden set.
+        review_confidence_threshold=float(os.getenv("REVIEW_CONFIDENCE_THRESHOLD", "0.9")),
     )
