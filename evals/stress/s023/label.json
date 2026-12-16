@@ -1,0 +1,47 @@
+{
+  "id": "s023",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill, consistent (control)",
+  "tags": [
+    "stress",
+    "control"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Surgical consumables",
+          "amount": 3700.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 1200.0
+        },
+        {
+          "name": "Nursing charges",
+          "amount": 1500.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 1050.0
+        }
+      ],
+      "total_amount": 7450.0
+    }
+  },
+  "review_expected": {
+    "flags": [],
+    "checks_fail": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "s018",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill with no total printed",
+  "tags": [
+    "stress",
+    "missing_total"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 6000.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 14700.0
+        },
+        {
+          "name": "Surgical consumables",
+          "amount": 9100.0
+        },
+        {
+          "name": "ECG",
+          "amount": 200.0
+        },
+        {
+          "name": "IV fluids",
+          "amount": 250.0
+        },
+        {
+          "name": "Pharmacy",
+          "amount": 6600.0
+        }
+      ],
+      "total_amount": null
+    }
+  },
+  "review_expected": {
+    "flags": [
+      "itemized_bill.total_amount"
+    ],
+    "checks_fail": []
+  }
+}

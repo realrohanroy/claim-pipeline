@@ -1,6 +1,7 @@
-"""Generate the synthetic golden and holdout sets.
+"""Generate the synthetic golden, holdout and stress sets.
 
-    python -m evals.generate            # writes evals/golden and evals/holdout
+    python -m evals.generate                    # writes evals/golden, evals/holdout, evals/stress
+    python -m evals.generate --splits stress    # only the stress set
 
 Everything here is fictional: invented surnames, made-up hospitals and banks,
 policy numbers prefixed TST-, bank codes prefixed TEST. Output is seeded, so
@@ -31,6 +32,7 @@ ROOT = Path(__file__).parent
 LABEL_VERSION = 2
 GOLDEN_SEED = 20261216
 HOLDOUT_SEED = 77001
+STRESS_SEED = 31337
 W, H = 595, 842  # A4 in points
 
 FIRST = ["Asha", "Rohan", "Meera", "Kabir", "Leela", "Tarun", "Nisha", "Arjun", "Ira", "Dev",
@@ -563,6 +565,7 @@ class DocPlan:
     tags: list[str]
     specs: list[PageSpec]
     smoke: bool = False
+    review_expected: dict | None = None  # stress split only
 
 
 def _single(rng, doc_type, hard, long=False, scan=None) -> list[PageSpec]:
@@ -660,6 +663,100 @@ def plan_holdout(seed: int) -> list[DocPlan]:
     return plans
 
 
+# --------------------------------------------------------------------------- stress split
+# Documents with a deliberate inconsistency printed on them. Labels still expect
+# exactly what is printed; "review_expected" says which fields the pipeline's
+# needs_review list should flag and which cross-checks should fail.
+
+def _replace_block(spec: PageSpec, kind: str, new: tuple | None):
+    for i, b in enumerate(spec.blocks):
+        if b[0] == kind:
+            if new is None:
+                del spec.blocks[i]
+            else:
+                spec.blocks[i] = new
+            return
+    raise ValueError(f"no {kind} block")
+
+
+def _stress_case(rng, fault: str):
+    """(specs, description, review_expected) for one stress document."""
+    person, episode = make_person(rng), make_episode(rng)
+    ctx = Ctx(rng, person, episode)
+    flags, fails = [], []
+    if fault == "line_arithmetic":
+        k = rng.randrange(len(episode.items))
+        item = episode.items[k]
+        item["amount"] = round((item["qty"] + 1) * item["rate"], 2)  # one unit too many; total still adds up
+        specs = itemized_bill(ctx)
+        desc = f"itemized bill, line {k + 1} amount is not qty x rate"
+        flags, fails = [f"itemized_bill.items[{k}]"], ["bill_line_qty_times_rate"]
+    elif fault in ("total_mismatch", "missing_total", "clean_bill"):
+        specs = itemized_bill(ctx)
+        if fault == "total_mismatch":
+            big = max(i["amount"] for i in episode.items)
+            how, total = rng.choice([("a line counted twice", episode.total + big),
+                                     ("a line left out", episode.total - big),
+                                     ("off by 1,000", episode.total + 1000.0)])
+            total = round(total, 2)
+            _replace_block(specs[0], "total", ("total", f"Total Amount: Rs. {money(total)}"))
+            specs[0].facts["total_amount"] = total
+            desc = f"itemized bill, printed total is wrong ({how})"
+            flags, fails = ["itemized_bill.total_amount"], ["bill_items_sum_to_total"]
+        elif fault == "missing_total":
+            _replace_block(specs[0], "total", None)
+            specs[0].facts.pop("total_amount")
+            desc = "itemized bill with no total printed"
+            flags = ["itemized_bill.total_amount"]
+        else:
+            desc = "itemized bill, consistent (control)"
+    elif fault == "dates_reversed":
+        stay = (episode.discharge - episode.admission).days
+        episode.discharge = episode.admission - timedelta(days=stay)
+        specs = discharge_summary(ctx)
+        desc = "discharge summary, discharge date before admission date"
+        flags = ["discharge_summary.admission_date", "discharge_summary.discharge_date"]
+        fails = ["discharge_not_before_admission"]
+    elif fault == "missing_diagnosis":
+        specs = discharge_summary(ctx)
+        blocks = specs[0].blocks
+        i = blocks.index(("heading", ctx.label("Diagnosis")))
+        del blocks[i:i + 2]
+        specs[0].facts.pop("diagnosis")
+        desc = "discharge summary with no diagnosis printed"
+        flags = ["discharge_summary.diagnosis"]
+    elif fault == "clean_discharge":
+        specs = discharge_summary(ctx)
+        desc = "discharge summary, consistent (control)"
+    elif fault in ("birth_after_admission", "clean_id_and_discharge"):
+        if fault == "birth_after_admission":
+            person.dob = episode.admission + timedelta(days=rng.randint(30, 300))
+            desc = "ID card and discharge summary, date of birth after admission"
+            flags, fails = ["id.date_of_birth"], ["birth_before_admission"]
+        else:
+            desc = "ID card and discharge summary, consistent (control)"
+        specs = identity_document(ctx) + discharge_summary(ctx)
+    else:
+        raise ValueError(fault)
+    return specs, desc, {"flags": flags, "checks_fail": fails}
+
+
+STRESS_CASES = [("total_mismatch", 4), ("line_arithmetic", 4), ("dates_reversed", 4), ("birth_after_admission", 3),
+                ("missing_total", 3), ("missing_diagnosis", 3),
+                ("clean_bill", 2), ("clean_discharge", 2), ("clean_id_and_discharge", 2)]
+
+
+def plan_stress(seed: int) -> list[DocPlan]:
+    rng = random.Random(seed)
+    plans = []
+    for fault, count in STRESS_CASES:
+        for _ in range(count):
+            specs, desc, review = _stress_case(random.Random(rng.random()), fault)
+            tags = ["stress", fault] if not fault.startswith("clean") else ["stress", "control"]
+            plans.append(DocPlan(f"s{len(plans) + 1:03d}", desc, tags, specs, review_expected=review))
+    return plans
+
+
 def write_split(plans: list[DocPlan], split: str, seed: int, out_root: Path) -> None:
     out = out_root / split
     if out.exists():
@@ -680,18 +777,26 @@ def write_split(plans: list[DocPlan], split: str, seed: int, out_root: Path) -> 
             "pages": [{"page": n, "type": s.type, "scanned": s.scan or "no"} for n, s in enumerate(plan.specs)],
             "expected": expected_for(plan.specs),
         }
+        if plan.review_expected is not None:
+            label["review_expected"] = plan.review_expected
         (folder / "label.json").write_text(json.dumps(label, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         manifest.append({"id": plan.doc_id, "description": plan.description, "tags": plan.tags, "smoke": plan.smoke})
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
+SPLITS = {"golden": (plan_golden, GOLDEN_SEED), "holdout": (plan_holdout, HOLDOUT_SEED),
+          "stress": (plan_stress, STRESS_SEED)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=ROOT)
+    ap.add_argument("--splits", nargs="+", choices=list(SPLITS), default=list(SPLITS))
     args = ap.parse_args(argv)
-    write_split(plan_golden(GOLDEN_SEED), "golden", GOLDEN_SEED, args.out)
-    write_split(plan_holdout(HOLDOUT_SEED), "holdout", HOLDOUT_SEED, args.out)
-    print(f"wrote {args.out / 'golden'} and {args.out / 'holdout'}")
+    for split in args.splits:
+        plan, seed = SPLITS[split]
+        write_split(plan(seed), split, seed, args.out)
+        print(f"wrote {args.out / split}")
 
 
 if __name__ == "__main__":

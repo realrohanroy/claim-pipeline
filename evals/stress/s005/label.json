@@ -1,0 +1,51 @@
+{
+  "id": "s005",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill, line 1 amount is not qty x rate",
+  "tags": [
+    "stress",
+    "line_arithmetic"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Anaesthesia charges",
+          "amount": 14550.0
+        },
+        {
+          "name": "IV fluids",
+          "amount": 1000.0
+        },
+        {
+          "name": "Doctor consultation",
+          "amount": 1900.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 8100.0
+        }
+      ],
+      "total_amount": 25550.0
+    }
+  },
+  "review_expected": {
+    "flags": [
+      "itemized_bill.items[0]"
+    ],
+    "checks_fail": [
+      "bill_line_qty_times_rate"
+    ]
+  }
+}

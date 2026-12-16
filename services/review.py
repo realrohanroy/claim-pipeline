@@ -54,7 +54,7 @@ def run_checks(extracted: dict, today: date | None = None) -> list[dict]:
         checks.append(_check("bill_items_sum_to_total", "skipped", detail="total or an item amount is missing"))
     else:
         s = round(sum(amounts), 2)
-        ok = abs(s - total) <= max(1.0, 0.005 * total)
+        ok = abs(s - total) <= 1.0  # rupee round-off only; a missing small line must still fail
         checks.append(_check("bill_items_sum_to_total", "pass" if ok else "fail", ["itemized_bill.total_amount"],
                              f"items sum to {s:.2f}, total is {total:.2f}"))
 

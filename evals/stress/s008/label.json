@@ -1,0 +1,59 @@
+{
+  "id": "s008",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill, line 1 amount is not qty x rate",
+  "tags": [
+    "stress",
+    "line_arithmetic"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "X-ray chest PA view",
+          "amount": 1100.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 6600.0
+        },
+        {
+          "name": "IV fluids",
+          "amount": 250.0
+        },
+        {
+          "name": "Blood transfusion charges",
+          "amount": 4700.0
+        },
+        {
+          "name": "ECG",
+          "amount": 500.0
+        },
+        {
+          "name": "Dietician consultation",
+          "amount": 1100.0
+        }
+      ],
+      "total_amount": 14250.0
+    }
+  },
+  "review_expected": {
+    "flags": [
+      "itemized_bill.items[0]"
+    ],
+    "checks_fail": [
+      "bill_line_qty_times_rate"
+    ]
+  }
+}

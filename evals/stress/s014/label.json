@@ -1,0 +1,45 @@
+{
+  "id": "s014",
+  "split": "stress",
+  "label_version": 2,
+  "description": "ID card and discharge summary, date of birth after admission",
+  "tags": [
+    "stress",
+    "birth_after_admission"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Rohan Ashgrove",
+      "date_of_birth": "2026-09-22",
+      "policy_number": "TST-184930-D"
+    },
+    "discharge": {
+      "diagnosis": "Right ureteric calculus",
+      "admission_date": "2026-02-03",
+      "discharge_date": "2026-02-06",
+      "physician_name": "Dr. Meera Oakhaven"
+    },
+    "bill": null
+  },
+  "review_expected": {
+    "flags": [
+      "id.date_of_birth"
+    ],
+    "checks_fail": [
+      "birth_before_admission"
+    ]
+  }
+}

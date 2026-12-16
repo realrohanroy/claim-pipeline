@@ -3,6 +3,7 @@
     python -m evals.run                       # golden set, model from LLM_MODEL
     python -m evals.run --split smoke         # 15-document subset
     python -m evals.run --split holdout       # only before a release
+    python -m evals.run --split stress        # planted inconsistencies: are they flagged?
     python -m evals.run --gate                # exit 1 if worse than evals/baseline.json
     python -m evals.run --write-baseline      # make this run the new baseline
 
@@ -175,6 +176,17 @@ def summary_markdown(report: dict) -> str:
                 lines.append(f"| Wrong rate, confidence {op} {rv['confidence_threshold']} | "
                              f"{_fmt(v['wrong'] / v['fields'])} | {v['wrong']}/{v['fields']} |")
         lines += ["", f"Flag reasons: {rv['flag_reasons'] or 'none'}", "", f"Checks: {rv['checks']}"]
+    st = m.get("stress")
+    if st:
+        lines += ["", "## Stress set: planted problems", "",
+                  f"Documents where every expected flag and failed check appeared: {st['detected']}/{st['documents']}. "
+                  f"Expected flags raised: {_fmt(st['flag_recall'])}; expected check failures: {_fmt(st['check_recall'])}. "
+                  f"Extra flags: {st['extra_flags']}; unexpected check failures: {st['unexpected_check_failures']}.", "",
+                  "| Case | Detected | Docs with extra flags |", "| --- | --- | --- |"]
+        for case, v in st["per_case"].items():
+            lines.append(f"| {case} | {v.get('detected', 0)}/{v['docs']} | {v.get('docs_with_extra_flags', 0)} |")
+        for ex in st["extra_examples"]:
+            lines.append(f"\n- {ex['id']}: extra flags {ex['extra_flags']}, unexpected check failures {ex['unexpected_check_failures']}")
     if rt["cost_note"]:
         lines += ["", f"Note: {rt['cost_note']}"]
     if report.get("gate"):
@@ -194,7 +206,7 @@ def _git_commit() -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Run the claim pipeline eval.")
-    ap.add_argument("--split", choices=["golden", "smoke", "holdout"], default="golden")
+    ap.add_argument("--split", choices=["golden", "smoke", "holdout", "stress"], default="golden")
     ap.add_argument("--limit", type=int, help="only the first N documents (debugging)")
     ap.add_argument("--out", type=Path, default=ROOT / "results")
     ap.add_argument("--baseline", type=Path, default=ROOT / "baseline.json")

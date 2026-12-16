@@ -308,11 +308,68 @@ def runtime_metrics(results: list[dict]) -> dict:
     }
 
 
+def stress_metrics(labels: list[dict], results: list[dict]) -> dict | None:
+    """For labels with "review_expected": were the planted problems flagged, and nothing else?
+
+    A document is "detected" when every expected field is on needs_review and
+    every expected check failed; a control document only when nothing at all is
+    flagged. Extra flags are fields flagged that the label does not expect.
+    """
+    rows = [(l, r) for l, r in zip(labels, results) if "review_expected" in l]
+    if not rows:
+        return None
+    by_case = defaultdict(Counter)
+    totals = Counter()
+    extra_examples = []
+    for label, res in rows:
+        case = label["tags"][1] if len(label["tags"]) > 1 else "unknown"
+        exp = label["review_expected"]
+        review = res.get("review") or {}
+        flagged = {e["field"]: e["reasons"] for e in review.get("needs_review", [])}
+        failed = {c["name"] for c in review.get("checks", []) if c["status"] == "fail"}
+        flags_hit = sum(f in flagged for f in exp["flags"])
+        checks_hit = sum(c in failed for c in exp["checks_fail"])
+        extra = sorted(set(flagged) - set(exp["flags"]))
+        extra_checks = sorted(failed - set(exp["checks_fail"]))
+        is_control = not exp["flags"] and not exp["checks_fail"]
+        # A planted problem is detected when all its flags and failed checks appear;
+        # a control is "detected" (handled right) only when nothing is flagged.
+        detected = flags_hit == len(exp["flags"]) and checks_hit == len(exp["checks_fail"])
+        if is_control:
+            detected = not extra and not extra_checks
+        c = by_case[case]
+        c["docs"] += 1
+        c["detected"] += detected
+        c["docs_with_extra_flags"] += bool(extra or extra_checks)
+        totals["expected_flags"] += len(exp["flags"])
+        totals["expected_flags_hit"] += flags_hit
+        totals["expected_checks"] += len(exp["checks_fail"])
+        totals["expected_checks_hit"] += checks_hit
+        totals["extra_flags"] += len(extra)
+        totals["unexpected_check_failures"] += len(extra_checks)
+        totals["docs"] += 1
+        totals["detected"] += detected
+        if extra or extra_checks:
+            extra_examples.append({"id": label["id"], "extra_flags": {f: flagged[f] for f in extra},
+                                   "unexpected_check_failures": extra_checks})
+    return {
+        "documents": totals["docs"],
+        "detected": totals["detected"],
+        "flag_recall": (totals["expected_flags_hit"] / totals["expected_flags"]) if totals["expected_flags"] else None,
+        "check_recall": (totals["expected_checks_hit"] / totals["expected_checks"]) if totals["expected_checks"] else None,
+        "extra_flags": totals["extra_flags"],
+        "unexpected_check_failures": totals["unexpected_check_failures"],
+        "per_case": {k: dict(v) for k, v in by_case.items()},
+        "extra_examples": extra_examples,
+    }
+
+
 def score(labels: list[dict], results: list[dict], review_threshold: float | None = None) -> dict:
     return {
         "routing": routing_metrics(labels, results),
         "fields": field_metrics(labels, results),
         "schema": schema_metrics(results),
         "review": review_metrics(labels, results, review_threshold),
+        "stress": stress_metrics(labels, results),
         "runtime": runtime_metrics(results),
     }

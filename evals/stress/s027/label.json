@@ -1,0 +1,41 @@
+{
+  "id": "s027",
+  "split": "stress",
+  "label_version": 2,
+  "description": "ID card and discharge summary, consistent (control)",
+  "tags": [
+    "stress",
+    "control"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Tara Vesperline",
+      "date_of_birth": "1971-10-09",
+      "policy_number": "TST-681554-B"
+    },
+    "discharge": {
+      "diagnosis": "Fracture of left distal radius",
+      "admission_date": "2026-02-24",
+      "discharge_date": "2026-02-26",
+      "physician_name": "Dr. Rohan Oakhaven"
+    },
+    "bill": null
+  },
+  "review_expected": {
+    "flags": [],
+    "checks_fail": []
+  }
+}

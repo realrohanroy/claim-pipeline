@@ -14,7 +14,7 @@ These rules decide hundreds of labels at once. If you disagree with one, change 
 
 - [ ] **An agent is only expected to return what is printed on the pages it reads.** The id agent reads claim forms, identity documents and discharge summaries (as `graph/workflow.py` does today). A bill that prints the patient name does not create an expected `patient_name`.
 - [ ] **A field that is not printed is expected to be `null`.** Returning a value there counts as a false positive.
-- [ ] **Scanned pages are scored on what is printed, not on what OCR can read.** If OCR fails, the pipeline loses those fields. (The pipeline OCRs at 72 dpi; the same scan reads cleanly at 150 dpi, so expect low scores on scans until that is fixed.)
+- [ ] **Scanned pages are scored on what is printed, not on what OCR can read.** If OCR fails, the pipeline loses those fields.
 - [ ] **Numeric dates are day-first** (`18/03/2026` is 18 March).
 - [ ] **Line items are matched on name and amount only.** Quantity and rate are not scored. Each correct item counts like one field in the bill agent's F1, so long bills weigh more.
 - [ ] **Physician names keep the `Dr.` prefix in labels**, and normalisation strips honorifics before comparing.
@@ -31,6 +31,7 @@ These rules decide hundreds of labels at once. If you disagree with one, change 
   - hospital tariff card listing prices → `other`
 - [ ] **A covering letter to the insurer, a blank page, visiting hours and general terms are `other`.** (The first baseline routed two covering letters to `claim_forms`; decide whether that is a model error or a label to change.)
 - [ ] **Claim bundles put filler pages after the claim form and the discharge summary and bill last**, so in bundles over 10 pages the pages the extraction agents need sit past page 10.
+- [ ] **Stress documents expect what is printed, even when it is wrong.** A bill whose printed total does not match its lines expects that printed total, and `review_expected` lists the fields `needs_review` should flag and the checks that should fail. Controls expect no flags.
 - [ ] **Data is fictional:** policy numbers start `TST-`, bank codes `TEST0`, surnames, hospitals and banks are invented. Gender is assigned at random and is not scored.
 """
 
@@ -60,6 +61,10 @@ def _doc_lines(label: dict) -> list[str]:
                      f"{_fmt(d['discharge_date'])}, `{_fmt(d['physician_name'])}`")
     if e["bill"]:
         lines.append(f"  - bill: {len(e['bill']['items'])} items, total `{_fmt(e['bill']['total_amount'])}`")
+    if "review_expected" in label:
+        r = label["review_expected"]
+        lines.append(f"  - planted: {label['description']}; flag `{', '.join(r['flags']) or 'nothing'}`, "
+                     f"checks fail `{', '.join(r['checks_fail']) or 'none'}`")
     return lines
 
 
@@ -69,7 +74,7 @@ def build() -> str:
            "Open each `document.pdf` next to its `label.json`.", "", RULES,
            "## 2. Per-document checks", "",
            "For each row: the page types are right, and the expected values match what you can read in the PDF.", ""]
-    for split in ("golden", "holdout"):
+    for split in ("golden", "holdout", "stress"):
         out += [f"### {split}", ""]
         for f in sorted((ROOT / split).glob("*/label.json")):
             out += _doc_lines(json.loads(f.read_text(encoding="utf-8")))

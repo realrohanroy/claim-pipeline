@@ -1,0 +1,36 @@
+{
+  "id": "s024",
+  "split": "stress",
+  "label_version": 2,
+  "description": "discharge summary, consistent (control)",
+  "tags": [
+    "stress",
+    "control"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Vikram Brackenridge",
+      "date_of_birth": null,
+      "policy_number": null
+    },
+    "discharge": {
+      "diagnosis": "Cellulitis of right leg",
+      "admission_date": "2026-07-23",
+      "discharge_date": "2026-07-25",
+      "physician_name": "Dr. Nisha Rookwell"
+    },
+    "bill": null
+  },
+  "review_expected": {
+    "flags": [],
+    "checks_fail": []
+  }
+}

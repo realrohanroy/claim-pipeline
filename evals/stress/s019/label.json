@@ -1,0 +1,38 @@
+{
+  "id": "s019",
+  "split": "stress",
+  "label_version": 2,
+  "description": "discharge summary with no diagnosis printed",
+  "tags": [
+    "stress",
+    "missing_diagnosis"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Arjun Corvane",
+      "date_of_birth": "1986-09-09",
+      "policy_number": "TST-690706-H"
+    },
+    "discharge": {
+      "diagnosis": null,
+      "admission_date": "2026-07-11",
+      "discharge_date": "2026-07-18",
+      "physician_name": "Dr. Kabir Fenwhistle"
+    },
+    "bill": null
+  },
+  "review_expected": {
+    "flags": [
+      "discharge_summary.diagnosis"
+    ],
+    "checks_fail": []
+  }
+}

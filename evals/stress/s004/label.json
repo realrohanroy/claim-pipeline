@@ -1,0 +1,59 @@
+{
+  "id": "s004",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill, printed total is wrong (a line counted twice)",
+  "tags": [
+    "stress",
+    "total_mismatch"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Nursing charges",
+          "amount": 5600.0
+        },
+        {
+          "name": "Surgical consumables",
+          "amount": 2550.0
+        },
+        {
+          "name": "ECG",
+          "amount": 400.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 3400.0
+        },
+        {
+          "name": "Pharmacy",
+          "amount": 7300.0
+        },
+        {
+          "name": "Operation theatre charges",
+          "amount": 27300.0
+        }
+      ],
+      "total_amount": 73850.0
+    }
+  },
+  "review_expected": {
+    "flags": [
+      "itemized_bill.total_amount"
+    ],
+    "checks_fail": [
+      "bill_items_sum_to_total"
+    ]
+  }
+}

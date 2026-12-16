@@ -8,7 +8,7 @@ These rules decide hundreds of labels at once. If you disagree with one, change 
 
 - [ ] **An agent is only expected to return what is printed on the pages it reads.** The id agent reads claim forms, identity documents and discharge summaries (as `graph/workflow.py` does today). A bill that prints the patient name does not create an expected `patient_name`.
 - [ ] **A field that is not printed is expected to be `null`.** Returning a value there counts as a false positive.
-- [ ] **Scanned pages are scored on what is printed, not on what OCR can read.** If OCR fails, the pipeline loses those fields. (The pipeline OCRs at 72 dpi; the same scan reads cleanly at 150 dpi, so expect low scores on scans until that is fixed.)
+- [ ] **Scanned pages are scored on what is printed, not on what OCR can read.** If OCR fails, the pipeline loses those fields.
 - [ ] **Numeric dates are day-first** (`18/03/2026` is 18 March).
 - [ ] **Line items are matched on name and amount only.** Quantity and rate are not scored. Each correct item counts like one field in the bill agent's F1, so long bills weigh more.
 - [ ] **Physician names keep the `Dr.` prefix in labels**, and normalisation strips honorifics before comparing.
@@ -25,6 +25,7 @@ These rules decide hundreds of labels at once. If you disagree with one, change 
   - hospital tariff card listing prices → `other`
 - [ ] **A covering letter to the insurer, a blank page, visiting hours and general terms are `other`.** (The first baseline routed two covering letters to `claim_forms`; decide whether that is a model error or a label to change.)
 - [ ] **Claim bundles put filler pages after the claim form and the discharge summary and bill last**, so in bundles over 10 pages the pages the extraction agents need sit past page 10.
+- [ ] **Stress documents expect what is printed, even when it is wrong.** A bill whose printed total does not match its lines expects that printed total, and `review_expected` lists the fields `needs_review` should flag and the checks that should fail. Controls expect no flags.
 - [ ] **Data is fictional:** policy numbers start `TST-`, bank codes `TEST0`, surnames, hospitals and banks are invented. Gender is assigned at random and is not scored.
 
 ## 2. Per-document checks
@@ -178,4 +179,102 @@ For each row: the page types are right, and the expected values match what you c
   - id: name `Kavya Ashgrove`, dob `1980-10-04`, policy `TST-112074-C`
   - discharge: `Acute gastroenteritis with dehydration`, 2026-09-20 to 2026-09-21, `Dr. Asha Marrowind`
   - bill: 6 items, total `16750.0`
+
+### stress
+
+- [ ] **s001** `stress, total_mismatch`: itemized_bill
+  - bill: 8 items, total `20700.0`
+  - planted: itemized bill, printed total is wrong (a line left out); flag `itemized_bill.total_amount`, checks fail `bill_items_sum_to_total`
+- [ ] **s002** `stress, total_mismatch`: itemized_bill
+  - bill: 4 items, total `6900.0`
+  - planted: itemized bill, printed total is wrong (a line left out); flag `itemized_bill.total_amount`, checks fail `bill_items_sum_to_total`
+- [ ] **s003** `stress, total_mismatch`: itemized_bill
+  - bill: 4 items, total `6400.0`
+  - planted: itemized bill, printed total is wrong (off by 1,000); flag `itemized_bill.total_amount`, checks fail `bill_items_sum_to_total`
+- [ ] **s004** `stress, total_mismatch`: itemized_bill
+  - bill: 6 items, total `73850.0`
+  - planted: itemized bill, printed total is wrong (a line counted twice); flag `itemized_bill.total_amount`, checks fail `bill_items_sum_to_total`
+- [ ] **s005** `stress, line_arithmetic`: itemized_bill
+  - bill: 4 items, total `25550.0`
+  - planted: itemized bill, line 1 amount is not qty x rate; flag `itemized_bill.items[0]`, checks fail `bill_line_qty_times_rate`
+- [ ] **s006** `stress, line_arithmetic`: itemized_bill
+  - bill: 5 items, total `23200.0`
+  - planted: itemized bill, line 1 amount is not qty x rate; flag `itemized_bill.items[0]`, checks fail `bill_line_qty_times_rate`
+- [ ] **s007** `stress, line_arithmetic`: itemized_bill
+  - bill: 6 items, total `50950.0`
+  - planted: itemized bill, line 4 amount is not qty x rate; flag `itemized_bill.items[3]`, checks fail `bill_line_qty_times_rate`
+- [ ] **s008** `stress, line_arithmetic`: itemized_bill
+  - bill: 6 items, total `14250.0`
+  - planted: itemized bill, line 1 amount is not qty x rate; flag `itemized_bill.items[0]`, checks fail `bill_line_qty_times_rate`
+- [ ] **s009** `stress, dates_reversed`: discharge_summary
+  - id: name `Omar Dellacourt`, dob `1998-01-26`, policy `null`
+  - discharge: `Acute gastroenteritis with dehydration`, 2026-09-22 to 2026-09-17, `Dr. Arjun Marrowind`
+  - planted: discharge summary, discharge date before admission date; flag `discharge_summary.admission_date, discharge_summary.discharge_date`, checks fail `discharge_not_before_admission`
+- [ ] **s010** `stress, dates_reversed`: discharge_summary
+  - id: name `Asha Larkmoor`, dob `1955-06-08`, policy `null`
+  - discharge: `Cellulitis of right leg`, 2026-01-29 to 2026-01-26, `Dr. Farhan Penhallow`
+  - planted: discharge summary, discharge date before admission date; flag `discharge_summary.admission_date, discharge_summary.discharge_date`, checks fail `discharge_not_before_admission`
+- [ ] **s011** `stress, dates_reversed`: discharge_summary
+  - id: name `Farhan Oakhaven`, dob `null`, policy `TST-301514-E`
+  - discharge: `Acute appendicitis`, 2026-10-13 to 2026-10-05, `Dr. Leela Corvane`
+  - planted: discharge summary, discharge date before admission date; flag `discharge_summary.admission_date, discharge_summary.discharge_date`, checks fail `discharge_not_before_admission`
+- [ ] **s012** `stress, dates_reversed`: discharge_summary
+  - id: name `Meera Fenwhistle`, dob `null`, policy `TST-814278-B`
+  - discharge: `Type 2 diabetes mellitus with hyperglycaemia`, 2026-05-29 to 2026-05-24, `Dr. Tara Ashgrove`
+  - planted: discharge summary, discharge date before admission date; flag `discharge_summary.admission_date, discharge_summary.discharge_date`, checks fail `discharge_not_before_admission`
+- [ ] **s013** `stress, birth_after_admission`: identity_document, discharge_summary
+  - id: name `Meera Brackenridge`, dob `2027-03-28`, policy `TST-260891-A`
+  - discharge: `Fracture of left distal radius`, 2026-09-24 to 2026-09-27, `Dr. Farhan Sablecrest`
+  - planted: ID card and discharge summary, date of birth after admission; flag `id.date_of_birth`, checks fail `birth_before_admission`
+- [ ] **s014** `stress, birth_after_admission`: identity_document, discharge_summary
+  - id: name `Rohan Ashgrove`, dob `2026-09-22`, policy `TST-184930-D`
+  - discharge: `Right ureteric calculus`, 2026-02-03 to 2026-02-06, `Dr. Meera Oakhaven`
+  - planted: ID card and discharge summary, date of birth after admission; flag `id.date_of_birth`, checks fail `birth_before_admission`
+- [ ] **s015** `stress, birth_after_admission`: identity_document, discharge_summary
+  - id: name `Leela Larkmoor`, dob `2026-11-30`, policy `TST-411824-B`
+  - discharge: `Cellulitis of right leg`, 2026-05-03 to 2026-05-09, `Dr. Tara Hollowmere`
+  - planted: ID card and discharge summary, date of birth after admission; flag `id.date_of_birth`, checks fail `birth_before_admission`
+- [ ] **s016** `stress, missing_total`: itemized_bill
+  - bill: 8 items, total `null`
+  - planted: itemized bill with no total printed; flag `itemized_bill.total_amount`, checks fail `none`
+- [ ] **s017** `stress, missing_total`: itemized_bill
+  - bill: 8 items, total `null`
+  - planted: itemized bill with no total printed; flag `itemized_bill.total_amount`, checks fail `none`
+- [ ] **s018** `stress, missing_total`: itemized_bill
+  - bill: 6 items, total `null`
+  - planted: itemized bill with no total printed; flag `itemized_bill.total_amount`, checks fail `none`
+- [ ] **s019** `stress, missing_diagnosis`: discharge_summary
+  - id: name `Arjun Corvane`, dob `1986-09-09`, policy `TST-690706-H`
+  - discharge: `null`, 2026-07-11 to 2026-07-18, `Dr. Kabir Fenwhistle`
+  - planted: discharge summary with no diagnosis printed; flag `discharge_summary.diagnosis`, checks fail `none`
+- [ ] **s020** `stress, missing_diagnosis`: discharge_summary
+  - id: name `Rohan Corvane`, dob `null`, policy `TST-923446-F`
+  - discharge: `null`, 2026-10-01 to 2026-10-04, `Dr. Nisha Corvane`
+  - planted: discharge summary with no diagnosis printed; flag `discharge_summary.diagnosis`, checks fail `none`
+- [ ] **s021** `stress, missing_diagnosis`: discharge_summary
+  - id: name `Neel Quillfeather`, dob `null`, policy `null`
+  - discharge: `null`, 2026-08-14 to 2026-08-16, `Dr. Vikram Vesperline`
+  - planted: discharge summary with no diagnosis printed; flag `discharge_summary.diagnosis`, checks fail `none`
+- [ ] **s022** `stress, control`: itemized_bill
+  - bill: 8 items, total `26800.0`
+  - planted: itemized bill, consistent (control); flag `nothing`, checks fail `none`
+- [ ] **s023** `stress, control`: itemized_bill
+  - bill: 4 items, total `7450.0`
+  - planted: itemized bill, consistent (control); flag `nothing`, checks fail `none`
+- [ ] **s024** `stress, control`: discharge_summary
+  - id: name `Vikram Brackenridge`, dob `null`, policy `null`
+  - discharge: `Cellulitis of right leg`, 2026-07-23 to 2026-07-25, `Dr. Nisha Rookwell`
+  - planted: discharge summary, consistent (control); flag `nothing`, checks fail `none`
+- [ ] **s025** `stress, control`: discharge_summary
+  - id: name `Arjun Vesperline`, dob `null`, policy `null`
+  - discharge: `Community-acquired pneumonia`, 2026-08-09 to 2026-08-12, `Dr. Neel Vesperline`
+  - planted: discharge summary, consistent (control); flag `nothing`, checks fail `none`
+- [ ] **s026** `stress, control`: identity_document, discharge_summary
+  - id: name `Meera Quillfeather`, dob `1968-07-26`, policy `TST-879597-C`
+  - discharge: `Acute bronchitis`, 2026-03-31 to 2026-04-06, `Dr. Leela Dellacourt`
+  - planted: ID card and discharge summary, consistent (control); flag `nothing`, checks fail `none`
+- [ ] **s027** `stress, control`: identity_document, discharge_summary
+  - id: name `Tara Vesperline`, dob `1971-10-09`, policy `TST-681554-B`
+  - discharge: `Fracture of left distal radius`, 2026-02-24 to 2026-02-26, `Dr. Rohan Oakhaven`
+  - planted: ID card and discharge summary, consistent (control); flag `nothing`, checks fail `none`
 

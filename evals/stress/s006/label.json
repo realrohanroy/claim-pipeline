@@ -1,0 +1,55 @@
+{
+  "id": "s006",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill, line 1 amount is not qty x rate",
+  "tags": [
+    "stress",
+    "line_arithmetic"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Ambulance charges",
+          "amount": 8000.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 10200.0
+        },
+        {
+          "name": "Doctor consultation",
+          "amount": 2400.0
+        },
+        {
+          "name": "Surgical consumables",
+          "amount": 1700.0
+        },
+        {
+          "name": "Pharmacy",
+          "amount": 900.0
+        }
+      ],
+      "total_amount": 23200.0
+    }
+  },
+  "review_expected": {
+    "flags": [
+      "itemized_bill.items[0]"
+    ],
+    "checks_fail": [
+      "bill_line_qty_times_rate"
+    ]
+  }
+}
