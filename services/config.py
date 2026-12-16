@@ -19,6 +19,7 @@ class Settings:
     segregator_batch_pages: int = 8
     segregator_page_tokens: int = 400
     ocr_dpi: int = 300
+    llm_max_tokens: int = 2048
 
 
 def get_settings() -> Settings:
@@ -34,4 +35,7 @@ def get_settings() -> Settings:
         segregator_page_tokens=int(os.getenv("SEGREGATOR_PAGE_TOKENS", "400")),
         # Render resolution for pages that need OCR but are not a single scan image.
         ocr_dpi=int(os.getenv("OCR_DPI", "300")),
+        # Cap on reply length. JSON mode can loop on whitespace until the provider
+        # limit (16k tokens, ~4 minutes); a cap makes that fail fast instead.
+        llm_max_tokens=int(os.getenv("LLM_MAX_TOKENS", "2048")),
     )

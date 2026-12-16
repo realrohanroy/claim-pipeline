@@ -81,11 +81,12 @@ Extract the charges from the hospital bill pages below.
 
 Fields:
 - items: every charge line, as a list of objects with name, qty, rate, amount
-  (numbers without currency symbols; null for a value the line does not print)
-- total_amount: the bill's total as printed on the bill
+  (null for a value the line does not print)
+- total_amount: the total printed on the bill
 
 Rules:
-- Copy values as printed. Do not compute a total that is not printed: use null.
+- Write every number as a plain JSON number: 1650.00, not "1,650.00" or "Rs. 1,650.00".
+- Take numbers from the bill. Do not compute a total that is not printed: use null.
 - If these pages are not a bill for a patient's stay (for example a tariff
   card or price list), return {{"items": [], "total_amount": null}}.
 - Return ONLY JSON with exactly the keys items and total_amount.

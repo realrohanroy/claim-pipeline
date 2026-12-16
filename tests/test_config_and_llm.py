@@ -86,3 +86,10 @@ def test_track_usage_records_each_call(fake_llm):
     assert ok.error is None and ok.latency_s >= 0
     assert failed.error == "RuntimeError" and failed.prompt_tokens is None
     assert usage.prompt_tokens == ok.prompt_tokens
+
+
+def test_chat_caps_reply_length(fake_llm, monkeypatch):
+    """A JSON-mode reply once looped on whitespace for 16k tokens (g065 bill, 246 s)."""
+    monkeypatch.setenv("LLM_MAX_TOKENS", "123")
+    llm.chat("Extract patient identity details", json_mode=True)
+    assert fake_llm.calls[0]["kwargs"]["max_tokens"] == 123

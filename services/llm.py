@@ -76,7 +76,8 @@ def chat(prompt: str, *, json_mode: bool = False, name: str = "llm") -> str:
 
     `name` labels the call (e.g. "segregator", "bill_agent") in usage logs.
     """
-    model = get_settings().llm_model
+    settings = get_settings()
+    model = settings.llm_model
     kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
     start = time.perf_counter()
     try:
@@ -84,6 +85,7 @@ def chat(prompt: str, *, json_mode: bool = False, name: str = "llm") -> str:
             model=model,
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
+            max_tokens=settings.llm_max_tokens,
             **kwargs,
         )
     except Exception as exc:

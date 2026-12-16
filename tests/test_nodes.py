@@ -122,3 +122,10 @@ def test_bill_prompt_forbids_computed_totals(fake_llm):
     bill_agent_node(STATE)
     prompt = fake_llm.calls_for("bill")[0]["prompt"]
     assert "Do not compute a total" in prompt and "tariff" in prompt
+
+
+def test_bill_prompt_asks_for_plain_json_numbers(fake_llm):
+    """'Copy values as printed' produced "1,650.00" and "Rs. 10,050.00" (g065, g028)."""
+    bill_agent_node(STATE)
+    prompt = fake_llm.calls_for("bill")[0]["prompt"]
+    assert "plain JSON number" in prompt and "as printed" not in prompt
