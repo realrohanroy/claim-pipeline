@@ -2,7 +2,7 @@ import pytest
 
 from evals.score import (
     MULTIPLE, UNCLASSIFIED, pages_from_classification, prf, routing_metrics, runtime_metrics,
-    schema_metrics, field_metrics,
+    schema_metrics, field_metrics, review_metrics,
 )
 
 
@@ -76,9 +76,48 @@ def test_schema_metrics_reasons():
     ]
     s = schema_metrics(results)
     assert (s["valid"], s["total"]) == (1, 4)
-    assert s["per_agent"]["discharge"] == {"call_error": 1}
-    assert s["per_agent"]["bill"] == {"schema_error": 1}
-    assert s["per_agent"]["id"] == {"valid": 1, "empty_or_unparsed": 1}
+    assert s["per_agent"]["discharge"] == {"runs": 1, "call_error": 1}
+    assert s["per_agent"]["bill"] == {"runs": 1, "schema_error": 1}
+    assert s["per_agent"]["id"] == {"runs": 2, "valid_first_try": 1, "valid_after_retries": 1, "bad_response": 1}
+
+
+def test_schema_metrics_from_attempt_log():
+    results = [
+        {"agent_meta": {"id": {"attempts": ["valid"]}, "discharge": {"attempts": ["schema_error", "valid"]},
+                        "bill": None}},
+        {"agent_meta": {"id": {"attempts": ["bad_response"] * 3}, "discharge": None,
+                        "bill": {"attempts": ["call_error"]}}},
+    ]
+    s = schema_metrics(results)
+    assert (s["valid"], s["valid_after_retries"], s["total"]) == (1, 2, 4)
+    assert s["retries"] == 1 + 2
+    assert s["per_agent"]["id"]["bad_response"] == 3
+    assert s["per_agent"]["bill"]["call_error"] == 1
+
+
+def test_review_metrics_counts_caught_and_false_flags():
+    label = {"id": "x", "expected": {
+        "id": {"patient_name": "Jane Testcase", "date_of_birth": "1990-01-01", "policy_number": None},
+        "discharge": None, "bill": {"items": [], "total_amount": 100.0}}}
+    result = {
+        "outputs": {"id": {"patient_name": "Jane Testcase", "date_of_birth": "1990-01-01", "policy_number": "IP9"},
+                    "bill": {"items": [], "total_amount": 100.0}},
+        "review": {
+            "needs_review": [{"field": "id.policy_number", "reasons": ["not_in_source"]},
+                             {"field": "itemized_bill.total_amount", "reasons": ["low_confidence"]}],
+            "confidence": {"id.patient_name": 0.99, "id.policy_number": 0.5, "itemized_bill.total_amount": 0.6},
+            "checks": [{"name": "bill_items_sum_to_total", "status": "skipped"}]},
+    }
+    rv = review_metrics([label], [result], threshold=0.9)
+    assert (rv["fields_judged"], rv["wrong_fields"], rv["flagged_fields"], rv["wrong_and_flagged"]) == (4, 1, 2, 1)
+    assert rv["catch_rate"] == 1.0 and rv["flag_precision"] == 0.5
+    assert rv["flag_reasons"] == {"not_in_source": 1, "low_confidence": 1}
+    assert rv["confidence_buckets"] == {"high": {"fields": 1, "wrong": 0}, "low": {"fields": 2, "wrong": 1}}
+    assert rv["checks"] == {"bill_items_sum_to_total:skipped": 1}
+
+
+def test_review_metrics_absent_without_review():
+    assert review_metrics([], []) is None
 
 
 def test_runtime_metrics():

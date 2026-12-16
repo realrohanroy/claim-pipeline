@@ -61,6 +61,8 @@ def run_document(label: dict, pdf_path: Path, graph, pricing: dict | None) -> di
             state = graph.invoke({"claim_id": label["id"], "pages": pages, "errors": errors})
             classification = state["classification"]
             result["errors"] = state.get("errors", [])
+            result["review"] = state["result"]["review"]
+            result["agent_meta"] = {a: (state.get("agent_meta") or {}).get(n) for a, n in AGENT_CALL_NAMES.items()}
             result["classification"] = classification
             result["pred_pages"] = pages_from_classification(classification, n_pages)
             result["outputs"] = {a: state.get(STATE_KEYS[a]) or {} for a in AGENTS}
@@ -141,6 +143,7 @@ def summary_markdown(report: dict) -> str:
         f"| Diagnosis fuzzy match (ratio >= 0.85) | {_fmt(fz['match'] / fz['total'] if fz['total'] else None)} | {fz['match']}/{fz['total']} |",
         f"| Documents fully correct (all fields) | {_fmt(f['exact_match_rate'])} | {f['documents_exact_match']}/{f['documents_total']} |",
         f"| Schema validity, first try | {_fmt(s['validity'])} | {s['valid']}/{s['total']} |",
+        f"| Schema validity after retries | {_fmt(s.get('final_validity'))} | {s.get('valid_after_retries', '-')}/{s['total']}, {s.get('retries', 0)} retries |",
         f"| Job success | {_fmt(rt['job_success_rate'])} | {rt['jobs_ok']}/{rt['jobs_total']} |",
         f"| Latency p50 / p95 per document | {_fmt(rt['latency_p50_s'], False)} s / {_fmt(rt['latency_p95_s'], False)} s | |",
         f"| Tokens per document (prompt / completion) | {_fmt(rt['prompt_tokens_per_doc'], False)} / {_fmt(rt['completion_tokens_per_doc'], False)} | |",
@@ -159,6 +162,19 @@ def summary_markdown(report: dict) -> str:
               "| --- " * (len(cols) + 1) + "|"]
     for t, row in r["confusion"].items():
         lines.append(f"| {t} | " + " | ".join(str(row.get(c, 0)) for c in cols) + " |")
+    rv = m.get("review")
+    if rv:
+        lines += ["", "## Review flags (scalar fields of agents that ran)", "",
+                  "| Metric | Value | Count |", "| --- | --- | --- |",
+                  f"| Wrong fields caught by needs_review | {_fmt(rv['catch_rate'])} | {rv['wrong_and_flagged']}/{rv['wrong_fields']} |",
+                  f"| Fields flagged for review | {_fmt(rv['review_rate'])} | {rv['flagged_fields']}/{rv['fields_judged']} |",
+                  f"| Flagged fields that were wrong | {_fmt(rv['flag_precision'])} | {rv['wrong_and_flagged']}/{rv['flagged_fields']} |"]
+        for bucket, v in rv["confidence_buckets"].items():
+            if v.get("fields"):
+                op = ">=" if bucket == "high" else "<"
+                lines.append(f"| Wrong rate, confidence {op} {rv['confidence_threshold']} | "
+                             f"{_fmt(v['wrong'] / v['fields'])} | {v['wrong']}/{v['fields']} |")
+        lines += ["", f"Flag reasons: {rv['flag_reasons'] or 'none'}", "", f"Checks: {rv['checks']}"]
     if rt["cost_note"]:
         lines += ["", f"Note: {rt['cost_note']}"]
     if report.get("gate"):
@@ -202,7 +218,7 @@ def main(argv=None) -> int:
         print(f"[{i}/{len(docs)}] {label['id']} {res['status']} {res['latency_s']:.1f}s", flush=True)
 
     labels = [d[0] for d in docs]
-    metrics = score(labels, results)
+    metrics = score(labels, results, get_settings().review_confidence_threshold)
     report = {
         "meta": {"split": args.split, "model": model, "started_at": started, "git_commit": _git_commit(),
                  "documents": len(docs), "label_version": labels[0]["label_version"], "limit": args.limit},

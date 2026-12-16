@@ -7,7 +7,9 @@ A document result (see evals.run) looks like:
      "prompt_tokens": int, "completion_tokens": int, "cost_usd": float | None,
      "pred_pages": ["itemized_bill", ...],   # one entry per page
      "outputs": {"id": {...}, "discharge": {...}, "bill": {...}},
-     "agent_calls": {"id": "ok" | "error" | None, ...}}
+     "agent_calls": {"id": "ok" | "error" | None, ...},
+     "agent_meta": {"id": {"attempts": ["schema_error", "valid"], ...}, ...},   # optional
+     "review": {"needs_review": [...], "checks": [...], "confidence": {...}}}   # optional
 """
 
 import statistics
@@ -158,32 +160,122 @@ def field_metrics(labels: list[dict], results: list[dict]) -> dict:
 # ------------------------------------------------------------------ schema validity
 
 def schema_metrics(results: list[dict]) -> dict:
-    """First-try validity of every agent output the pipeline actually asked the LLM for."""
+    """Validity of agent output on the first try and after repair retries.
+
+    Uses the attempt log in "agent_meta" when present; older reports without it
+    are judged by validating the stored output, and count as first tries.
+    """
     counts = {a: Counter() for a in AGENTS}
+    attempts_total = 0
     for res in results:
+        meta = res.get("agent_meta")
         for agent in AGENTS:
+            if meta is not None:
+                attempts = (meta.get(agent) or {}).get("attempts")
+                if not attempts:
+                    continue  # agent did not run
+                attempts_total += len(attempts)
+                c = counts[agent]
+                c["runs"] += 1
+                c["valid_first_try"] += attempts[0] == "valid"
+                c["valid_after_retries"] += "valid" in attempts
+                c["call_error"] += attempts[-1] == "call_error"
+                for outcome in attempts:
+                    if outcome in ("schema_error", "bad_response"):
+                        c[outcome] += 1
+                continue
             call = (res.get("agent_calls") or {}).get(agent)
             if call is None:
                 continue  # agent had no pages, so no LLM output to judge
             output = (res.get("outputs") or {}).get(agent)
+            c = counts[agent]
+            c["runs"] += 1
             if call == "error":
-                counts[agent]["call_error"] += 1
+                c["call_error"] += 1
             elif not output:
-                counts[agent]["empty_or_unparsed"] += 1
+                c["bad_response"] += 1
             else:
                 try:
                     AGENT_SCHEMAS[agent][1].model_validate(output)
-                    counts[agent]["valid"] += 1
+                    c["valid_first_try"] += 1
+                    c["valid_after_retries"] += 1
                 except ValidationError:
-                    counts[agent]["schema_error"] += 1
-    total = sum(sum(c.values()) for c in counts.values())
-    valid = sum(c["valid"] for c in counts.values())
+                    c["schema_error"] += 1
+    total = sum(c["runs"] for c in counts.values())
+    first = sum(c["valid_first_try"] for c in counts.values())
+    final = sum(c["valid_after_retries"] for c in counts.values())
     return {
-        "validity": valid / total if total else None,
-        "valid": valid,
+        "validity": first / total if total else None,
+        "valid": first,
+        "final_validity": final / total if total else None,
+        "valid_after_retries": final,
         "total": total,
+        "retries": (attempts_total - total) if attempts_total else 0,
         "per_agent": {a: dict(c) for a, c in counts.items()},
-        "note": "The pipeline has no repair retries yet, so every output counts as a first try.",
+    }
+
+
+# ------------------------------------------------------------------ review flags
+
+RESULT_KEYS = {"id": "id", "discharge": "discharge_summary", "bill": "itemized_bill"}
+
+
+def review_metrics(labels: list[dict], results: list[dict], threshold: float | None = None) -> dict | None:
+    """How well needs_review separates wrong scalar fields from right ones.
+
+    A field is judged when its agent returned output. It is wrong when its
+    normalised value differs from the label (a wrong null counts). It is flagged
+    when it, or its whole agent, is on needs_review. Line items are not judged here.
+    """
+    if not any(r.get("review") for r in results):
+        return None
+    c = Counter()
+    reasons = Counter()
+    conf_buckets = {"high": Counter(), "low": Counter()}
+    for label, res in zip(labels, results):
+        review = res.get("review") or {}
+        flagged = {}
+        for entry in review.get("needs_review", []):
+            flagged[entry["field"]] = entry["reasons"]
+        confidence = review.get("confidence", {})
+        for agent in AGENTS:
+            out = (res.get("outputs") or {}).get(agent)
+            if not out:
+                continue
+            expected = label["expected"].get(agent) or {}
+            key = RESULT_KEYS[agent]
+            for field in SCALAR_FIELDS[agent]:
+                path = f"{key}.{field}"
+                wrong = normalize(field, expected.get(field)) != normalize(field, out.get(field))
+                why = flagged.get(path) or flagged.get(key)
+                c["fields"] += 1
+                c["wrong"] += wrong
+                c["flagged"] += bool(why)
+                c["wrong_flagged"] += wrong and bool(why)
+                if why:
+                    for r in why:
+                        reasons[r.split(":")[0]] += 1
+                conf = confidence.get(path)
+                if conf is not None and threshold is not None and out.get(field) is not None:
+                    b = conf_buckets["high" if conf >= threshold else "low"]
+                    b["fields"] += 1
+                    b["wrong"] += wrong
+    checks = Counter()
+    for res in results:
+        for chk in (res.get("review") or {}).get("checks", []):
+            checks[(chk["name"], chk["status"])] += 1
+    return {
+        "fields_judged": c["fields"],
+        "wrong_fields": c["wrong"],
+        "flagged_fields": c["flagged"],
+        "wrong_and_flagged": c["wrong_flagged"],
+        "catch_rate": c["wrong_flagged"] / c["wrong"] if c["wrong"] else None,
+        "review_rate": c["flagged"] / c["fields"] if c["fields"] else None,
+        "flag_precision": c["wrong_flagged"] / c["flagged"] if c["flagged"] else None,
+        "flag_reasons": dict(reasons),
+        "confidence_threshold": threshold,
+        "confidence_buckets": {k: dict(v) for k, v in conf_buckets.items()},
+        "checks": {f"{n}:{st}": k for (n, st), k in sorted(checks.items())},
     }
 
 
@@ -216,10 +308,11 @@ def runtime_metrics(results: list[dict]) -> dict:
     }
 
 
-def score(labels: list[dict], results: list[dict]) -> dict:
+def score(labels: list[dict], results: list[dict], review_threshold: float | None = None) -> dict:
     return {
         "routing": routing_metrics(labels, results),
         "fields": field_metrics(labels, results),
         "schema": schema_metrics(results),
+        "review": review_metrics(labels, results, review_threshold),
         "runtime": runtime_metrics(results),
     }
