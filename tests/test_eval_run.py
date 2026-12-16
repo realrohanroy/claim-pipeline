@@ -89,3 +89,28 @@ def test_gate_refuses_baseline_from_other_label_version(fake_llm, monkeypatch, t
     data["meta"]["label_version"] = -1
     baseline.write_text(json.dumps(data))
     assert eval_run.main(["--split", "holdout", "--out", str(tmp_path), "--baseline", str(baseline), "--gate"]) == 1
+
+
+def test_compare_groups_models_and_prices_from_tokens(fake_llm, monkeypatch, tmp_path):
+    from evals import compare
+
+    monkeypatch.setattr(pdf_loader, "extract_text_from_image", lambda b: "")
+    docs = eval_run.load_split("holdout")[:2]
+    results = []
+    for label, pdf in docs:
+        _oracle(fake_llm, label)
+        results.append(eval_run.run_document(label, pdf, build_graph(), None))
+    metrics = eval_run.score([d[0] for d in docs], results, 0.9)
+    dirs = []
+    for i, model in enumerate(["model-a", "model-b", "model-b"]):
+        d = tmp_path / f"run{i}"
+        d.mkdir()
+        meta = {"split": "holdout", "model": model, "git_commit": "abc", "label_version": 2, "limit": None}
+        (d / "eval_report.json").write_text(json.dumps({"meta": meta, "metrics": metrics, "documents": results}))
+        dirs.append(d)
+    monkeypatch.setattr(compare, "_prices", lambda: {"model-a": {"input_per_1m_usd": 1.0, "output_per_1m_usd": 2.0}})
+    text = compare.build(dirs)
+    assert "| Metric | model-a | model-b |" in text
+    expected = sum(r["prompt_tokens"] / 1e6 + r["completion_tokens"] * 2 / 1e6 for r in results) / len(results)
+    assert f"${expected:.5f}" in text
+    assert "model-b: 2 run(s)" in text and "Cost is n/a for model-b" in text
