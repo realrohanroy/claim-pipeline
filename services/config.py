@@ -20,6 +20,7 @@ class Settings:
     segregator_page_tokens: int = 400
     ocr_dpi: int = 300
     llm_max_tokens: int = 2048
+    agent_input_tokens: int = 3000
 
 
 def get_settings() -> Settings:
@@ -38,4 +39,6 @@ def get_settings() -> Settings:
         # Cap on reply length. JSON mode can loop on whitespace until the provider
         # limit (16k tokens, ~4 minutes); a cap makes that fail fast instead.
         llm_max_tokens=int(os.getenv("LLM_MAX_TOKENS", "2048")),
+        # Page text each extraction agent sees, shared across its pages.
+        agent_input_tokens=int(os.getenv("AGENT_INPUT_TOKENS", "3000")),
     )

@@ -50,10 +50,8 @@ def test_process_claim_end_to_end(client, claim_pdf, replies):
     assert body["claim_id"] == "CLM-TEST-1"
     assert body["classification"]["itemized_bill"] == [2]
     assert body["classification"]["identity_document"] == [3]
-    extracted = body["extracted_data"]
-    assert extracted["id_data"] == ID_REPLY
-    assert extracted["discharge_data"] == DISCHARGE_REPLY
-    assert extracted["billing_data"] == BILL_REPLY
+    assert body["extracted"] == {"id": ID_REPLY, "discharge_summary": DISCHARGE_REPLY, "itemized_bill": BILL_REPLY}
+    assert body["errors"] == []
     # The OCR text of the scanned page reached the identity agent.
     assert "HOSPITAL ID CARD (ocr)" in replies.calls_for("id")[0]["prompt"]
     assert len(replies.calls_for("segregator")) == 1
@@ -64,6 +62,31 @@ def test_missing_claim_id_is_rejected(client, claim_pdf, replies):
     assert res.status_code == 422
 
 
-@pytest.mark.xfail(reason="Known gap, fixed in Phase 2: the response echoes the full text of every page")
 def test_response_does_not_echo_raw_pages(client, claim_pdf, replies):
-    assert "pages" not in _post(client, claim_pdf).json()["extracted_data"]
+    body = _post(client, claim_pdf).json()
+    assert set(body) == {"claim_id", "classification", "extracted", "errors"}
+    assert "Room charges" not in str(body)
+
+
+def test_unreadable_pdf_is_a_400(client, replies):
+    res = _post(client, b"this is not a pdf")
+    assert res.status_code == 400
+    assert res.json()["detail"]["code"] == "pdf_unreadable"
+    assert replies.calls == []
+
+
+def test_provider_failure_is_a_502(client, claim_pdf, replies):
+    replies.responses["segregator"] = RuntimeError("provider down")
+    res = _post(client, claim_pdf)
+    assert res.status_code == 502
+    assert res.json()["detail"] == {"stage": "segregator", "code": "llm_call_failed",
+                                    "message": "RuntimeError: provider down"}
+
+
+def test_ocr_failure_is_reported_and_the_claim_continues(client, claim_pdf, replies, monkeypatch):
+    def broken(_):
+        raise OSError("tesseract crashed")
+    monkeypatch.setattr(pdf_loader, "extract_text_from_image", broken)
+    body = _post(client, claim_pdf).json()
+    assert body["errors"][0] == {"stage": "ocr", "code": "ocr_failed", "message": "OCR failed (OSError)", "pages": [3]}
+    assert body["extracted"]["itemized_bill"] == BILL_REPLY

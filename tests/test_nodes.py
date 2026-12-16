@@ -2,6 +2,7 @@ import pytest
 
 from graph.workflow import (
     aggregator_node,
+    route_to_agents,
     bill_agent_node,
     discharge_agent_node,
     id_agent_node,
@@ -60,7 +61,7 @@ def test_node_extracts_from_its_pages_only(fake_llm, node, agent, key, reply, in
 @node_cases
 def test_node_skips_llm_without_relevant_pages(fake_llm, node, agent, key, reply, included, excluded):
     state = {"pages": PAGES, "classification": {"other": [0, 1, 2, 3, 4]}}
-    assert node(state) == {key: {}}
+    assert node(state) == {key: None}
     assert fake_llm.calls == []
 
 
@@ -77,36 +78,59 @@ def test_node_labels_each_page_with_its_type(fake_llm, node, agent, key, reply, 
 @node_cases
 def test_node_ignores_blank_pages(fake_llm, node, agent, key, reply, included, excluded):
     blank = [dict(p, text="   ") for p in PAGES]
-    assert node({"pages": blank, "classification": CLASSIFICATION}) == {key: {}}
+    assert node({"pages": blank, "classification": CLASSIFICATION}) == {key: None}
     assert fake_llm.calls == []
 
 
 @node_cases
-def test_node_truncates_each_page_to_1500_chars(fake_llm, node, agent, key, reply, included, excluded):
-    long_pages = [dict(p, text=p["text"] + " " + "x" * 1600 + "TAIL") for p in PAGES]
+def test_node_input_is_capped_by_token_budget(fake_llm, monkeypatch, node, agent, key, reply, included, excluded):
+    monkeypatch.setenv("AGENT_INPUT_TOKENS", "200")  # 800 characters shared by the agent's pages
+    long_pages = [dict(p, text=p["text"] + " " + "word " * 400 + "TAIL") for p in PAGES]
     node({"pages": long_pages, "classification": CLASSIFICATION})
-    assert "TAIL" not in fake_llm.calls_for(agent)[0]["prompt"]
+    prompt = fake_llm.calls_for(agent)[0]["prompt"]
+    assert "TAIL" not in prompt
+    for text in included:  # every page keeps its start
+        assert text in prompt
 
 
-@pytest.mark.parametrize("failure", [RuntimeError("provider down"), "not json"], ids=["api_error", "bad_json"])
+@pytest.mark.parametrize("failure,code", [(RuntimeError("provider down"), "llm_call_failed"),
+                                          ("not json", "llm_bad_response")], ids=["api_error", "bad_json"])
 @node_cases
-def test_node_failure_is_silent(fake_llm, failure, node, agent, key, reply, included, excluded):
-    """Documents current behaviour: any failure becomes {} and nothing records it."""
+def test_node_failure_is_recorded(fake_llm, failure, code, node, agent, key, reply, included, excluded):
     fake_llm.responses[agent] = failure
-    assert node(STATE) == {key: {}}
+    out = node(STATE)
+    assert out[key] is None
+    [err] = out["errors"]
+    assert err["code"] == code and err["stage"].endswith("_agent")
+    assert "Jane" not in str(err)  # no document text in error records
 
 
-def test_aggregator_maps_agent_outputs():
-    state = {"id_data": ID_REPLY, "discharge_data": DISCHARGE_REPLY, "billing_data": BILL_REPLY}
-    assert aggregator_node(state) == {
-        "id": ID_REPLY,
-        "discharge_summary": DISCHARGE_REPLY,
-        "itemized_bill": BILL_REPLY,
+@pytest.mark.parametrize("classification,expected", [
+    (CLASSIFICATION, ["id_agent", "discharge_agent", "bill_agent"]),
+    ({"itemized_bill": [3]}, ["bill_agent"]),
+    ({"claim_forms": [0]}, ["id_agent"]),
+    ({"other": [0, 1]}, ["aggregator"]),
+    ({}, ["aggregator"]),
+])
+def test_route_runs_only_agents_with_pages(classification, expected):
+    assert route_to_agents({"classification": classification}) == expected
+
+
+def test_aggregator_builds_result_without_page_text():
+    errors = [{"stage": "ocr", "code": "ocr_failed", "message": "x"}]
+    state = dict(STATE, id_data=ID_REPLY, discharge_data=DISCHARGE_REPLY, billing_data=BILL_REPLY, errors=errors)
+    result = aggregator_node(state)["result"]
+    assert result == {
+        "claim_id": "c1",
+        "classification": CLASSIFICATION,
+        "extracted": {"id": ID_REPLY, "discharge_summary": DISCHARGE_REPLY, "itemized_bill": BILL_REPLY},
+        "errors": errors,
     }
+    assert "pages" not in result
 
 
 def test_aggregator_handles_missing_agents():
-    assert aggregator_node({}) == {"id": None, "discharge_summary": None, "itemized_bill": None}
+    assert aggregator_node({})["result"]["extracted"] == {"id": None, "discharge_summary": None, "itemized_bill": None}
 
 
 def test_id_prompt_rules_out_hospital_numbers_and_allows_null(fake_llm):

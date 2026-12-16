@@ -48,18 +48,19 @@ def load_pricing(model: str) -> dict | None:
 
 def run_document(label: dict, pdf_path: Path, graph, pricing: dict | None) -> dict:
     from services import llm
-    from services.llm_segregator import llm_segregator
     from services.pdf_loader import extract_pages_from_pdf
 
     n_pages = len(label["pages"])
     result = {"id": label["id"], "status": "ok", "error": None, "pred_pages": [UNCLASSIFIED] * n_pages,
-              "outputs": {}, "agent_calls": {a: None for a in AGENTS}}
+              "outputs": {}, "agent_calls": {a: None for a in AGENTS}, "errors": []}
     start = time.perf_counter()
     with llm.track_usage() as usage:
         try:
-            pages = extract_pages_from_pdf(pdf_path.read_bytes())
-            classification = llm_segregator(pages)
-            state = graph.invoke({"claim_id": label["id"], "pages": pages, "classification": classification})
+            errors: list = []
+            pages = extract_pages_from_pdf(pdf_path.read_bytes(), errors)
+            state = graph.invoke({"claim_id": label["id"], "pages": pages, "errors": errors})
+            classification = state["classification"]
+            result["errors"] = state.get("errors", [])
             result["classification"] = classification
             result["pred_pages"] = pages_from_classification(classification, n_pages)
             result["outputs"] = {a: state.get(STATE_KEYS[a]) or {} for a in AGENTS}

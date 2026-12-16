@@ -1,45 +1,43 @@
-from langgraph.graph import StateGraph
-from typing import TypedDict
-import json
+"""The claim pipeline as a LangGraph graph.
+
+    segregator ─┬─> id_agent ────────┐
+                ├─> discharge_agent ─┼─> aggregator
+                └─> bill_agent ──────┘
+
+The segregator classifies every page. Only agents whose document types are
+present run, in parallel; with none present the graph goes straight to the
+aggregator. Agent failures are recorded in "errors" and the claim continues;
+a failed classifier call (LLMCallError) stops the claim.
+"""
+
+import logging
+import operator
+import time
+from typing import Annotated, TypedDict
+
+from langgraph.graph import END, StateGraph
 
 from services import llm
+from services.config import get_settings
+from services.errors import LLMCallError, LLMResponseError, error_record
+from services.llm_segregator import llm_segregator
+from services.text import fit_to_budget
+
+logger = logging.getLogger(__name__)
 
 
-# ✅ State Schema
 class GraphState(TypedDict, total=False):
     claim_id: str
     pages: list
     classification: dict
 
-    id_data: dict
-    discharge_data: dict
-    billing_data: dict
+    id_data: dict | None
+    discharge_data: dict | None
+    billing_data: dict | None
 
-
-# --- Nodes ---
-
-def segregator_node(state: GraphState):
-    return state
-
-
-# Per-page character cap for agent input (unchanged here; Phase 2 replaces it with a token budget).
-AGENT_PAGE_CHARS = 1500
-
-
-def _labelled_pages(state: GraphState, doc_types: list[str]) -> str:
-    """Pages of the given types, in document order, each headed with its type.
-
-    The label tells an agent what kind of document a number came from, e.g. that
-    an "IP no." sits on a discharge summary rather than an insurance card.
-    """
-    classification = state.get("classification", {})
-    type_of = {n: t for t in doc_types for n in classification.get(t, [])}
-    return "\n".join(
-        f"--- Page {page['page_number']} ({type_of[page['page_number']]}) ---\n"
-        f"{page['text'][:AGENT_PAGE_CHARS]}"
-        for page in state.get("pages", [])
-        if page["page_number"] in type_of and page["text"].strip()
-    )
+    # Every node may add to this; LangGraph concatenates the lists.
+    errors: Annotated[list, operator.add]
+    result: dict
 
 
 ID_PROMPT = """Extract patient identity details from the claim pages below.
@@ -95,43 +93,97 @@ Rules:
 """
 
 
-def _run_agent(prompt: str, doc_types: list[str], state: GraphState, name: str, key: str):
+# node name -> (prompt, page types it reads, state key, key in the result)
+AGENTS = {
+    "id_agent": (ID_PROMPT, ["identity_document", "claim_forms", "discharge_summary"], "id_data", "id"),
+    "discharge_agent": (DISCHARGE_PROMPT, ["discharge_summary"], "discharge_data", "discharge_summary"),
+    "bill_agent": (BILL_PROMPT, ["itemized_bill"], "billing_data", "itemized_bill"),
+}
+
+
+def _labelled_pages(state: GraphState, doc_types: list[str]) -> str:
+    """Pages of the given types, in document order, each headed with its type.
+
+    The label tells an agent what kind of document a value came from, e.g. that
+    an "IP no." sits on a discharge summary rather than an insurance card. All
+    pages share one token budget (AGENT_INPUT_TOKENS).
+    """
+    classification = state.get("classification", {})
+    type_of = {n: t for t in doc_types for n in classification.get(t, [])}
+    pages = [p for p in state.get("pages", []) if p["page_number"] in type_of and p["text"].strip()]
+    texts = fit_to_budget([p["text"] for p in pages], get_settings().agent_input_tokens)
+    return "\n".join(
+        f"--- Page {p['page_number']} ({type_of[p['page_number']]}) ---\n{text}"
+        for p, text in zip(pages, texts)
+    )
+
+
+def _log_extra(state: GraphState, node: str, start: float, **fields) -> dict:
+    return {"claim_id": state.get("claim_id"), "node": node,
+            "duration_ms": round((time.perf_counter() - start) * 1000), **fields}
+
+
+# --- Nodes ---
+
+def segregator_node(state: GraphState):
+    start = time.perf_counter()
+    errors: list = []
+    classification = llm_segregator(state.get("pages", []), errors)
+    counts = {t: len(n) for t, n in classification.items() if n}
+    logger.info("pages classified", extra=_log_extra(state, "segregator", start, pages=len(state.get("pages", [])),
+                                                     types=counts, errors=len(errors)))
+    return {"classification": classification, "errors": errors}
+
+
+def route_to_agents(state: GraphState) -> list[str]:
+    """Agents whose page types are present; the aggregator if there are none."""
+    classification = state.get("classification", {})
+    nodes = [name for name, (_, types, _, _) in AGENTS.items() if any(classification.get(t) for t in types)]
+    return nodes or ["aggregator"]
+
+
+def _run_agent(node: str, state: GraphState) -> dict:
+    prompt, doc_types, key, _ = AGENTS[node]
+    start = time.perf_counter()
     text = _labelled_pages(state, doc_types)
-    if not text:
-        return {key: {}}
+    if not text:  # its pages are all blank
+        logger.info("agent skipped", extra=_log_extra(state, node, start, reason="no text"))
+        return {key: None}
     try:
-        content = llm.chat(prompt.format(pages=text), json_mode=True, name=name)
-        return {key: json.loads(content)}
-    except:
-        return {key: {}}
+        data = llm.chat_json(prompt.format(pages=text), name=node)
+    except (LLMCallError, LLMResponseError) as exc:
+        logger.warning("agent failed", extra=_log_extra(state, node, start, error_code=exc.code))
+        return {key: None, "errors": [error_record(exc)]}
+    logger.info("agent finished", extra=_log_extra(state, node, start))
+    return {key: data}
 
 
 def id_agent_node(state: GraphState):
-    return _run_agent(ID_PROMPT, ["identity_document", "claim_forms", "discharge_summary"],
-                      state, "id_agent", "id_data")
+    return _run_agent("id_agent", state)
 
 
 def discharge_agent_node(state: GraphState):
-    return _run_agent(DISCHARGE_PROMPT, ["discharge_summary"], state, "discharge_agent", "discharge_data")
+    return _run_agent("discharge_agent", state)
 
 
 def bill_agent_node(state: GraphState):
-    return _run_agent(BILL_PROMPT, ["itemized_bill"], state, "bill_agent", "billing_data")
+    return _run_agent("bill_agent", state)
 
 
 def aggregator_node(state: GraphState):
-    return {
-        "id": state.get("id_data"),
-        "discharge_summary": state.get("discharge_data"),
-        "itemized_bill": state.get("billing_data"),
-    }
+    """The API response: extracted data and errors, never the page text."""
+    return {"result": {
+        "claim_id": state.get("claim_id"),
+        "classification": state.get("classification", {}),
+        "extracted": {out: state.get(key) for _, (_, _, key, out) in AGENTS.items()},
+        "errors": state.get("errors", []),
+    }}
 
 
 # --- Build Graph ---
 
 def build_graph():
     builder = StateGraph(GraphState)
-
     builder.add_node("segregator", segregator_node)
     builder.add_node("id_agent", id_agent_node)
     builder.add_node("discharge_agent", discharge_agent_node)
@@ -139,15 +191,8 @@ def build_graph():
     builder.add_node("aggregator", aggregator_node)
 
     builder.set_entry_point("segregator")
-
-    # Parallel execution
-    builder.add_edge("segregator", "id_agent")
-    builder.add_edge("segregator", "discharge_agent")
-    builder.add_edge("segregator", "bill_agent")
-
-    # Merge into aggregator
-    builder.add_edge("id_agent", "aggregator")
-    builder.add_edge("discharge_agent", "aggregator")
-    builder.add_edge("bill_agent", "aggregator")
-
+    builder.add_conditional_edges("segregator", route_to_agents, [*AGENTS, "aggregator"])
+    for node in AGENTS:
+        builder.add_edge(node, "aggregator")
+    builder.add_edge("aggregator", END)
     return builder.compile()
