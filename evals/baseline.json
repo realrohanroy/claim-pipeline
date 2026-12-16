@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "split": "golden",
+    "model": "gpt-4o-mini",
+    "started_at": "2026-12-16T12:58:17Z",
+    "git_commit": "648c6aa",
+    "documents": 67,
+    "label_version": 1,
+    "limit": null,
+    "provisional": true,
+    "provisional_reason": "Labels not yet reviewed (evals/LABEL_REVIEW.md). Re-run and replace after review.",
+    "report": "evals/results/20261216T125817Z_golden_gpt-4o-mini/eval_report.json"
+  },
+  "headline": {
+    "routing_page_accuracy": 0.9636363636363636,
+    "id_f1": 0.8787878787878788,
+    "discharge_f1": 0.8837209302325582,
+    "bill_f1": 0.8633879781420766,
+    "schema_validity": 1.0
+  }
+}
