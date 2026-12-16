@@ -2,20 +2,20 @@
   "meta": {
     "split": "golden",
     "model": "gpt-4o-mini",
-    "started_at": "2026-12-16T12:58:17Z",
-    "git_commit": "648c6aa",
+    "started_at": "2026-12-16T14:36:58Z",
+    "git_commit": "66d2641",
     "documents": 67,
-    "label_version": 1,
+    "label_version": 2,
     "limit": null,
     "provisional": true,
     "provisional_reason": "Labels not yet reviewed (evals/LABEL_REVIEW.md). Re-run and replace after review.",
-    "report": "evals/results/20261216T125817Z_golden_gpt-4o-mini/eval_report.json"
+    "report": "evals/results/20261216T143658Z_golden_gpt-4o-mini/eval_report.json"
   },
   "headline": {
-    "routing_page_accuracy": 0.9636363636363636,
-    "id_f1": 0.8787878787878788,
-    "discharge_f1": 0.8837209302325582,
-    "bill_f1": 0.8633879781420766,
+    "routing_page_accuracy": 0.8990825688073395,
+    "id_f1": 0.8702290076335878,
+    "discharge_f1": 0.8292682926829269,
+    "bill_f1": 0.7573964497041421,
     "schema_validity": 1.0
   }
 }
