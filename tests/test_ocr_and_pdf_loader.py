@@ -48,8 +48,29 @@ def test_image_only_page_falls_back_to_ocr(pdf_builder, monkeypatch):
     pdf = pdf_builder(["has a text layer", Scanned("SCANNED")])
     pages = pdf_loader.extract_pages_from_pdf(pdf)
     assert len(seen) == 1, "OCR should run only for the page without a text layer"
-    assert seen[0][:8] == b"\x89PNG\r\n\x1a\n"
     assert pages[1] == {"page_number": 1, "text": "ocr text"}
+
+
+def test_scan_is_ocred_at_native_resolution(pdf_builder, monkeypatch):
+    """The embedded scan goes to OCR as is, not re-rendered at 72 dpi."""
+    seen = []
+    monkeypatch.setattr(pdf_loader, "extract_text_from_image", lambda b: seen.append(b) or "")
+    pdf_loader.extract_pages_from_pdf(pdf_builder([Scanned("SCANNED")]))
+    img = Image.open(io.BytesIO(seen[0]))
+    assert img.width >= 1500  # conftest scans at 200 dpi: 595 pt page -> ~1650 px
+
+
+def test_page_without_scan_image_is_rendered_at_ocr_dpi(monkeypatch):
+    import pymupdf
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.draw_rect(pymupdf.Rect(50, 50, 200, 200), fill=(0, 0, 0))  # vector only: no text, no image
+    seen = []
+    monkeypatch.setenv("OCR_DPI", "144")
+    monkeypatch.setattr(pdf_loader, "extract_text_from_image", lambda b: seen.append(b) or "")
+    pdf_loader.extract_pages_from_pdf(doc.tobytes())
+    img = Image.open(io.BytesIO(seen[0]))
+    assert img.width == round(page.rect.width * 2)  # 144 dpi = 2x the 72 pt/inch page
 
 
 @requires_tesseract

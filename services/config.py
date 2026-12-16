@@ -18,6 +18,7 @@ class Settings:
     tesseract_cmd: str | None
     segregator_batch_pages: int = 8
     segregator_page_tokens: int = 400
+    ocr_dpi: int = 300
 
 
 def get_settings() -> Settings:
@@ -31,4 +32,6 @@ def get_settings() -> Settings:
         # Pages per classification call, and how much of each page the classifier sees.
         segregator_batch_pages=int(os.getenv("SEGREGATOR_BATCH_PAGES", "8")),
         segregator_page_tokens=int(os.getenv("SEGREGATOR_PAGE_TOKENS", "400")),
+        # Render resolution for pages that need OCR but are not a single scan image.
+        ocr_dpi=int(os.getenv("OCR_DPI", "300")),
     )
