@@ -1,7 +1,7 @@
 {
   "id": "h001",
   "split": "holdout",
-  "label_version": 1,
+  "label_version": 2,
   "description": "claim_forms",
   "tags": [
     "normal"

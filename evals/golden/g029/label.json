@@ -1,7 +1,7 @@
 {
   "id": "g029",
   "split": "golden",
-  "label_version": 1,
+  "label_version": 2,
   "description": "discharge_summary, 1 page(s)",
   "tags": [
     "normal"

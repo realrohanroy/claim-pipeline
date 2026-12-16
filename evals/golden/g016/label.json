@@ -1,7 +1,7 @@
 {
   "id": "g016",
   "split": "golden",
-  "label_version": 1,
+  "label_version": 2,
   "description": "identity_document, 1 page(s)",
   "tags": [
     "normal"

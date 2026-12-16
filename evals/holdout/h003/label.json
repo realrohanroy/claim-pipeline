@@ -1,7 +1,7 @@
 {
   "id": "h003",
   "split": "holdout",
-  "label_version": 1,
+  "label_version": 2,
   "description": "identity_document, hard case: lookalike",
   "tags": [
     "hard",

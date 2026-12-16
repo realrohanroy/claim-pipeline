@@ -1,7 +1,7 @@
 {
   "id": "g067",
   "split": "golden",
-  "label_version": 1,
+  "label_version": 2,
   "description": "claim bundle, 14 pages",
   "tags": [
     "bundle",
@@ -17,67 +17,67 @@
     },
     {
       "page": 1,
-      "type": "identity_document",
+      "type": "other",
       "scanned": "no"
     },
     {
       "page": 2,
-      "type": "discharge_summary",
+      "type": "other",
       "scanned": "no"
     },
     {
       "page": 3,
-      "type": "discharge_summary",
+      "type": "other",
       "scanned": "no"
     },
     {
       "page": 4,
-      "type": "itemized_bill",
+      "type": "identity_document",
       "scanned": "no"
     },
     {
       "page": 5,
-      "type": "itemized_bill",
-      "scanned": "no"
-    },
-    {
-      "page": 6,
-      "type": "cash_receipt",
-      "scanned": "clean"
-    },
-    {
-      "page": 7,
       "type": "prescription",
       "scanned": "no"
     },
     {
-      "page": 8,
+      "page": 6,
       "type": "investigation_report",
       "scanned": "no"
     },
     {
-      "page": 9,
+      "page": 7,
+      "type": "investigation_report",
+      "scanned": "no"
+    },
+    {
+      "page": 8,
       "type": "cheque_or_bank_details",
       "scanned": "no"
     },
     {
+      "page": 9,
+      "type": "cash_receipt",
+      "scanned": "clean"
+    },
+    {
       "page": 10,
-      "type": "other",
+      "type": "discharge_summary",
       "scanned": "no"
     },
     {
       "page": 11,
-      "type": "other",
+      "type": "discharge_summary",
       "scanned": "no"
     },
     {
       "page": 12,
-      "type": "other",
+      "type": "itemized_bill",
       "scanned": "no"
     },
     {
       "page": 13,
-      "type": "other",
+      "type": "itemized_bill",
       "scanned": "no"
     }
   ],

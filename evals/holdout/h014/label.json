@@ -1,7 +1,7 @@
 {
   "id": "h014",
   "split": "holdout",
-  "label_version": 1,
+  "label_version": 2,
   "description": "identity_document, 1 page(s), hard case: missing",
   "tags": [
     "hard",

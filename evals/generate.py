@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from app.schemas import AGENT_PAGE_TYPES, DOC_TYPES
 
 ROOT = Path(__file__).parent
-LABEL_VERSION = 1
+LABEL_VERSION = 2
 GOLDEN_SEED = 20261216
 HOLDOUT_SEED = 77001
 W, H = 595, 842  # A4 in points
@@ -580,23 +580,34 @@ def _single(rng, doc_type, hard, long=False, scan=None) -> list[PageSpec]:
 
 
 def _bundle(rng, n_pages_target: int, scanned_types=()) -> list[PageSpec]:
-    """A realistic claim file: several documents for one patient in one PDF."""
+    """A realistic claim file: several documents for one patient in one PDF.
+
+    Filler pages (cover letter, notices, blanks) go right after the claim form,
+    and the discharge summary and itemized bill come last. In bundles longer
+    than 10 pages the documents the extraction agents need therefore sit past
+    page 10, so a pipeline that ignores later pages is caught by the eval
+    instead of being rewarded for dumping them into "other".
+    """
     ctx = Ctx(rng, make_person(rng), make_episode(rng))
-    order = ["claim_forms", "identity_document", "discharge_summary", "itemized_bill", "cash_receipt",
-             "prescription", "investigation_report", "cheque_or_bank_details", "other"]
-    specs = []
+    order = ["claim_forms", "other", "identity_document", "prescription", "investigation_report",
+             "cheque_or_bank_details", "cash_receipt", "discharge_summary", "itemized_bill"]
+    parts = []
+    budget = n_pages_target - len(order)  # spare pages for multi-page documents
     for t in order:
-        long = t in LONG_OK and len(specs) < n_pages_target - 6
+        long = t in LONG_OK and budget > 0
         builder = BUILDERS[t]
         ctx.spanish = False
         part = builder(ctx, None, long=True) if long else builder(ctx, None)
+        budget -= len(part) - 1
         for s in part:
             if t in scanned_types:
                 s.scan = "clean"
-        specs += part
-    while len(specs) < n_pages_target:
-        specs += other(ctx, rng.choice(["blank", "visiting", "terms"]))
-    return specs
+        parts.append(part)
+    n = sum(len(p) for p in parts)
+    while n < n_pages_target:  # pad with more filler after the cover pages
+        parts[1] += other(ctx, rng.choice(["blank", "visiting", "terms"]))
+        n += 1
+    return [s for part in parts for s in part]
 
 
 def _in_smoke(doc_type: str, case_index: int) -> bool:

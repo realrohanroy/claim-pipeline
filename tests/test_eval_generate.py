@@ -71,3 +71,23 @@ def test_generation_is_deterministic():
     a = generate.render(generate.plan_golden(generate.GOLDEN_SEED)[4].specs, random.Random(1))
     b = generate.render(generate.plan_golden(generate.GOLDEN_SEED)[4].specs, random.Random(1))
     assert a == b
+
+
+def test_long_bundles_put_extractable_pages_after_page_10():
+    """Guards against a set that cannot catch a pipeline which ignores pages 11+."""
+    long_bundles = []
+    for split in ("golden", "holdout"):
+        for p in sorted((generate.ROOT / split).glob("*/label.json")):
+            label = json.loads(p.read_text(encoding="utf-8"))
+            if len(label["pages"]) > 10:
+                long_bundles.append(label)
+    assert long_bundles
+    extractable = set(AGENT_PAGE_TYPES["bill"]) | set(AGENT_PAGE_TYPES["discharge"])
+    for label in long_bundles:
+        late = {p["type"] for p in label["pages"][10:]}
+        assert late & extractable, label["id"]
+
+
+def test_review_checklist_is_current():
+    from evals import review_checklist
+    assert (generate.ROOT / "LABEL_REVIEW.md").read_text(encoding="utf-8") == review_checklist.build()

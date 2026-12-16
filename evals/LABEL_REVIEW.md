@@ -1,4 +1,4 @@
-# Label review checklist (label version 1)
+# Label review checklist (label version 2)
 
 Nothing measured on this set should be trusted until these are checked. Open each `document.pdf` next to its `label.json`.
 
@@ -23,7 +23,8 @@ These rules decide hundreds of labels at once. If you disagree with one, change 
   - lab report with a "Summary of findings" → `investigation_report`
   - receipt that lists three charges → `cash_receipt` (the bill agent is not expected to extract it)
   - hospital tariff card listing prices → `other`
-- [ ] **A covering letter to the insurer, a blank page, visiting hours and general terms are `other`.**
+- [ ] **A covering letter to the insurer, a blank page, visiting hours and general terms are `other`.** (The first baseline routed two covering letters to `claim_forms`; decide whether that is a model error or a label to change.)
+- [ ] **Claim bundles put filler pages after the claim form and the discharge summary and bill last**, so in bundles over 10 pages the pages the extraction agents need sit past page 10.
 - [ ] **Data is fictional:** policy numbers start `TST-`, bank codes `TEST0`, surnames, hospitals and banks are invented. Gender is assigned at random and is not scored.
 
 ## 2. Per-document checks
@@ -130,19 +131,19 @@ For each row: the page types are right, and the expected values match what you c
 - [ ] **g061** `blurry`: other (scan: blurry)
 - [ ] **g062** `blank`: other
 - [ ] **g063** `lookalike`: other
-- [ ] **g064** (smoke) `bundle`: claim_forms, identity_document, discharge_summary, itemized_bill, cash_receipt, prescription, investigation_report, cheque_or_bank_details, other
+- [ ] **g064** (smoke) `bundle`: claim_forms, other, identity_document, prescription, investigation_report, cheque_or_bank_details, cash_receipt, discharge_summary, itemized_bill
   - id: name `Leela Oakhaven`, dob `1989-10-24`, policy `TST-601088-H`
   - discharge: `Dengue fever`, 2026-10-15 to 2026-10-19, `Dr. Dev Brackenridge`
   - bill: 7 items, total `15000.0`
-- [ ] **g065** `bundle, scanned_pages`: claim_forms, identity_document (scan: clean), discharge_summary x2, itemized_bill, cash_receipt, prescription, investigation_report, cheque_or_bank_details, other
+- [ ] **g065** `bundle, scanned_pages`: claim_forms, other, identity_document (scan: clean), prescription, investigation_report, cheque_or_bank_details, cash_receipt, discharge_summary, itemized_bill
   - id: name `Farhan Hollowmere`, dob `1986-01-03`, policy `TST-981543-F`
   - discharge: `Dengue fever`, 2026-03-26 to 2026-03-29, `Dr. Imran Fenwhistle`
   - bill: 6 items, total `23800.0`
-- [ ] **g066** `bundle, over_10_pages`: claim_forms, identity_document, discharge_summary x2, itemized_bill x2, cash_receipt, prescription, investigation_report, cheque_or_bank_details, other
+- [ ] **g066** `bundle, over_10_pages`: claim_forms, other, identity_document, prescription, investigation_report x2, cheque_or_bank_details, cash_receipt, discharge_summary x2, itemized_bill
   - id: name `Ira Ashgrove`, dob `1950-01-08`, policy `TST-177639-C`
   - discharge: `Acute appendicitis`, 2026-04-11 to 2026-04-16, `Dr. Arjun Penhallow`
   - bill: 7 items, total `19200.0`
-- [ ] **g067** (smoke) `bundle, scanned_pages, over_10_pages`: claim_forms (scan: clean), identity_document, discharge_summary x2, itemized_bill x2, cash_receipt (scan: clean), prescription, investigation_report, cheque_or_bank_details, other x4
+- [ ] **g067** (smoke) `bundle, scanned_pages, over_10_pages`: claim_forms (scan: clean), other x3, identity_document, prescription, investigation_report x2, cheque_or_bank_details, cash_receipt (scan: clean), discharge_summary x2, itemized_bill x2
   - id: name `Kavya Dellacourt`, dob `1952-04-19`, policy `TST-201801-A`
   - discharge: `Cellulitis of right leg`, 2026-09-17 to 2026-09-22, `Dr. Vikram Hollowmere`
   - bill: 6 items, total `24100.0`
@@ -173,7 +174,7 @@ For each row: the page types are right, and the expected values match what you c
 - [ ] **h013** `multi_page`: investigation_report x2
 - [ ] **h014** `missing`: identity_document
   - id: name `Anika Dellacourt`, dob `null`, policy `null`
-- [ ] **h015** `bundle, over_10_pages, scanned_pages`: claim_forms, identity_document, discharge_summary (scan: clean) x2, itemized_bill x2, cash_receipt, prescription, investigation_report, cheque_or_bank_details, other x2
+- [ ] **h015** `bundle, over_10_pages, scanned_pages`: claim_forms, other, identity_document, prescription, investigation_report x2, cheque_or_bank_details, cash_receipt, discharge_summary (scan: clean) x2, itemized_bill x2
   - id: name `Kavya Ashgrove`, dob `1980-10-04`, policy `TST-112074-C`
   - discharge: `Acute gastroenteritis with dehydration`, 2026-09-20 to 2026-09-21, `Dr. Asha Marrowind`
   - bill: 6 items, total `16750.0`

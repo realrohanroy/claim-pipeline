@@ -1,7 +1,7 @@
 {
   "id": "g001",
   "split": "golden",
-  "label_version": 1,
+  "label_version": 2,
   "description": "claim_forms, 1 page(s)",
   "tags": [
     "normal"

@@ -1,7 +1,7 @@
 {
   "id": "h008",
   "split": "holdout",
-  "label_version": 1,
+  "label_version": 2,
   "description": "cash_receipt",
   "tags": [
     "normal"
