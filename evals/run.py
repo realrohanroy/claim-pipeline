@@ -214,8 +214,14 @@ def main(argv=None) -> int:
     failures = []
     if args.baseline.exists():
         base = json.loads(args.baseline.read_text(encoding="utf-8"))
-        if base["meta"]["split"] == args.split and not args.limit:
+        same_labels = base["meta"].get("label_version") == report["meta"]["label_version"]
+        if base["meta"]["split"] == args.split and not args.limit and same_labels:
             failures = compare(report["headline"], base["headline"], thresholds)
+            report["gate"] = {"baseline": str(args.baseline.name), "failures": failures}
+        elif not same_labels:
+            # Scores on different labels are not comparable; a gate run must not pass silently.
+            failures = [f"baseline uses label version {base['meta'].get('label_version')}, this run uses "
+                        f"{report['meta']['label_version']}: re-run and --write-baseline after a label change"]
             report["gate"] = {"baseline": str(args.baseline.name), "failures": failures}
 
     stamp = started.replace(":", "").replace("-", "")

@@ -81,3 +81,13 @@ def test_main_writes_report_and_baseline(fake_llm, monkeypatch, tmp_path):
     assert eval_run.main(["--split", "holdout", "--out", str(tmp_path), "--baseline", str(baseline), "--gate"]) == 0
     reports = sorted(tmp_path.glob("*/eval_report.json"))
     assert reports and (reports[-1].parent / "summary.md").exists()
+
+
+def test_gate_refuses_baseline_from_other_label_version(fake_llm, monkeypatch, tmp_path):
+    monkeypatch.setattr(pdf_loader, "extract_text_from_image", lambda b: "")
+    baseline = tmp_path / "baseline.json"
+    assert eval_run.main(["--split", "holdout", "--out", str(tmp_path), "--baseline", str(baseline), "--write-baseline"]) == 0
+    data = json.loads(baseline.read_text())
+    data["meta"]["label_version"] = -1
+    baseline.write_text(json.dumps(data))
+    assert eval_run.main(["--split", "holdout", "--out", str(tmp_path), "--baseline", str(baseline), "--gate"]) == 1
