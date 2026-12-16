@@ -123,13 +123,12 @@ def test_aggregator_builds_result_without_page_text():
     errors = [{"stage": "ocr", "code": "ocr_failed", "message": "x"}]
     state = dict(STATE, id_data=ID_REPLY, discharge_data=DISCHARGE_REPLY, billing_data=BILL_REPLY, errors=errors)
     result = aggregator_node(state)["result"]
-    assert result == {
-        "claim_id": "c1",
-        "classification": CLASSIFICATION,
-        "extracted": {"id": ID_REPLY, "discharge_summary": DISCHARGE_REPLY, "itemized_bill": BILL_REPLY},
-        "errors": errors,
-    }
-    assert "pages" not in result
+    assert set(result) == {"claim_id", "classification", "extracted", "review", "errors"}
+    assert result["claim_id"] == "c1" and result["classification"] == CLASSIFICATION
+    assert result["extracted"] == {"id": ID_REPLY, "discharge_summary": DISCHARGE_REPLY, "itemized_bill": BILL_REPLY}
+    assert result["errors"] == errors
+    assert set(result["review"]) == {"needs_review", "checks", "confidence"}
+    assert "UNRELATED NOISE" not in str(result)
 
 
 def test_aggregator_handles_missing_agents():

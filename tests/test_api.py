@@ -64,7 +64,7 @@ def test_missing_claim_id_is_rejected(client, claim_pdf, replies):
 
 def test_response_does_not_echo_raw_pages(client, claim_pdf, replies):
     body = _post(client, claim_pdf).json()
-    assert set(body) == {"claim_id", "classification", "extracted", "errors"}
+    assert set(body) == {"claim_id", "classification", "extracted", "review", "errors"}
     assert "Room charges" not in str(body)
 
 

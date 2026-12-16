@@ -25,6 +25,7 @@ from services.config import get_settings
 from services.confidence import field_confidence
 from services.errors import LLMCallError, LLMResponseError, error_record
 from services.llm_segregator import llm_segregator
+from services.review import build_review
 from services.text import fit_to_budget
 
 logger = logging.getLogger(__name__)
@@ -222,11 +223,25 @@ def bill_agent_node(state: GraphState):
 
 
 def aggregator_node(state: GraphState):
-    """The API response: extracted data and errors, never the page text."""
+    """The API response: extracted data, review flags and errors; never the page text."""
+    classification = state.get("classification", {})
+    text_of = {p["page_number"]: p["text"] for p in state.get("pages", [])}
+    meta = state.get("agent_meta", {})
+    extracted, sources, confidence, failed = {}, {}, {}, []
+    for node, (_, doc_types, key, out, _) in AGENTS.items():
+        extracted[out] = state.get(key)
+        numbers = sorted({n for t in doc_types for n in classification.get(t, [])})
+        sources[out] = "\n".join(text_of.get(n, "") for n in numbers)
+        confidence[out] = meta.get(node, {}).get("confidence", {})
+        attempts = meta.get(node, {}).get("attempts", [])
+        if attempts and "valid" not in attempts:
+            failed.append(out)
+    review = build_review(extracted, sources, confidence, failed, get_settings().review_confidence_threshold)
     return {"result": {
         "claim_id": state.get("claim_id"),
-        "classification": state.get("classification", {}),
-        "extracted": {out: state.get(key) for _, (_, _, key, out, _) in AGENTS.items()},
+        "classification": classification,
+        "extracted": extracted,
+        "review": review,
         "errors": state.get("errors", []),
     }}
 
