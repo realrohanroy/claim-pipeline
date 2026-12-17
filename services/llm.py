@@ -20,6 +20,7 @@ from functools import lru_cache
 from openai import OpenAI
 
 from services.config import get_settings
+from services.tracing import wrap_client
 from services.errors import LLMCallError, LLMResponseError
 
 logger = logging.getLogger(__name__)
@@ -73,7 +74,7 @@ def _record(rec: CallRecord) -> None:
 @lru_cache(maxsize=1)
 def get_llm() -> OpenAI:
     settings = get_settings()
-    return OpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url)
+    return wrap_client(OpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url))
 
 
 @dataclass

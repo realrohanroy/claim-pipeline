@@ -6,8 +6,10 @@ from fastapi import FastAPI, Request
 from app.routes import router
 from services.logs import configure_logging
 from services.request_context import new_request_id, request_id
+from services.tracing import configure_tracing
 
 configure_logging()
+configure_tracing()
 
 logger = logging.getLogger("app")
 
