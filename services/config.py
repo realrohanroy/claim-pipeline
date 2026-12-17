@@ -24,6 +24,8 @@ class Settings:
     agent_max_retries: int = 2
     llm_logprobs: bool = True
     review_confidence_threshold: float = 0.9
+    max_upload_mb: float = 20.0
+    max_pages: int = 100
 
 
 def get_settings() -> Settings:
@@ -50,4 +52,7 @@ def get_settings() -> Settings:
         llm_logprobs=os.getenv("LLM_LOGPROBS", "true").lower() not in ("0", "false", "no"),
         # Fields below this confidence go on the needs_review list. Not tuned on the golden set.
         review_confidence_threshold=float(os.getenv("REVIEW_CONFIDENCE_THRESHOLD", "0.9")),
+        # Upload limits: bigger files or longer PDFs are refused before any OCR or LLM call.
+        max_upload_mb=float(os.getenv("MAX_UPLOAD_MB", "20")),
+        max_pages=int(os.getenv("MAX_PAGES", "100")),
     )

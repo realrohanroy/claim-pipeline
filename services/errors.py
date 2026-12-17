@@ -11,9 +11,11 @@ class PipelineError(Exception):
 
     code = "pipeline_error"
 
-    def __init__(self, message: str, *, stage: str):
+    def __init__(self, message: str, *, stage: str, code: str | None = None):
         super().__init__(message)
         self.stage = stage
+        if code:
+            self.code = code  # a more specific code than the class default
 
 
 class PDFReadError(PipelineError):

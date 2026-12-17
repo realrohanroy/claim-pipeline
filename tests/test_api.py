@@ -1,3 +1,4 @@
+import json
 import pytest
 from fastapi.testclient import TestClient
 
@@ -68,8 +69,8 @@ def test_response_does_not_echo_raw_pages(client, claim_pdf, replies):
     assert "Room charges" not in str(body)
 
 
-def test_unreadable_pdf_is_a_400(client, replies):
-    res = _post(client, b"this is not a pdf")
+def test_broken_pdf_is_a_400(client, replies):
+    res = _post(client, b"%PDF-1.7\n...truncated, no objects or trailer")  # PDF header, broken body
     assert res.status_code == 400
     assert res.json()["detail"]["code"] == "pdf_unreadable"
     assert replies.calls == []
@@ -90,3 +91,92 @@ def test_ocr_failure_is_reported_and_the_claim_continues(client, claim_pdf, repl
     body = _post(client, claim_pdf).json()
     assert body["errors"][0] == {"stage": "ocr", "code": "ocr_failed", "message": "OCR failed (OSError)", "pages": [3]}
     assert body["extracted"]["itemized_bill"] == BILL_REPLY
+
+
+# ---------------------------------------------------------------- Phase 5: request IDs, uploads, health
+
+def test_response_carries_request_id_and_logs_use_it(client, claim_pdf, replies, capsys):
+    from services.logs import configure_logging
+
+    configure_logging()
+    resp = client.post("/api/process", data={"claim_id": "CLM-TEST-1"},
+                       files={"file": ("claim.pdf", claim_pdf, "application/pdf")},
+                       headers={"X-Request-ID": "req-abc_123"})
+    assert resp.status_code == 200
+    assert resp.headers["X-Request-ID"] == "req-abc_123"
+    lines = [json.loads(l) for l in capsys.readouterr().err.splitlines() if l.startswith("{")]
+    events = {l["event"]: l for l in lines}
+    # Log lines from inside the graph (worker threads) carry the request's ID too.
+    for event in ("pages classified", "agent finished", "llm call", "request finished"):
+        assert events[event]["request_id"] == "req-abc_123", event
+    assert events["request finished"]["status"] == 200
+
+
+def test_unsafe_request_id_is_replaced(client):
+    resp = client.get("/health", headers={"X-Request-ID": "bad id\nwith newline"})
+    rid = resp.headers["X-Request-ID"]
+    assert rid != "bad id\nwith newline" and len(rid) == 32
+
+
+@pytest.mark.parametrize("body,status,code", [
+    (b"", 400, "empty_file"),
+    (b"<html>not a pdf</html>", 415, "not_a_pdf"),
+])
+def test_bad_uploads_are_refused_before_processing(client, fake_llm, body, status, code):
+    resp = client.post("/api/process", data={"claim_id": "CLM-1"}, files={"file": ("x.pdf", body, "application/pdf")})
+    assert resp.status_code == status
+    assert resp.json()["detail"]["code"] == code
+    assert fake_llm.calls == []
+
+
+def test_oversized_upload_is_refused(client, fake_llm, claim_pdf, monkeypatch):
+    monkeypatch.setenv("MAX_UPLOAD_MB", str(len(claim_pdf) / 2 / 1024 / 1024))
+    resp = _post(client, claim_pdf)
+    assert resp.status_code == 413 and resp.json()["detail"]["code"] == "file_too_large"
+    assert fake_llm.calls == []
+
+
+def test_too_many_pages_is_refused(client, fake_llm, claim_pdf, monkeypatch):
+    monkeypatch.setenv("MAX_PAGES", "3")
+    resp = _post(client, claim_pdf)
+    assert resp.status_code == 413 and resp.json()["detail"]["code"] == "too_many_pages"
+    assert fake_llm.calls == []
+
+
+@pytest.mark.parametrize("claim_id", ["", "has space", "x" * 65, "../etc"])
+def test_bad_claim_id_is_refused(client, fake_llm, claim_pdf, claim_id):
+    resp = client.post("/api/process", data={"claim_id": claim_id},
+                       files={"file": ("claim.pdf", claim_pdf, "application/pdf")})
+    assert resp.status_code == 422
+    assert fake_llm.calls == []
+
+
+def test_health_makes_no_calls(client, fake_llm):
+    assert client.get("/health").json() == {"status": "ok"}
+    assert fake_llm.calls == []
+
+
+def test_ready_reports_missing_pieces(client, monkeypatch):
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setenv("TESSERACT_CMD", "no-such-tesseract-binary")
+    resp = client.get("/ready")
+    assert resp.status_code == 503
+    assert resp.json() == {"status": "not_ready", "checks": {"tesseract": False, "llm_api_key": False}}
+
+
+def test_tracing_is_off_by_default_and_hides_content_when_on(monkeypatch):
+    import os
+
+    from services import tracing
+
+    monkeypatch.delenv("LANGSMITH_TRACING", raising=False)
+    monkeypatch.delenv("LANGCHAIN_TRACING_V2", raising=False)
+    client_obj = object()
+    assert tracing.wrap_client(client_obj) is client_obj
+
+    monkeypatch.setenv("LANGSMITH_TRACING", "true")
+    monkeypatch.delenv("LANGSMITH_HIDE_INPUTS", raising=False)
+    monkeypatch.delenv("LANGSMITH_HIDE_OUTPUTS", raising=False)
+    tracing.configure_tracing()
+    assert os.environ["LANGSMITH_HIDE_INPUTS"] == "true" and os.environ["LANGSMITH_HIDE_OUTPUTS"] == "true"

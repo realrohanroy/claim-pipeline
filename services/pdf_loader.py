@@ -31,11 +31,11 @@ def _scan_image_bytes(doc, page) -> bytes:
     return page.get_pixmap(dpi=get_settings().ocr_dpi).tobytes("png")
 
 
-def extract_pages_from_pdf(file_bytes: bytes, errors: list | None = None):
+def extract_pages_from_pdf(file_bytes: bytes, errors: list | None = None, max_pages: int | None = None):
     """Text of every page; pages without a text layer are OCRed.
 
     Raises PDFReadError if the bytes are not a readable PDF with at least one
-    page. If OCR fails on a page, that page gets empty text and the failure is
+    page, or (code too_many_pages) if it has more than max_pages pages. If OCR fails on a page, that page gets empty text and the failure is
     appended to `errors` when given.
     """
     try:
@@ -44,6 +44,9 @@ def extract_pages_from_pdf(file_bytes: bytes, errors: list | None = None):
         raise PDFReadError(f"not a readable PDF ({type(exc).__name__})", stage="pdf_loader") from exc
     if doc.page_count == 0:
         raise PDFReadError("PDF has no pages", stage="pdf_loader")
+    if max_pages is not None and doc.page_count > max_pages:
+        raise PDFReadError(f"PDF has {doc.page_count} pages; the limit is {max_pages}",
+                           stage="pdf_loader", code="too_many_pages")
 
     pages = []
     for i, page in enumerate(doc):
