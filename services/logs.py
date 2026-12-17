@@ -10,6 +10,8 @@ import json
 import logging
 import sys
 
+from services.request_context import request_id
+
 _STANDARD = set(vars(logging.makeLogRecord({}))) | {"message", "asctime"}
 
 
@@ -21,6 +23,9 @@ class JSONFormatter(logging.Formatter):
             "logger": record.name,
             "event": record.getMessage(),
         }
+        rid = request_id.get()
+        if rid:
+            entry["request_id"] = rid
         entry.update({k: v for k, v in vars(record).items() if k not in _STANDARD})
         if record.exc_info:
             entry["exc_type"] = record.exc_info[0].__name__
