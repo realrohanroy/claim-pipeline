@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: test eval eval-smoke eval-holdout eval-data
+.PHONY: test eval eval-smoke eval-holdout eval-data up down
 
 test:
 	$(PY) -m pytest --cov
@@ -16,3 +16,9 @@ eval-holdout:
 
 eval-data:
 	$(PY) -m evals.generate
+
+up:
+	docker compose up --build -d
+
+down:
+	docker compose down
