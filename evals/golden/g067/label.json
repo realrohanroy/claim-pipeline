@@ -1,0 +1,126 @@
+{
+  "id": "g067",
+  "split": "golden",
+  "label_version": 2,
+  "description": "claim bundle, 14 pages",
+  "tags": [
+    "bundle",
+    "scanned_pages",
+    "over_10_pages"
+  ],
+  "smoke": true,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "clean"
+    },
+    {
+      "page": 1,
+      "type": "other",
+      "scanned": "no"
+    },
+    {
+      "page": 2,
+      "type": "other",
+      "scanned": "no"
+    },
+    {
+      "page": 3,
+      "type": "other",
+      "scanned": "no"
+    },
+    {
+      "page": 4,
+      "type": "identity_document",
+      "scanned": "no"
+    },
+    {
+      "page": 5,
+      "type": "prescription",
+      "scanned": "no"
+    },
+    {
+      "page": 6,
+      "type": "investigation_report",
+      "scanned": "no"
+    },
+    {
+      "page": 7,
+      "type": "investigation_report",
+      "scanned": "no"
+    },
+    {
+      "page": 8,
+      "type": "cheque_or_bank_details",
+      "scanned": "no"
+    },
+    {
+      "page": 9,
+      "type": "cash_receipt",
+      "scanned": "clean"
+    },
+    {
+      "page": 10,
+      "type": "discharge_summary",
+      "scanned": "no"
+    },
+    {
+      "page": 11,
+      "type": "discharge_summary",
+      "scanned": "no"
+    },
+    {
+      "page": 12,
+      "type": "itemized_bill",
+      "scanned": "no"
+    },
+    {
+      "page": 13,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Kavya Dellacourt",
+      "date_of_birth": "1952-04-19",
+      "policy_number": "TST-201801-A"
+    },
+    "discharge": {
+      "diagnosis": "Cellulitis of right leg",
+      "admission_date": "2026-09-17",
+      "discharge_date": "2026-09-22",
+      "physician_name": "Dr. Vikram Hollowmere"
+    },
+    "bill": {
+      "items": [
+        {
+          "name": "Dietician consultation",
+          "amount": 1650.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 5600.0
+        },
+        {
+          "name": "IV fluids",
+          "amount": 1200.0
+        },
+        {
+          "name": "Nursing charges",
+          "amount": 2750.0
+        },
+        {
+          "name": "Ambulance charges",
+          "amount": 1400.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 11500.0
+        }
+      ],
+      "total_amount": 24100.0
+    }
+  }
+}

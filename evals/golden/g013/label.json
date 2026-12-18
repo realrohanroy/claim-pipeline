@@ -1,0 +1,23 @@
+{
+  "id": "g013",
+  "split": "golden",
+  "label_version": 2,
+  "description": "cheque_or_bank_details, 1 page(s), hard case: missing",
+  "tags": [
+    "hard",
+    "missing"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "cheque_or_bank_details",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": null
+  }
+}

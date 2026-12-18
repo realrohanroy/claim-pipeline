@@ -1,0 +1,134 @@
+[
+  {
+    "id": "h001",
+    "description": "claim_forms",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h002",
+    "description": "cheque_or_bank_details, hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h003",
+    "description": "identity_document, hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h004",
+    "description": "itemized_bill",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h005",
+    "description": "discharge_summary, hard case: scan_clean",
+    "tags": [
+      "hard",
+      "scan_clean"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h006",
+    "description": "prescription",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h007",
+    "description": "investigation_report, hard case: lookalike",
+    "tags": [
+      "hard",
+      "lookalike"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h008",
+    "description": "cash_receipt",
+    "tags": [
+      "normal"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h009",
+    "description": "other, hard case: blurry",
+    "tags": [
+      "hard",
+      "blurry"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h010",
+    "description": "itemized_bill, 2 page(s)",
+    "tags": [
+      "normal",
+      "multi_page"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h011",
+    "description": "discharge_summary, 1 page(s), hard case: mixed",
+    "tags": [
+      "hard",
+      "mixed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h012",
+    "description": "claim_forms, 1 page(s), hard case: missing",
+    "tags": [
+      "hard",
+      "missing"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h013",
+    "description": "investigation_report, 2 page(s)",
+    "tags": [
+      "normal",
+      "multi_page"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h014",
+    "description": "identity_document, 1 page(s), hard case: missing",
+    "tags": [
+      "hard",
+      "missing"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "h015",
+    "description": "claim bundle, 12 pages",
+    "tags": [
+      "bundle",
+      "over_10_pages",
+      "scanned_pages"
+    ],
+    "smoke": false
+  }
+]

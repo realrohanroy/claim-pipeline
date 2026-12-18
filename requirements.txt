@@ -1,0 +1,9 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+langgraph==1.2.24
+openai==3.60.0
+pydantic==2.14.4
+pymupdf==2.2
+pytesseract==0.3.13
+pillow==13.0.0

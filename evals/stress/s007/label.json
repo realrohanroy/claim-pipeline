@@ -1,0 +1,59 @@
+{
+  "id": "s007",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill, line 4 amount is not qty x rate",
+  "tags": [
+    "stress",
+    "line_arithmetic"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "X-ray chest PA view",
+          "amount": 1200.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 2200.0
+        },
+        {
+          "name": "Dietician consultation",
+          "amount": 300.0
+        },
+        {
+          "name": "Operation theatre charges",
+          "amount": 27750.0
+        },
+        {
+          "name": "Anaesthesia charges",
+          "amount": 17100.0
+        },
+        {
+          "name": "Ambulance charges",
+          "amount": 2400.0
+        }
+      ],
+      "total_amount": 50950.0
+    }
+  },
+  "review_expected": {
+    "flags": [
+      "itemized_bill.items[3]"
+    ],
+    "checks_fail": [
+      "bill_line_qty_times_rate"
+    ]
+  }
+}

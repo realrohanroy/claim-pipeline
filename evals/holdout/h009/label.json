@@ -1,0 +1,23 @@
+{
+  "id": "h009",
+  "split": "holdout",
+  "label_version": 2,
+  "description": "other, hard case: blurry",
+  "tags": [
+    "hard",
+    "blurry"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "other",
+      "scanned": "blurry"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": null
+  }
+}

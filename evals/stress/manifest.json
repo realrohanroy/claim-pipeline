@@ -1,0 +1,245 @@
+[
+  {
+    "id": "s001",
+    "description": "itemized bill, printed total is wrong (a line left out)",
+    "tags": [
+      "stress",
+      "total_mismatch"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s002",
+    "description": "itemized bill, printed total is wrong (a line left out)",
+    "tags": [
+      "stress",
+      "total_mismatch"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s003",
+    "description": "itemized bill, printed total is wrong (off by 1,000)",
+    "tags": [
+      "stress",
+      "total_mismatch"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s004",
+    "description": "itemized bill, printed total is wrong (a line counted twice)",
+    "tags": [
+      "stress",
+      "total_mismatch"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s005",
+    "description": "itemized bill, line 1 amount is not qty x rate",
+    "tags": [
+      "stress",
+      "line_arithmetic"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s006",
+    "description": "itemized bill, line 1 amount is not qty x rate",
+    "tags": [
+      "stress",
+      "line_arithmetic"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s007",
+    "description": "itemized bill, line 4 amount is not qty x rate",
+    "tags": [
+      "stress",
+      "line_arithmetic"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s008",
+    "description": "itemized bill, line 1 amount is not qty x rate",
+    "tags": [
+      "stress",
+      "line_arithmetic"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s009",
+    "description": "discharge summary, discharge date before admission date",
+    "tags": [
+      "stress",
+      "dates_reversed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s010",
+    "description": "discharge summary, discharge date before admission date",
+    "tags": [
+      "stress",
+      "dates_reversed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s011",
+    "description": "discharge summary, discharge date before admission date",
+    "tags": [
+      "stress",
+      "dates_reversed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s012",
+    "description": "discharge summary, discharge date before admission date",
+    "tags": [
+      "stress",
+      "dates_reversed"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s013",
+    "description": "ID card and discharge summary, date of birth after admission",
+    "tags": [
+      "stress",
+      "birth_after_admission"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s014",
+    "description": "ID card and discharge summary, date of birth after admission",
+    "tags": [
+      "stress",
+      "birth_after_admission"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s015",
+    "description": "ID card and discharge summary, date of birth after admission",
+    "tags": [
+      "stress",
+      "birth_after_admission"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s016",
+    "description": "itemized bill with no total printed",
+    "tags": [
+      "stress",
+      "missing_total"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s017",
+    "description": "itemized bill with no total printed",
+    "tags": [
+      "stress",
+      "missing_total"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s018",
+    "description": "itemized bill with no total printed",
+    "tags": [
+      "stress",
+      "missing_total"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s019",
+    "description": "discharge summary with no diagnosis printed",
+    "tags": [
+      "stress",
+      "missing_diagnosis"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s020",
+    "description": "discharge summary with no diagnosis printed",
+    "tags": [
+      "stress",
+      "missing_diagnosis"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s021",
+    "description": "discharge summary with no diagnosis printed",
+    "tags": [
+      "stress",
+      "missing_diagnosis"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s022",
+    "description": "itemized bill, consistent (control)",
+    "tags": [
+      "stress",
+      "control"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s023",
+    "description": "itemized bill, consistent (control)",
+    "tags": [
+      "stress",
+      "control"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s024",
+    "description": "discharge summary, consistent (control)",
+    "tags": [
+      "stress",
+      "control"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s025",
+    "description": "discharge summary, consistent (control)",
+    "tags": [
+      "stress",
+      "control"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s026",
+    "description": "ID card and discharge summary, consistent (control)",
+    "tags": [
+      "stress",
+      "control"
+    ],
+    "smoke": false
+  },
+  {
+    "id": "s027",
+    "description": "ID card and discharge summary, consistent (control)",
+    "tags": [
+      "stress",
+      "control"
+    ],
+    "smoke": false
+  }
+]

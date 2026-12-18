@@ -1,0 +1,27 @@
+{
+  "id": "g007",
+  "split": "golden",
+  "label_version": 2,
+  "description": "claim_forms, 1 page(s), hard case: lookalike",
+  "tags": [
+    "hard",
+    "lookalike"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Imran Dellacourt",
+      "date_of_birth": "1962-05-24",
+      "policy_number": "TST-985783-F"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "s010",
+  "split": "stress",
+  "label_version": 2,
+  "description": "discharge summary, discharge date before admission date",
+  "tags": [
+    "stress",
+    "dates_reversed"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Asha Larkmoor",
+      "date_of_birth": "1955-06-08",
+      "policy_number": null
+    },
+    "discharge": {
+      "diagnosis": "Cellulitis of right leg",
+      "admission_date": "2026-01-29",
+      "discharge_date": "2026-01-26",
+      "physician_name": "Dr. Farhan Penhallow"
+    },
+    "bill": null
+  },
+  "review_expected": {
+    "flags": [
+      "discharge_summary.admission_date",
+      "discharge_summary.discharge_date"
+    ],
+    "checks_fail": [
+      "discharge_not_before_admission"
+    ]
+  }
+}

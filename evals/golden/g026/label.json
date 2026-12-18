@@ -1,0 +1,43 @@
+{
+  "id": "g026",
+  "split": "golden",
+  "label_version": 2,
+  "description": "itemized_bill, 1 page(s), hard case: blurry",
+  "tags": [
+    "hard",
+    "blurry"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "blurry"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Doctor consultation",
+          "amount": 2100.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 1100.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 9000.0
+        },
+        {
+          "name": "Operation theatre charges",
+          "amount": 14500.0
+        }
+      ],
+      "total_amount": 26700.0
+    }
+  }
+}

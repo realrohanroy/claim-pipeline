@@ -1,0 +1,45 @@
+{
+  "id": "s015",
+  "split": "stress",
+  "label_version": 2,
+  "description": "ID card and discharge summary, date of birth after admission",
+  "tags": [
+    "stress",
+    "birth_after_admission"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Leela Larkmoor",
+      "date_of_birth": "2026-11-30",
+      "policy_number": "TST-411824-B"
+    },
+    "discharge": {
+      "diagnosis": "Cellulitis of right leg",
+      "admission_date": "2026-05-03",
+      "discharge_date": "2026-05-09",
+      "physician_name": "Dr. Tara Hollowmere"
+    },
+    "bill": null
+  },
+  "review_expected": {
+    "flags": [
+      "id.date_of_birth"
+    ],
+    "checks_fail": [
+      "birth_before_admission"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "g031",
+  "split": "golden",
+  "label_version": 2,
+  "description": "discharge_summary, 1 page(s)",
+  "tags": [
+    "normal"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Kavya Hollowmere",
+      "date_of_birth": null,
+      "policy_number": "TST-148103-F"
+    },
+    "discharge": {
+      "diagnosis": "Type 2 diabetes mellitus with hyperglycaemia",
+      "admission_date": "2026-08-11",
+      "discharge_date": "2026-08-12",
+      "physician_name": "Dr. Kabir Quillfeather"
+    },
+    "bill": null
+  }
+}

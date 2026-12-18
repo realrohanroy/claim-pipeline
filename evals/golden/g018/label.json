@@ -1,0 +1,27 @@
+{
+  "id": "g018",
+  "split": "golden",
+  "label_version": 2,
+  "description": "identity_document, 1 page(s), hard case: scan_clean",
+  "tags": [
+    "hard",
+    "scan_clean"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "clean"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Leela Brackenridge",
+      "date_of_birth": "2002-04-03",
+      "policy_number": null
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

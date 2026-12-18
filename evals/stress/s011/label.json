@@ -1,0 +1,41 @@
+{
+  "id": "s011",
+  "split": "stress",
+  "label_version": 2,
+  "description": "discharge summary, discharge date before admission date",
+  "tags": [
+    "stress",
+    "dates_reversed"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Farhan Oakhaven",
+      "date_of_birth": null,
+      "policy_number": "TST-301514-E"
+    },
+    "discharge": {
+      "diagnosis": "Acute appendicitis",
+      "admission_date": "2026-10-13",
+      "discharge_date": "2026-10-05",
+      "physician_name": "Dr. Leela Corvane"
+    },
+    "bill": null
+  },
+  "review_expected": {
+    "flags": [
+      "discharge_summary.admission_date",
+      "discharge_summary.discharge_date"
+    ],
+    "checks_fail": [
+      "discharge_not_before_admission"
+    ]
+  }
+}

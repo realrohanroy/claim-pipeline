@@ -1,0 +1,27 @@
+{
+  "id": "g004",
+  "split": "golden",
+  "label_version": 2,
+  "description": "claim_forms, 1 page(s), hard case: scan_clean",
+  "tags": [
+    "hard",
+    "scan_clean"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "clean"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Sana Larkmoor",
+      "date_of_birth": "1995-05-03",
+      "policy_number": "TST-934481-B"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

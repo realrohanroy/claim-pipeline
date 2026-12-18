@@ -1,0 +1,27 @@
+{
+  "id": "g020",
+  "split": "golden",
+  "label_version": 2,
+  "description": "identity_document, 1 page(s), hard case: mixed",
+  "tags": [
+    "hard",
+    "mixed"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Kabir Quillfeather",
+      "date_of_birth": "1979-02-07",
+      "policy_number": "TST-434246-D"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

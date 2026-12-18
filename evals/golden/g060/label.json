@@ -1,0 +1,23 @@
+{
+  "id": "g060",
+  "split": "golden",
+  "label_version": 2,
+  "description": "other, 1 page(s), hard case: scan_clean",
+  "tags": [
+    "hard",
+    "scan_clean"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "other",
+      "scanned": "clean"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": null
+  }
+}

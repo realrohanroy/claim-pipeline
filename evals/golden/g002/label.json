@@ -1,0 +1,26 @@
+{
+  "id": "g002",
+  "split": "golden",
+  "label_version": 2,
+  "description": "claim_forms, 1 page(s)",
+  "tags": [
+    "normal"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Farhan Marrowind",
+      "date_of_birth": "1998-10-27",
+      "policy_number": "TST-145734-B"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

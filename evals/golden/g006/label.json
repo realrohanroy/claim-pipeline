@@ -1,0 +1,27 @@
+{
+  "id": "g006",
+  "split": "golden",
+  "label_version": 2,
+  "description": "claim_forms, 1 page(s), hard case: mixed",
+  "tags": [
+    "hard",
+    "mixed"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Neel Wrenfield",
+      "date_of_birth": "1997-08-24",
+      "policy_number": "TST-587833-F"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

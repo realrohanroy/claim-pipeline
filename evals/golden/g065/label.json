@@ -1,0 +1,100 @@
+{
+  "id": "g065",
+  "split": "golden",
+  "label_version": 2,
+  "description": "claim bundle, 9 pages",
+  "tags": [
+    "bundle",
+    "scanned_pages"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "other",
+      "scanned": "no"
+    },
+    {
+      "page": 2,
+      "type": "identity_document",
+      "scanned": "clean"
+    },
+    {
+      "page": 3,
+      "type": "prescription",
+      "scanned": "no"
+    },
+    {
+      "page": 4,
+      "type": "investigation_report",
+      "scanned": "no"
+    },
+    {
+      "page": 5,
+      "type": "cheque_or_bank_details",
+      "scanned": "no"
+    },
+    {
+      "page": 6,
+      "type": "cash_receipt",
+      "scanned": "no"
+    },
+    {
+      "page": 7,
+      "type": "discharge_summary",
+      "scanned": "no"
+    },
+    {
+      "page": 8,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Farhan Hollowmere",
+      "date_of_birth": "1986-01-03",
+      "policy_number": "TST-981543-F"
+    },
+    "discharge": {
+      "diagnosis": "Dengue fever",
+      "admission_date": "2026-03-26",
+      "discharge_date": "2026-03-29",
+      "physician_name": "Dr. Imran Fenwhistle"
+    },
+    "bill": {
+      "items": [
+        {
+          "name": "X-ray chest PA view",
+          "amount": 600.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 850.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 4950.0
+        },
+        {
+          "name": "ECG",
+          "amount": 750.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 8850.0
+        },
+        {
+          "name": "Anaesthesia charges",
+          "amount": 7800.0
+        }
+      ],
+      "total_amount": 23800.0
+    }
+  }
+}

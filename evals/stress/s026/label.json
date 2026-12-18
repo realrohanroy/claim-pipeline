@@ -1,0 +1,41 @@
+{
+  "id": "s026",
+  "split": "stress",
+  "label_version": 2,
+  "description": "ID card and discharge summary, consistent (control)",
+  "tags": [
+    "stress",
+    "control"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Meera Quillfeather",
+      "date_of_birth": "1968-07-26",
+      "policy_number": "TST-879597-C"
+    },
+    "discharge": {
+      "diagnosis": "Acute bronchitis",
+      "admission_date": "2026-03-31",
+      "discharge_date": "2026-04-06",
+      "physician_name": "Dr. Leela Dellacourt"
+    },
+    "bill": null
+  },
+  "review_expected": {
+    "flags": [],
+    "checks_fail": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "g015",
+  "split": "golden",
+  "label_version": 2,
+  "description": "identity_document, 1 page(s)",
+  "tags": [
+    "normal"
+  ],
+  "smoke": true,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Kavya Sablecrest",
+      "date_of_birth": "1953-10-29",
+      "policy_number": null
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

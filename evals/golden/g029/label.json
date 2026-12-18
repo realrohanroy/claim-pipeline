@@ -1,0 +1,31 @@
+{
+  "id": "g029",
+  "split": "golden",
+  "label_version": 2,
+  "description": "discharge_summary, 1 page(s)",
+  "tags": [
+    "normal"
+  ],
+  "smoke": true,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Omar Dellacourt",
+      "date_of_birth": "1950-01-09",
+      "policy_number": null
+    },
+    "discharge": {
+      "diagnosis": "Cellulitis of right leg",
+      "admission_date": "2026-06-17",
+      "discharge_date": "2026-06-21",
+      "physician_name": "Dr. Riya Rookwell"
+    },
+    "bill": null
+  }
+}

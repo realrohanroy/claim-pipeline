@@ -1,0 +1,88 @@
+{
+  "id": "g023",
+  "split": "golden",
+  "label_version": 2,
+  "description": "itemized_bill, 2 page(s)",
+  "tags": [
+    "normal",
+    "multi_page"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Operation theatre charges",
+          "amount": 20700.0
+        },
+        {
+          "name": "Ambulance charges",
+          "amount": 3600.0
+        },
+        {
+          "name": "ECG",
+          "amount": 300.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 800.0
+        },
+        {
+          "name": "Nursing charges",
+          "amount": 2400.0
+        },
+        {
+          "name": "X-ray chest PA view",
+          "amount": 650.0
+        },
+        {
+          "name": "Doctor consultation",
+          "amount": 3750.0
+        },
+        {
+          "name": "Dietician consultation",
+          "amount": 1050.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 5100.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 4400.0
+        },
+        {
+          "name": "Anaesthesia charges",
+          "amount": 2700.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 10400.0
+        },
+        {
+          "name": "IV fluids",
+          "amount": 150.0
+        },
+        {
+          "name": "Blood transfusion charges",
+          "amount": 5250.0
+        }
+      ],
+      "total_amount": 61250.0
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "g005",
+  "split": "golden",
+  "label_version": 2,
+  "description": "claim_forms, 1 page(s), hard case: blurry",
+  "tags": [
+    "hard",
+    "blurry"
+  ],
+  "smoke": true,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "blurry"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Riya Brackenridge",
+      "date_of_birth": "1967-08-05",
+      "policy_number": "TST-353741-A"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

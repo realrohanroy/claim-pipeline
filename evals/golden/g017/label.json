@@ -1,0 +1,26 @@
+{
+  "id": "g017",
+  "split": "golden",
+  "label_version": 2,
+  "description": "identity_document, 1 page(s)",
+  "tags": [
+    "normal"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Asha Sablecrest",
+      "date_of_birth": "1981-02-14",
+      "policy_number": "TST-975298-E"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

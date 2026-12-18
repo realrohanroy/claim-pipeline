@@ -1,0 +1,67 @@
+{
+  "id": "s001",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill, printed total is wrong (a line left out)",
+  "tags": [
+    "stress",
+    "total_mismatch"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Dietician consultation",
+          "amount": 1050.0
+        },
+        {
+          "name": "Doctor consultation",
+          "amount": 1200.0
+        },
+        {
+          "name": "Ambulance charges",
+          "amount": 3800.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 10000.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 1900.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 850.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 1900.0
+        },
+        {
+          "name": "Anaesthesia charges",
+          "amount": 14850.0
+        }
+      ],
+      "total_amount": 20700.0
+    }
+  },
+  "review_expected": {
+    "flags": [
+      "itemized_bill.total_amount"
+    ],
+    "checks_fail": [
+      "bill_items_sum_to_total"
+    ]
+  }
+}

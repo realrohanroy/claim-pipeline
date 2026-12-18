@@ -1,0 +1,37 @@
+{
+  "id": "g030",
+  "split": "golden",
+  "label_version": 2,
+  "description": "discharge_summary, 2 page(s)",
+  "tags": [
+    "normal",
+    "multi_page"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Ira Ashgrove",
+      "date_of_birth": null,
+      "policy_number": "TST-274897-F"
+    },
+    "discharge": {
+      "diagnosis": "Fracture of left distal radius",
+      "admission_date": "2026-03-08",
+      "discharge_date": "2026-03-09",
+      "physician_name": "Dr. Imran Brackenridge"
+    },
+    "bill": null
+  }
+}

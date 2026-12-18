@@ -1,0 +1,65 @@
+{
+  "id": "s016",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill with no total printed",
+  "tags": [
+    "stress",
+    "missing_total"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Doctor consultation",
+          "amount": 2000.0
+        },
+        {
+          "name": "Ambulance charges",
+          "amount": 2800.0
+        },
+        {
+          "name": "ECG",
+          "amount": 250.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 6600.0
+        },
+        {
+          "name": "Dietician consultation",
+          "amount": 700.0
+        },
+        {
+          "name": "Nursing charges",
+          "amount": 3150.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 12950.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 3900.0
+        }
+      ],
+      "total_amount": null
+    }
+  },
+  "review_expected": {
+    "flags": [
+      "itemized_bill.total_amount"
+    ],
+    "checks_fail": []
+  }
+}

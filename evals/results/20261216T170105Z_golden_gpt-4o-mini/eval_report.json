@@ -1,0 +1,4455 @@
+{
+  "meta": {
+    "split": "golden",
+    "model": "gpt-4o-mini",
+    "started_at": "2026-12-16T17:01:05Z",
+    "git_commit": "76cafed",
+    "documents": 67,
+    "label_version": 2,
+    "limit": null
+  },
+  "headline": {
+    "routing_page_accuracy": 1.0,
+    "id_f1": 0.9922480620155039,
+    "discharge_f1": 0.9647058823529412,
+    "bill_f1": 0.9590643274853802,
+    "schema_validity": 0.9574468085106383
+  },
+  "metrics": {
+    "routing": {
+      "page_accuracy": 1.0,
+      "pages_correct": 109,
+      "pages_total": 109,
+      "documents_fully_correct": 67,
+      "documents_total": 67,
+      "per_class": {
+        "claim_forms": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "support": 11
+        },
+        "cheque_or_bank_details": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "support": 11
+        },
+        "identity_document": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "support": 11
+        },
+        "itemized_bill": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "support": 13
+        },
+        "discharge_summary": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "support": 14
+        },
+        "prescription": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "support": 11
+        },
+        "investigation_report": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "support": 14
+        },
+        "cash_receipt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "support": 11
+        },
+        "other": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "support": 13
+        }
+      },
+      "confusion": {
+        "claim_forms": {
+          "claim_forms": 11
+        },
+        "cheque_or_bank_details": {
+          "cheque_or_bank_details": 11
+        },
+        "identity_document": {
+          "identity_document": 11
+        },
+        "itemized_bill": {
+          "itemized_bill": 13
+        },
+        "discharge_summary": {
+          "discharge_summary": 14
+        },
+        "prescription": {
+          "prescription": 11
+        },
+        "investigation_report": {
+          "investigation_report": 14
+        },
+        "cash_receipt": {
+          "cash_receipt": 11
+        },
+        "other": {
+          "other": 13
+        }
+      }
+    },
+    "fields": {
+      "agents": {
+        "id": {
+          "precision": 1.0,
+          "recall": 0.9846153846153847,
+          "f1": 0.9922480620155039,
+          "tp": 64,
+          "fp": 0,
+          "fn": 1,
+          "per_field": {
+            "patient_name": {
+              "precision": 1.0,
+              "recall": 0.96,
+              "f1": 0.9795918367346939,
+              "tp": 24,
+              "fp": 0,
+              "fn": 1
+            },
+            "date_of_birth": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 22,
+              "fp": 0,
+              "fn": 0
+            },
+            "policy_number": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "discharge": {
+          "precision": 1.0,
+          "recall": 0.9318181818181818,
+          "f1": 0.9647058823529412,
+          "tp": 41,
+          "fp": 0,
+          "fn": 3,
+          "per_field": {
+            "diagnosis": {
+              "precision": 1.0,
+              "recall": 0.9090909090909091,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 0,
+              "fn": 1
+            },
+            "admission_date": {
+              "precision": 1.0,
+              "recall": 0.9090909090909091,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 0,
+              "fn": 1
+            },
+            "discharge_date": {
+              "precision": 1.0,
+              "recall": 0.9090909090909091,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 0,
+              "fn": 1
+            },
+            "physician_name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 11,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "diagnosis_fuzzy_match": {
+            "match": 10,
+            "total": 11
+          }
+        },
+        "bill": {
+          "precision": 1.0,
+          "recall": 0.9213483146067416,
+          "f1": 0.9590643274853802,
+          "tp": 82,
+          "fp": 0,
+          "fn": 7,
+          "per_field": {
+            "total_amount": {
+              "precision": 1.0,
+              "recall": 0.9090909090909091,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 0,
+              "fn": 1
+            },
+            "line_items": {
+              "precision": 1.0,
+              "recall": 0.9230769230769231,
+              "f1": 0.9600000000000001,
+              "tp": 72,
+              "fp": 0,
+              "fn": 6
+            }
+          }
+        }
+      },
+      "macro_f1": 0.9720060906179416,
+      "documents_exact_match": 65,
+      "documents_total": 67,
+      "exact_match_rate": 0.9701492537313433
+    },
+    "schema": {
+      "validity": 0.9574468085106383,
+      "valid": 45,
+      "total": 47,
+      "per_agent": {
+        "id": {
+          "valid": 25
+        },
+        "discharge": {
+          "valid": 11
+        },
+        "bill": {
+          "valid": 9,
+          "schema_error": 1,
+          "empty_or_unparsed": 1
+        }
+      },
+      "note": "The pipeline has no repair retries yet, so every output counts as a first try."
+    },
+    "runtime": {
+      "job_success_rate": 1.0,
+      "jobs_ok": 67,
+      "jobs_total": 67,
+      "latency_p50_s": 1.535633300023619,
+      "latency_p95_s": 8.473924119991716,
+      "prompt_tokens_per_doc": 655.820895522388,
+      "completion_tokens_per_doc": 323.4776119402985,
+      "cost_per_doc_usd": null,
+      "cost_note": "No verified price for this model in evals/pricing.json, so cost is not reported."
+    }
+  },
+  "documents": [
+    {
+      "id": "g001",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Riya Brackenridge",
+          "date_of_birth": "November 22, 1983",
+          "policy_number": "TST-767184-H"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.923056399973575,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 362,
+          "completion_tokens": 8,
+          "latency_s": 1.517,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 272,
+          "completion_tokens": 42,
+          "latency_s": 1.386,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 634,
+      "completion_tokens": 50,
+      "cost_usd": null
+    },
+    {
+      "id": "g002",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Farhan Marrowind",
+          "date_of_birth": "27/10/1998",
+          "policy_number": "TST-145734-B"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.118027599994093,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 362,
+          "completion_tokens": 8,
+          "latency_s": 0.84,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 272,
+          "completion_tokens": 41,
+          "latency_s": 1.269,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 634,
+      "completion_tokens": 49,
+      "cost_usd": null
+    },
+    {
+      "id": "g003",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Anika Brackenridge",
+          "date_of_birth": "28/08/1950",
+          "policy_number": "TST-847822-D"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.3583843000233173,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 359,
+          "completion_tokens": 8,
+          "latency_s": 0.859,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 269,
+          "completion_tokens": 41,
+          "latency_s": 1.49,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 628,
+      "completion_tokens": 49,
+      "cost_usd": null
+    },
+    {
+      "id": "g004",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Sana Larkmoor",
+          "date_of_birth": "May 03, 1995",
+          "policy_number": "TST-934481-B"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 3.0428639999590814,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 353,
+          "completion_tokens": 8,
+          "latency_s": 0.961,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 263,
+          "completion_tokens": 42,
+          "latency_s": 1.489,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 616,
+      "completion_tokens": 50,
+      "cost_usd": null
+    },
+    {
+      "id": "g005",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Riya Brackenridge",
+          "date_of_birth": "1967-08-05",
+          "policy_number": "TST-353741-A"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 3.1077422000234947,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 353,
+          "completion_tokens": 8,
+          "latency_s": 0.869,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 263,
+          "completion_tokens": 41,
+          "latency_s": 1.736,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 616,
+      "completion_tokens": 49,
+      "cost_usd": null
+    },
+    {
+      "id": "g006",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Neel Wrenfield",
+          "date_of_birth": "1997-08-24",
+          "policy_number": "TST-587833-F"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 3.387039099994581,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 371,
+          "completion_tokens": 8,
+          "latency_s": 0.939,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 281,
+          "completion_tokens": 41,
+          "latency_s": 2.439,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 652,
+      "completion_tokens": 49,
+      "cost_usd": null
+    },
+    {
+      "id": "g007",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Imran Dellacourt",
+          "date_of_birth": "24 May 1962",
+          "policy_number": "TST-985783-F"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.269236800028011,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 394,
+          "completion_tokens": 8,
+          "latency_s": 0.873,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 304,
+          "completion_tokens": 40,
+          "latency_s": 1.387,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 698,
+      "completion_tokens": 48,
+      "cost_usd": null
+    },
+    {
+      "id": "g008",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cheque_or_bank_details"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [
+          0
+        ],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.0696799000143073,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 292,
+          "completion_tokens": 11,
+          "latency_s": 1.062,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 292,
+      "completion_tokens": 11,
+      "cost_usd": null
+    },
+    {
+      "id": "g009",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cheque_or_bank_details"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [
+          0
+        ],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.805320700048469,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 293,
+          "completion_tokens": 11,
+          "latency_s": 0.798,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 293,
+      "completion_tokens": 11,
+      "cost_usd": null
+    },
+    {
+      "id": "g010",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cheque_or_bank_details"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [
+          0
+        ],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.1380527999717742,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 296,
+          "completion_tokens": 11,
+          "latency_s": 1.13,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 296,
+      "completion_tokens": 11,
+      "cost_usd": null
+    },
+    {
+      "id": "g011",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cheque_or_bank_details"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [
+          0
+        ],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.3614220999879763,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 289,
+          "completion_tokens": 11,
+          "latency_s": 0.948,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 289,
+      "completion_tokens": 11,
+      "cost_usd": null
+    },
+    {
+      "id": "g012",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cheque_or_bank_details"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [
+          0
+        ],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.43453969998518,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 296,
+          "completion_tokens": 11,
+          "latency_s": 1.001,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 296,
+      "completion_tokens": 11,
+      "cost_usd": null
+    },
+    {
+      "id": "g013",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cheque_or_bank_details"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [
+          0
+        ],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.0623878999613225,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 287,
+          "completion_tokens": 11,
+          "latency_s": 1.054,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 287,
+      "completion_tokens": 11,
+      "cost_usd": null
+    },
+    {
+      "id": "g014",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cheque_or_bank_details"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [
+          0
+        ],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.2214341000071727,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 304,
+          "completion_tokens": 11,
+          "latency_s": 1.214,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 304,
+      "completion_tokens": 11,
+      "cost_usd": null
+    },
+    {
+      "id": "g015",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "identity_document"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Kavya Sablecrest",
+          "date_of_birth": "29/10/1953",
+          "policy_number": null
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [
+          0
+        ],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.377298300038092,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 295,
+          "completion_tokens": 8,
+          "latency_s": 0.799,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 205,
+          "completion_tokens": 36,
+          "latency_s": 1.571,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 500,
+      "completion_tokens": 44,
+      "cost_usd": null
+    },
+    {
+      "id": "g016",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "identity_document"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Nisha Dellacourt",
+          "date_of_birth": "27/07/1991",
+          "policy_number": "TST-964019-C"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [
+          0
+        ],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 3.0134902999852784,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 285,
+          "completion_tokens": 8,
+          "latency_s": 0.96,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 195,
+          "completion_tokens": 41,
+          "latency_s": 2.045,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 480,
+      "completion_tokens": 49,
+      "cost_usd": null
+    },
+    {
+      "id": "g017",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "identity_document"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Asha Sablecrest",
+          "date_of_birth": "1981-02-14",
+          "policy_number": "TST-975298-E"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [
+          0
+        ],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.072758199996315,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 285,
+          "completion_tokens": 8,
+          "latency_s": 0.706,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 195,
+          "completion_tokens": 41,
+          "latency_s": 1.359,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 480,
+      "completion_tokens": 49,
+      "cost_usd": null
+    },
+    {
+      "id": "g018",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "identity_document"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Leela Brackenridge",
+          "date_of_birth": "03 Apr 2002",
+          "policy_number": null
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [
+          0
+        ],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 3.2159721000352874,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 294,
+          "completion_tokens": 8,
+          "latency_s": 1.409,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 204,
+          "completion_tokens": 34,
+          "latency_s": 1.389,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 498,
+      "completion_tokens": 42,
+      "cost_usd": null
+    },
+    {
+      "id": "g019",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "identity_document"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Kabir Larkmoor",
+          "date_of_birth": "February 04, 1984",
+          "policy_number": null
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [
+          0
+        ],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.458416599954944,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 295,
+          "completion_tokens": 8,
+          "latency_s": 0.742,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 205,
+          "completion_tokens": 36,
+          "latency_s": 1.337,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 500,
+      "completion_tokens": 44,
+      "cost_usd": null
+    },
+    {
+      "id": "g020",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "identity_document"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Kabir Quillfeather",
+          "date_of_birth": "February 07, 1979",
+          "policy_number": "TST-434246-D"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [
+          0
+        ],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.266335499996785,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 298,
+          "completion_tokens": 8,
+          "latency_s": 0.902,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 208,
+          "completion_tokens": 43,
+          "latency_s": 1.356,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 506,
+      "completion_tokens": 51,
+      "cost_usd": null
+    },
+    {
+      "id": "g021",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "identity_document"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Ira Corvane",
+          "date_of_birth": "1961-02-21",
+          "policy_number": "TST-606564-D"
+        },
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [
+          0
+        ],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.2446309000370093,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 327,
+          "completion_tokens": 8,
+          "latency_s": 0.797,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 237,
+          "completion_tokens": 41,
+          "latency_s": 1.439,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 564,
+      "completion_tokens": 49,
+      "cost_usd": null
+    },
+    {
+      "id": "g022",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {
+          "items": [
+            {
+              "name": "Ultrasound abdomen",
+              "qty": 1,
+              "rate": 1350,
+              "amount": 1350
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": 3,
+              "rate": 400,
+              "amount": 1200
+            },
+            {
+              "name": "Nursing charges",
+              "qty": 8,
+              "rate": 850,
+              "amount": 6800
+            },
+            {
+              "name": "Dietician consultation",
+              "qty": 3,
+              "rate": 600,
+              "amount": 1800
+            },
+            {
+              "name": "Doctor consultation",
+              "qty": 3,
+              "rate": 600,
+              "amount": 1800
+            },
+            {
+              "name": "ECG",
+              "qty": 3,
+              "rate": 250,
+              "amount": 750
+            },
+            {
+              "name": "Ambulance charges",
+              "qty": 2,
+              "rate": 1450,
+              "amount": 2900
+            },
+            {
+              "name": "IV fluids",
+              "qty": 1,
+              "rate": 200,
+              "amount": 200
+            }
+          ],
+          "total_amount": 16800
+        }
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [
+          0
+        ],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 6.197294700017665,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 454,
+          "completion_tokens": 9,
+          "latency_s": 0.776,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 374,
+          "completion_tokens": 298,
+          "latency_s": 5.413,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 828,
+      "completion_tokens": 307,
+      "cost_usd": null
+    },
+    {
+      "id": "g023",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "itemized_bill",
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {
+          "items": [
+            {
+              "name": "Operation theatre charges",
+              "qty": 2,
+              "rate": 10350.0,
+              "amount": 20700.0
+            },
+            {
+              "name": "Ambulance charges",
+              "qty": 3,
+              "rate": 1200.0,
+              "amount": 3600.0
+            },
+            {
+              "name": "ECG",
+              "qty": 1,
+              "rate": 300.0,
+              "amount": 300.0
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": 1,
+              "rate": 800.0,
+              "amount": 800.0
+            },
+            {
+              "name": "Nursing charges",
+              "qty": 4,
+              "rate": 600.0,
+              "amount": 2400.0
+            },
+            {
+              "name": "X-ray chest PA view",
+              "qty": 1,
+              "rate": 650.0,
+              "amount": 650.0
+            },
+            {
+              "name": "Doctor consultation",
+              "qty": 3,
+              "rate": 1250.0,
+              "amount": 3750.0
+            },
+            {
+              "name": "Dietician consultation",
+              "qty": 3,
+              "rate": 350.0,
+              "amount": 1050.0
+            },
+            {
+              "name": "Ultrasound abdomen",
+              "qty": 3,
+              "rate": 1700.0,
+              "amount": 5100.0
+            },
+            {
+              "name": "Laboratory tests",
+              "qty": 2,
+              "rate": 2200.0,
+              "amount": 4400.0
+            },
+            {
+              "name": "Anaesthesia charges",
+              "qty": 1,
+              "rate": 2700.0,
+              "amount": 2700.0
+            },
+            {
+              "name": "Room charges (general ward)",
+              "qty": 4,
+              "rate": 2600.0,
+              "amount": 10400.0
+            },
+            {
+              "name": "IV fluids",
+              "qty": 1,
+              "rate": 150.0,
+              "amount": 150.0
+            },
+            {
+              "name": "Blood transfusion charges",
+              "qty": 3,
+              "rate": 1750.0,
+              "amount": 5250.0
+            }
+          ],
+          "total_amount": 61250.0
+        }
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [
+          0,
+          1
+        ],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 10.30372789996909,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 603,
+          "completion_tokens": 14,
+          "latency_s": 1.014,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 525,
+          "completion_tokens": 575,
+          "latency_s": 9.281,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 1128,
+      "completion_tokens": 589,
+      "cost_usd": null
+    },
+    {
+      "id": "g024",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {
+          "items": [
+            {
+              "name": "Physiotherapy session",
+              "qty": 1,
+              "rate": 800.0,
+              "amount": 800.0
+            },
+            {
+              "name": "Ultrasound abdomen",
+              "qty": 1,
+              "rate": 1750.0,
+              "amount": 1750.0
+            },
+            {
+              "name": "Nursing charges",
+              "qty": 6,
+              "rate": 750.0,
+              "amount": 4500.0
+            },
+            {
+              "name": "Pharmacy",
+              "qty": 3,
+              "rate": 3250.0,
+              "amount": 9750.0
+            },
+            {
+              "name": "IV fluids",
+              "qty": 3,
+              "rate": 250.0,
+              "amount": 750.0
+            },
+            {
+              "name": "Blood transfusion charges",
+              "qty": 1,
+              "rate": 2250.0,
+              "amount": 2250.0
+            },
+            {
+              "name": "Operation theatre charges",
+              "qty": 2,
+              "rate": 13100.0,
+              "amount": 26200.0
+            },
+            {
+              "name": "Dietician consultation",
+              "qty": 2,
+              "rate": 300.0,
+              "amount": 600.0
+            }
+          ],
+          "total_amount": 46600.0
+        }
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [
+          0
+        ],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 6.42512309999438,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 453,
+          "completion_tokens": 9,
+          "latency_s": 0.949,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 373,
+          "completion_tokens": 334,
+          "latency_s": 5.468,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 826,
+      "completion_tokens": 343,
+      "cost_usd": null
+    },
+    {
+      "id": "g025",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {
+          "items": [
+            {
+              "name": "Anaesthesia charges",
+              "qty": 1,
+              "rate": 3850.0,
+              "amount": 3850.0
+            },
+            {
+              "name": "Surgical consumables",
+              "qty": 2,
+              "rate": 2700.0,
+              "amount": 5400.0
+            },
+            {
+              "name": "Room charges (general ward)",
+              "qty": 8,
+              "rate": 3300.0,
+              "amount": 26400.0
+            },
+            {
+              "name": "Doctor consultation",
+              "qty": 1,
+              "rate": 1250.0,
+              "amount": 1250.0
+            },
+            {
+              "name": "Ambulance charges",
+              "qty": 3,
+              "rate": 2450.0,
+              "amount": 7350.0
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": 1,
+              "rate": 850.0,
+              "amount": 850.0
+            },
+            {
+              "name": "IV fluids",
+              "qty": 2,
+              "rate": 200.0,
+              "amount": 400.0
+            }
+          ],
+          "total_amount": 45500.0
+        }
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [
+          0
+        ],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 7.314842700026929,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 439,
+          "completion_tokens": 9,
+          "latency_s": 1.601,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 359,
+          "completion_tokens": 299,
+          "latency_s": 5.045,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 798,
+      "completion_tokens": 308,
+      "cost_usd": null
+    },
+    {
+      "id": "g026",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {
+          "items": [
+            {
+              "name": "Doctor consultation",
+              "qty": 2,
+              "rate": 1050.0,
+              "amount": 2100.0
+            },
+            {
+              "name": "Laboratory tests",
+              "qty": 2,
+              "rate": 550.0,
+              "amount": 1100.0
+            },
+            {
+              "name": "Room charges (general ward)",
+              "qty": 3,
+              "rate": 3000.0,
+              "amount": 9000.0
+            },
+            {
+              "name": "Operation theatre charges",
+              "qty": 2,
+              "rate": 7250.0,
+              "amount": 14500.0
+            }
+          ],
+          "total_amount": 26700.0
+        }
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [
+          0
+        ],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 5.091061100014485,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 389,
+          "completion_tokens": 9,
+          "latency_s": 0.807,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 309,
+          "completion_tokens": 180,
+          "latency_s": 3.75,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 698,
+      "completion_tokens": 189,
+      "cost_usd": null
+    },
+    {
+      "id": "g027",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {
+          "items": [
+            {
+              "name": "Room charges (general ward)",
+              "qty": null,
+              "rate": null,
+              "amount": 7750.0
+            },
+            {
+              "name": "Anaesthesia charges",
+              "qty": null,
+              "rate": null,
+              "amount": 4300.0
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": null,
+              "rate": null,
+              "amount": 1300.0
+            },
+            {
+              "name": "Operation theatre charges",
+              "qty": null,
+              "rate": null,
+              "amount": 37500.0
+            },
+            {
+              "name": "Ultrasound abdomen",
+              "qty": null,
+              "rate": null,
+              "amount": 1900.0
+            },
+            {
+              "name": "IV fluids",
+              "qty": null,
+              "rate": null,
+              "amount": 700.0
+            },
+            {
+              "name": "Ambulance charges",
+              "qty": null,
+              "rate": null,
+              "amount": 7050.0
+            }
+          ],
+          "total_amount": 60500.0
+        }
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [
+          0
+        ],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 6.793510099989362,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 393,
+          "completion_tokens": 9,
+          "latency_s": 0.8,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 313,
+          "completion_tokens": 268,
+          "latency_s": 5.888,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 706,
+      "completion_tokens": 277,
+      "cost_usd": null
+    },
+    {
+      "id": "g028",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {
+          "items": [
+            {
+              "name": "ECG",
+              "qty": 3,
+              "rate": 400.0,
+              "amount": 1200.0
+            },
+            {
+              "name": "Laboratory tests",
+              "qty": 3,
+              "rate": 2550.0,
+              "amount": 7650.0
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": 1,
+              "rate": 550.0,
+              "amount": 550.0
+            },
+            {
+              "name": "X-ray chest PA view",
+              "qty": 1,
+              "rate": 650.0,
+              "amount": 650.0
+            }
+          ],
+          "total_amount": "Rs. 10,050.00"
+        }
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [
+          0
+        ],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 4.333231500000693,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 403,
+          "completion_tokens": 9,
+          "latency_s": 0.741,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 323,
+          "completion_tokens": 181,
+          "latency_s": 3.583,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 726,
+      "completion_tokens": 190,
+      "cost_usd": null
+    },
+    {
+      "id": "g029",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "discharge_summary"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Omar Dellacourt",
+          "date_of_birth": "09 Jan 1950",
+          "policy_number": null
+        },
+        "discharge": {
+          "diagnosis": "Cellulitis of right leg",
+          "admission_date": "17 Jun 2026",
+          "discharge_date": "21 Jun 2026",
+          "physician_name": "Dr. Riya Rookwell"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [
+          0
+        ],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.4867504999856465,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 416,
+          "completion_tokens": 9,
+          "latency_s": 1.183,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 327,
+          "completion_tokens": 34,
+          "latency_s": 1.258,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 304,
+          "completion_tokens": 56,
+          "latency_s": 1.295,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 1047,
+      "completion_tokens": 99,
+      "cost_usd": null
+    },
+    {
+      "id": "g030",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "discharge_summary",
+        "discharge_summary"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Ira Ashgrove",
+          "date_of_birth": null,
+          "policy_number": "TST-274897-F"
+        },
+        "discharge": {
+          "diagnosis": "Fracture of left distal radius",
+          "admission_date": "2026-03-08",
+          "discharge_date": "2026-03-09",
+          "physician_name": "Dr. Imran Brackenridge"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [
+          0,
+          1
+        ],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.4663871999946423,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 470,
+          "completion_tokens": 14,
+          "latency_s": 0.959,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 383,
+          "completion_tokens": 35,
+          "latency_s": 1.424,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 360,
+          "completion_tokens": 59,
+          "latency_s": 1.498,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 1213,
+      "completion_tokens": 108,
+      "cost_usd": null
+    },
+    {
+      "id": "g031",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "discharge_summary"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Kavya Hollowmere",
+          "date_of_birth": null,
+          "policy_number": "TST-148103-F"
+        },
+        "discharge": {
+          "diagnosis": "Type 2 diabetes mellitus with hyperglycaemia",
+          "admission_date": "11-08-2026",
+          "discharge_date": "12-08-2026",
+          "physician_name": "Dr. Kabir Quillfeather"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [
+          0
+        ],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.2696287000435404,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 414,
+          "completion_tokens": 9,
+          "latency_s": 0.868,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 302,
+          "completion_tokens": 63,
+          "latency_s": 1.19,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 325,
+          "completion_tokens": 35,
+          "latency_s": 1.39,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 1041,
+      "completion_tokens": 107,
+      "cost_usd": null
+    },
+    {
+      "id": "g032",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "discharge_summary"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Imran Brackenridge",
+          "date_of_birth": "05 Jan 1985",
+          "policy_number": null
+        },
+        "discharge": {
+          "diagnosis": "Acute gastroenteritis with dehydration",
+          "admission_date": "16 Apr 2026",
+          "discharge_date": "24 Apr 2026",
+          "physician_name": "Dr. Kabir Hollowmere"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [
+          0
+        ],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.744233300036285,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 416,
+          "completion_tokens": 9,
+          "latency_s": 0.793,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 304,
+          "completion_tokens": 56,
+          "latency_s": 1.204,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 327,
+          "completion_tokens": 34,
+          "latency_s": 1.255,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 1047,
+      "completion_tokens": 99,
+      "cost_usd": null
+    },
+    {
+      "id": "g033",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "discharge_summary"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": null,
+          "date_of_birth": null,
+          "policy_number": null
+        },
+        "discharge": {
+          "diagnosis": null,
+          "admission_date": null,
+          "discharge_date": null,
+          "physician_name": "Dr. Tara Wrenfield"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [
+          0
+        ],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.788400300021749,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 339,
+          "completion_tokens": 9,
+          "latency_s": 1.042,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 227,
+          "completion_tokens": 39,
+          "latency_s": 1.077,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 250,
+          "completion_tokens": 24,
+          "latency_s": 1.22,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 816,
+      "completion_tokens": 72,
+      "cost_usd": null
+    },
+    {
+      "id": "g034",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "discharge_summary"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Kavya Vesperline",
+          "date_of_birth": "25/07/2003",
+          "policy_number": "TST-528936-B"
+        },
+        "discharge": {
+          "diagnosis": "Acute appendicitis",
+          "admission_date": "21/08/2026",
+          "discharge_date": "27/08/2026",
+          "physician_name": "Dr. Sana Oakhaven"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [
+          0
+        ],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.442637600004673,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 434,
+          "completion_tokens": 9,
+          "latency_s": 0.809,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 322,
+          "completion_tokens": 56,
+          "latency_s": 1.238,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 345,
+          "completion_tokens": 42,
+          "latency_s": 1.622,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 1101,
+      "completion_tokens": 107,
+      "cost_usd": null
+    },
+    {
+      "id": "g035",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "discharge_summary"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Sana Thistlewood",
+          "date_of_birth": "March 21, 1994",
+          "policy_number": null
+        },
+        "discharge": {
+          "diagnosis": "Acute bronchitis",
+          "admission_date": "May 31, 2026",
+          "discharge_date": "June 08, 2026",
+          "physician_name": "Dr. Tara Oakhaven"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [
+          0
+        ],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 2.3505525999935344,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 421,
+          "completion_tokens": 9,
+          "latency_s": 0.907,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 309,
+          "completion_tokens": 57,
+          "latency_s": 1.251,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 332,
+          "completion_tokens": 36,
+          "latency_s": 1.432,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 1062,
+      "completion_tokens": 102,
+      "cost_usd": null
+    },
+    {
+      "id": "g036",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "prescription"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [
+          0
+        ],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.7808756000013091,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 353,
+          "completion_tokens": 8,
+          "latency_s": 0.773,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 353,
+      "completion_tokens": 8,
+      "cost_usd": null
+    },
+    {
+      "id": "g037",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "prescription"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [
+          0
+        ],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.9620640000212006,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 344,
+          "completion_tokens": 8,
+          "latency_s": 0.954,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 344,
+      "completion_tokens": 8,
+      "cost_usd": null
+    },
+    {
+      "id": "g038",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "prescription"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [
+          0
+        ],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.7473283999715932,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 351,
+          "completion_tokens": 8,
+          "latency_s": 0.74,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 351,
+      "completion_tokens": 8,
+      "cost_usd": null
+    },
+    {
+      "id": "g039",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "prescription"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [
+          0
+        ],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.4522285000421107,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 350,
+          "completion_tokens": 8,
+          "latency_s": 1.011,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 350,
+      "completion_tokens": 8,
+      "cost_usd": null
+    },
+    {
+      "id": "g040",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "prescription"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [
+          0
+        ],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.203920100000687,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 341,
+          "completion_tokens": 8,
+          "latency_s": 0.787,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 341,
+      "completion_tokens": 8,
+      "cost_usd": null
+    },
+    {
+      "id": "g041",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "prescription"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [
+          0
+        ],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.9894306999631226,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 355,
+          "completion_tokens": 8,
+          "latency_s": 0.981,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 355,
+      "completion_tokens": 8,
+      "cost_usd": null
+    },
+    {
+      "id": "g042",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "prescription"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [
+          0
+        ],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.8486522000166588,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 369,
+          "completion_tokens": 8,
+          "latency_s": 0.84,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 369,
+      "completion_tokens": 8,
+      "cost_usd": null
+    },
+    {
+      "id": "g043",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "investigation_report"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [
+          0
+        ],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.978049099969212,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 410,
+          "completion_tokens": 9,
+          "latency_s": 0.969,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 410,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g044",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "investigation_report",
+        "investigation_report"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [
+          0,
+          1
+        ],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.0019355000113137,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 476,
+          "completion_tokens": 14,
+          "latency_s": 0.993,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 476,
+      "completion_tokens": 14,
+      "cost_usd": null
+    },
+    {
+      "id": "g045",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "investigation_report"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [
+          0
+        ],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.8451281000161543,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 397,
+          "completion_tokens": 9,
+          "latency_s": 0.836,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 397,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g046",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "investigation_report"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [
+          0
+        ],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.8082495999988168,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 386,
+          "completion_tokens": 9,
+          "latency_s": 1.192,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 386,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g047",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "investigation_report"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [
+          0
+        ],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 1.3913666000007652,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 382,
+          "completion_tokens": 9,
+          "latency_s": 0.789,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 382,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g048",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "investigation_report"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [
+          0
+        ],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.8088964000344276,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 365,
+          "completion_tokens": 9,
+          "latency_s": 0.801,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 365,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g049",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "investigation_report"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [
+          0
+        ],
+        "cash_receipt": [],
+        "other": []
+      },
+      "latency_s": 0.7752412999980152,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 418,
+          "completion_tokens": 9,
+          "latency_s": 0.767,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 418,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g050",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cash_receipt"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [
+          0
+        ],
+        "other": []
+      },
+      "latency_s": 0.8819158999831416,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 311,
+          "completion_tokens": 9,
+          "latency_s": 0.874,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 311,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g051",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cash_receipt"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [
+          0
+        ],
+        "other": []
+      },
+      "latency_s": 0.7960705999867059,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 313,
+          "completion_tokens": 9,
+          "latency_s": 0.787,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 313,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g052",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cash_receipt"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [
+          0
+        ],
+        "other": []
+      },
+      "latency_s": 1.027736499963794,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 312,
+          "completion_tokens": 9,
+          "latency_s": 1.02,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 312,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g053",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cash_receipt"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [
+          0
+        ],
+        "other": []
+      },
+      "latency_s": 1.1752346999710426,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 310,
+          "completion_tokens": 9,
+          "latency_s": 0.72,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 310,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g054",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cash_receipt"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [
+          0
+        ],
+        "other": []
+      },
+      "latency_s": 1.535633300023619,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 309,
+          "completion_tokens": 9,
+          "latency_s": 1.146,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 309,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g055",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cash_receipt"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [
+          0
+        ],
+        "other": []
+      },
+      "latency_s": 0.7840550999972038,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 324,
+          "completion_tokens": 9,
+          "latency_s": 0.776,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 324,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g056",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "cash_receipt"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [
+          0
+        ],
+        "other": []
+      },
+      "latency_s": 0.7883687000139616,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 338,
+          "completion_tokens": 9,
+          "latency_s": 0.783,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 338,
+      "completion_tokens": 9,
+      "cost_usd": null
+    },
+    {
+      "id": "g057",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "other"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": [
+          0
+        ]
+      },
+      "latency_s": 0.746903299994301,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 271,
+          "completion_tokens": 7,
+          "latency_s": 0.743,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 271,
+      "completion_tokens": 7,
+      "cost_usd": null
+    },
+    {
+      "id": "g058",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "other"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": [
+          0
+        ]
+      },
+      "latency_s": 1.2960886000073515,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 288,
+          "completion_tokens": 7,
+          "latency_s": 1.29,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 288,
+      "completion_tokens": 7,
+      "cost_usd": null
+    },
+    {
+      "id": "g059",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "other"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": [
+          0
+        ]
+      },
+      "latency_s": 0.8282070999848656,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 245,
+          "completion_tokens": 7,
+          "latency_s": 0.821,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 245,
+      "completion_tokens": 7,
+      "cost_usd": null
+    },
+    {
+      "id": "g060",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "other"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": [
+          0
+        ]
+      },
+      "latency_s": 1.1373133000452071,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 271,
+          "completion_tokens": 7,
+          "latency_s": 0.769,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 271,
+      "completion_tokens": 7,
+      "cost_usd": null
+    },
+    {
+      "id": "g061",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "other"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": [
+          0
+        ]
+      },
+      "latency_s": 0.9952593999914825,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 290,
+          "completion_tokens": 7,
+          "latency_s": 0.8,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 290,
+      "completion_tokens": 7,
+      "cost_usd": null
+    },
+    {
+      "id": "g062",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "other"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": [
+          0
+        ]
+      },
+      "latency_s": 0.902900299988687,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 245,
+          "completion_tokens": 7,
+          "latency_s": 0.897,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 245,
+      "completion_tokens": 7,
+      "cost_usd": null
+    },
+    {
+      "id": "g063",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "other"
+      ],
+      "outputs": {
+        "id": {},
+        "discharge": {},
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": null,
+        "discharge": null,
+        "bill": null
+      },
+      "classification": {
+        "claim_forms": [],
+        "cheque_or_bank_details": [],
+        "identity_document": [],
+        "itemized_bill": [],
+        "discharge_summary": [],
+        "prescription": [],
+        "investigation_report": [],
+        "cash_receipt": [],
+        "other": [
+          0
+        ]
+      },
+      "latency_s": 0.8359777000150643,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 348,
+          "completion_tokens": 7,
+          "latency_s": 0.828,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 348,
+      "completion_tokens": 7,
+      "cost_usd": null
+    },
+    {
+      "id": "g064",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms",
+        "other",
+        "identity_document",
+        "prescription",
+        "investigation_report",
+        "cheque_or_bank_details",
+        "cash_receipt",
+        "discharge_summary",
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Leela Oakhaven",
+          "date_of_birth": "24 Oct 1989",
+          "policy_number": "TST-601088-H"
+        },
+        "discharge": {
+          "diagnosis": "Dengue fever",
+          "admission_date": "15 Oct 2026",
+          "discharge_date": "19 Oct 2026",
+          "physician_name": "Dr. Dev Brackenridge"
+        },
+        "bill": {
+          "items": [
+            {
+              "name": "Blood transfusion charges",
+              "qty": 1,
+              "rate": 2500,
+              "amount": 2500
+            },
+            {
+              "name": "X-ray chest PA view",
+              "qty": 3,
+              "rate": 550,
+              "amount": 1650
+            },
+            {
+              "name": "Ultrasound abdomen",
+              "qty": 2,
+              "rate": 1100,
+              "amount": 2200
+            },
+            {
+              "name": "Anaesthesia charges",
+              "qty": 1,
+              "rate": 5650,
+              "amount": 5650
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": 2,
+              "rate": 700,
+              "amount": 1400
+            },
+            {
+              "name": "ECG",
+              "qty": 2,
+              "rate": 350,
+              "amount": 700
+            },
+            {
+              "name": "Dietician consultation",
+              "qty": 3,
+              "rate": 300,
+              "amount": 900
+            }
+          ],
+          "total_amount": 15000
+        }
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [
+          5
+        ],
+        "identity_document": [
+          2
+        ],
+        "itemized_bill": [
+          8
+        ],
+        "discharge_summary": [
+          7
+        ],
+        "prescription": [
+          3
+        ],
+        "investigation_report": [
+          4
+        ],
+        "cash_receipt": [
+          6
+        ],
+        "other": [
+          1
+        ]
+      },
+      "latency_s": 7.01470669999253,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 1096,
+          "completion_tokens": 41,
+          "latency_s": 1.38,
+          "error": null
+        },
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 440,
+          "completion_tokens": 9,
+          "latency_s": 0.864,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 512,
+          "completion_tokens": 40,
+          "latency_s": 1.408,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 293,
+          "completion_tokens": 53,
+          "latency_s": 1.624,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 360,
+          "completion_tokens": 268,
+          "latency_s": 4.758,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 2701,
+      "completion_tokens": 411,
+      "cost_usd": null
+    },
+    {
+      "id": "g065",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms",
+        "other",
+        "identity_document",
+        "prescription",
+        "investigation_report",
+        "cheque_or_bank_details",
+        "cash_receipt",
+        "discharge_summary",
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Farhan Hollowmere",
+          "date_of_birth": "03 Jan 1986",
+          "policy_number": "TST-981543-F"
+        },
+        "discharge": {
+          "diagnosis": "Dengue fever",
+          "admission_date": "26 Mar 2026",
+          "discharge_date": "29 Mar 2026",
+          "physician_name": "Dr. Imran Fenwhistle"
+        },
+        "bill": {}
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [
+          5
+        ],
+        "identity_document": [
+          2
+        ],
+        "itemized_bill": [
+          8
+        ],
+        "discharge_summary": [
+          7
+        ],
+        "prescription": [
+          3
+        ],
+        "investigation_report": [
+          4
+        ],
+        "cash_receipt": [
+          6
+        ],
+        "other": [
+          1
+        ]
+      },
+      "latency_s": 248.70480820001103,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 1070,
+          "completion_tokens": 41,
+          "latency_s": 1.258,
+          "error": null
+        },
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 417,
+          "completion_tokens": 9,
+          "latency_s": 0.994,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 296,
+          "completion_tokens": 54,
+          "latency_s": 1.301,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 498,
+          "completion_tokens": 39,
+          "latency_s": 1.708,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 337,
+          "completion_tokens": 16384,
+          "latency_s": 246.075,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 2618,
+      "completion_tokens": 16527,
+      "cost_usd": null
+    },
+    {
+      "id": "g066",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms",
+        "other",
+        "identity_document",
+        "prescription",
+        "investigation_report",
+        "investigation_report",
+        "cheque_or_bank_details",
+        "cash_receipt",
+        "discharge_summary",
+        "discharge_summary",
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Ira Ashgrove",
+          "date_of_birth": "08/01/1950",
+          "policy_number": "TST-177639-C"
+        },
+        "discharge": {
+          "diagnosis": "Acute appendicitis",
+          "admission_date": "11/04/2026",
+          "discharge_date": "16/04/2026",
+          "physician_name": "Dr. Arjun Penhallow"
+        },
+        "bill": {
+          "items": [
+            {
+              "name": "Pharmacy",
+              "qty": 3,
+              "rate": 450.0,
+              "amount": 1350.0
+            },
+            {
+              "name": "Ultrasound abdomen",
+              "qty": 2,
+              "rate": 1600.0,
+              "amount": 3200.0
+            },
+            {
+              "name": "IV fluids",
+              "qty": 3,
+              "rate": 300.0,
+              "amount": 900.0
+            },
+            {
+              "name": "Physiotherapy session",
+              "qty": 3,
+              "rate": 650.0,
+              "amount": 1950.0
+            },
+            {
+              "name": "Anaesthesia charges",
+              "qty": 3,
+              "rate": 2650.0,
+              "amount": 7950.0
+            },
+            {
+              "name": "Laboratory tests",
+              "qty": 1,
+              "rate": 850.0,
+              "amount": 850.0
+            },
+            {
+              "name": "Nursing charges",
+              "qty": 5,
+              "rate": 600.0,
+              "amount": 3000.0
+            }
+          ],
+          "total_amount": 19200.0
+        }
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [
+          6
+        ],
+        "identity_document": [
+          2
+        ],
+        "itemized_bill": [
+          10
+        ],
+        "discharge_summary": [
+          8,
+          9
+        ],
+        "prescription": [
+          3
+        ],
+        "investigation_report": [
+          4,
+          5
+        ],
+        "cash_receipt": [
+          7
+        ],
+        "other": [
+          1
+        ]
+      },
+      "latency_s": 8.970673299976625,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 949,
+          "completion_tokens": 41,
+          "latency_s": 1.642,
+          "error": null
+        },
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 680,
+          "completion_tokens": 19,
+          "latency_s": 1.395,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 367,
+          "completion_tokens": 56,
+          "latency_s": 1.463,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 579,
+          "completion_tokens": 41,
+          "latency_s": 1.848,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 353,
+          "completion_tokens": 293,
+          "latency_s": 5.916,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 2928,
+      "completion_tokens": 450,
+      "cost_usd": null
+    },
+    {
+      "id": "g067",
+      "status": "ok",
+      "error": null,
+      "pred_pages": [
+        "claim_forms",
+        "other",
+        "other",
+        "other",
+        "identity_document",
+        "prescription",
+        "investigation_report",
+        "investigation_report",
+        "cheque_or_bank_details",
+        "cash_receipt",
+        "discharge_summary",
+        "discharge_summary",
+        "itemized_bill",
+        "itemized_bill"
+      ],
+      "outputs": {
+        "id": {
+          "patient_name": "Kavya Dellacourt",
+          "date_of_birth": "19-04-1952",
+          "policy_number": "TST-201801-A"
+        },
+        "discharge": {
+          "diagnosis": "Cellulitis of right leg",
+          "admission_date": "17-09-2026",
+          "discharge_date": "22-09-2026",
+          "physician_name": "Dr. Vikram Hollowmere"
+        },
+        "bill": {
+          "items": [
+            {
+              "name": "Dietician consultation",
+              "qty": 3,
+              "rate": 550,
+              "amount": 1650
+            },
+            {
+              "name": "Laboratory tests",
+              "qty": 2,
+              "rate": 2800,
+              "amount": 5600
+            },
+            {
+              "name": "IV fluids",
+              "qty": 3,
+              "rate": 400,
+              "amount": 1200
+            },
+            {
+              "name": "Nursing charges",
+              "qty": 5,
+              "rate": 550,
+              "amount": 2750
+            },
+            {
+              "name": "Ambulance charges",
+              "qty": 1,
+              "rate": 1400,
+              "amount": 1400
+            },
+            {
+              "name": "Room charges (general ward)",
+              "qty": 5,
+              "rate": 2300,
+              "amount": 11500
+            }
+          ],
+          "total_amount": 24100
+        }
+      },
+      "agent_calls": {
+        "id": "ok",
+        "discharge": "ok",
+        "bill": "ok"
+      },
+      "classification": {
+        "claim_forms": [
+          0
+        ],
+        "cheque_or_bank_details": [
+          8
+        ],
+        "identity_document": [
+          4
+        ],
+        "itemized_bill": [
+          12,
+          13
+        ],
+        "discharge_summary": [
+          10,
+          11
+        ],
+        "prescription": [
+          5
+        ],
+        "investigation_report": [
+          6,
+          7
+        ],
+        "cash_receipt": [
+          9
+        ],
+        "other": [
+          1,
+          2,
+          3
+        ]
+      },
+      "latency_s": 9.074589300027583,
+      "llm_calls": [
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 927,
+          "completion_tokens": 35,
+          "latency_s": 1.654,
+          "error": null
+        },
+        {
+          "name": "segregator",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 856,
+          "completion_tokens": 36,
+          "latency_s": 2.174,
+          "error": null
+        },
+        {
+          "name": "id_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 581,
+          "completion_tokens": 42,
+          "latency_s": 1.437,
+          "error": null
+        },
+        {
+          "name": "discharge_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 362,
+          "completion_tokens": 57,
+          "latency_s": 1.455,
+          "error": null
+        },
+        {
+          "name": "bill_agent",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 395,
+          "completion_tokens": 233,
+          "latency_s": 4.214,
+          "error": null
+        }
+      ],
+      "prompt_tokens": 3121,
+      "completion_tokens": 403,
+      "cost_usd": null
+    }
+  ],
+  "gate": {
+    "baseline": "baseline.json",
+    "failures": []
+  }
+}

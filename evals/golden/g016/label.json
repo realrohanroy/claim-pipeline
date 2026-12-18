@@ -1,0 +1,26 @@
+{
+  "id": "g016",
+  "split": "golden",
+  "label_version": 2,
+  "description": "identity_document, 1 page(s)",
+  "tags": [
+    "normal"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Nisha Dellacourt",
+      "date_of_birth": "1991-07-27",
+      "policy_number": "TST-964019-C"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

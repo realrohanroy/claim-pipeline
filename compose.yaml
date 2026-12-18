@@ -1,0 +1,22 @@
+# docker compose up --build    then    curl localhost:8000/ready
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    # Settings come from .env if present, else from the shell (names only listed here: no values).
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PORT=8000
+      - API_KEYS
+      - AUTH_DISABLED
+      - LLM_API_KEY
+      - OPENAI_API_KEY
+      - LLM_MODEL
+      - LLM_BASE_URL
+      - LANGSMITH_TRACING
+      - LANGSMITH_API_KEY
+      - LANGSMITH_PROJECT
+    restart: unless-stopped

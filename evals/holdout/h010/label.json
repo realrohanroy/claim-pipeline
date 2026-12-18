@@ -1,0 +1,88 @@
+{
+  "id": "h010",
+  "split": "holdout",
+  "label_version": 2,
+  "description": "itemized_bill, 2 page(s)",
+  "tags": [
+    "normal",
+    "multi_page"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Doctor consultation",
+          "amount": 1300.0
+        },
+        {
+          "name": "Operation theatre charges",
+          "amount": 34200.0
+        },
+        {
+          "name": "X-ray chest PA view",
+          "amount": 800.0
+        },
+        {
+          "name": "Dietician consultation",
+          "amount": 400.0
+        },
+        {
+          "name": "Blood transfusion charges",
+          "amount": 5700.0
+        },
+        {
+          "name": "Anaesthesia charges",
+          "amount": 5600.0
+        },
+        {
+          "name": "ECG",
+          "amount": 700.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 1400.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 24800.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 6450.0
+        },
+        {
+          "name": "IV fluids",
+          "amount": 700.0
+        },
+        {
+          "name": "Pharmacy",
+          "amount": 1650.0
+        },
+        {
+          "name": "Nursing charges",
+          "amount": 6800.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 2400.0
+        }
+      ],
+      "total_amount": 92900.0
+    }
+  }
+}

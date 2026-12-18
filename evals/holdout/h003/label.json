@@ -1,0 +1,27 @@
+{
+  "id": "h003",
+  "split": "holdout",
+  "label_version": 2,
+  "description": "identity_document, hard case: lookalike",
+  "tags": [
+    "hard",
+    "lookalike"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Leela Corvane",
+      "date_of_birth": "1990-11-06",
+      "policy_number": "TST-209615-C"
+    },
+    "discharge": null,
+    "bill": null
+  }
+}

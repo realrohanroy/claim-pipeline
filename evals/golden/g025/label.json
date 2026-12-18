@@ -1,0 +1,55 @@
+{
+  "id": "g025",
+  "split": "golden",
+  "label_version": 2,
+  "description": "itemized_bill, 1 page(s), hard case: scan_clean",
+  "tags": [
+    "hard",
+    "scan_clean"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "clean"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "Anaesthesia charges",
+          "amount": 3850.0
+        },
+        {
+          "name": "Surgical consumables",
+          "amount": 5400.0
+        },
+        {
+          "name": "Room charges (general ward)",
+          "amount": 26400.0
+        },
+        {
+          "name": "Doctor consultation",
+          "amount": 1250.0
+        },
+        {
+          "name": "Ambulance charges",
+          "amount": 7350.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 850.0
+        },
+        {
+          "name": "IV fluids",
+          "amount": 400.0
+        }
+      ],
+      "total_amount": 45500.0
+    }
+  }
+}

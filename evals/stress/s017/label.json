@@ -1,0 +1,65 @@
+{
+  "id": "s017",
+  "split": "stress",
+  "label_version": 2,
+  "description": "itemized bill with no total printed",
+  "tags": [
+    "stress",
+    "missing_total"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": {
+      "items": [
+        {
+          "name": "IV fluids",
+          "amount": 900.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 3900.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 1050.0
+        },
+        {
+          "name": "Anaesthesia charges",
+          "amount": 15600.0
+        },
+        {
+          "name": "Nursing charges",
+          "amount": 6800.0
+        },
+        {
+          "name": "ECG",
+          "amount": 600.0
+        },
+        {
+          "name": "Dietician consultation",
+          "amount": 650.0
+        },
+        {
+          "name": "Ambulance charges",
+          "amount": 1550.0
+        }
+      ],
+      "total_amount": null
+    }
+  },
+  "review_expected": {
+    "flags": [
+      "itemized_bill.total_amount"
+    ],
+    "checks_fail": []
+  }
+}

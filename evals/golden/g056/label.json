@@ -1,0 +1,23 @@
+{
+  "id": "g056",
+  "split": "golden",
+  "label_version": 2,
+  "description": "cash_receipt, 1 page(s), hard case: lookalike",
+  "tags": [
+    "hard",
+    "lookalike"
+  ],
+  "smoke": true,
+  "pages": [
+    {
+      "page": 0,
+      "type": "cash_receipt",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": null,
+    "discharge": null,
+    "bill": null
+  }
+}

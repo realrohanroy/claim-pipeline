@@ -1,0 +1,32 @@
+{
+  "id": "g035",
+  "split": "golden",
+  "label_version": 2,
+  "description": "discharge_summary, 1 page(s), hard case: lookalike",
+  "tags": [
+    "hard",
+    "lookalike"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Sana Thistlewood",
+      "date_of_birth": "1994-03-21",
+      "policy_number": null
+    },
+    "discharge": {
+      "diagnosis": "Acute bronchitis",
+      "admission_date": "2026-05-31",
+      "discharge_date": "2026-06-08",
+      "physician_name": "Dr. Tara Oakhaven"
+    },
+    "bill": null
+  }
+}

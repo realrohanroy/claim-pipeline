@@ -1,0 +1,116 @@
+{
+  "id": "h015",
+  "split": "holdout",
+  "label_version": 2,
+  "description": "claim bundle, 12 pages",
+  "tags": [
+    "bundle",
+    "over_10_pages",
+    "scanned_pages"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "claim_forms",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "other",
+      "scanned": "no"
+    },
+    {
+      "page": 2,
+      "type": "identity_document",
+      "scanned": "no"
+    },
+    {
+      "page": 3,
+      "type": "prescription",
+      "scanned": "no"
+    },
+    {
+      "page": 4,
+      "type": "investigation_report",
+      "scanned": "no"
+    },
+    {
+      "page": 5,
+      "type": "investigation_report",
+      "scanned": "no"
+    },
+    {
+      "page": 6,
+      "type": "cheque_or_bank_details",
+      "scanned": "no"
+    },
+    {
+      "page": 7,
+      "type": "cash_receipt",
+      "scanned": "no"
+    },
+    {
+      "page": 8,
+      "type": "discharge_summary",
+      "scanned": "clean"
+    },
+    {
+      "page": 9,
+      "type": "discharge_summary",
+      "scanned": "clean"
+    },
+    {
+      "page": 10,
+      "type": "itemized_bill",
+      "scanned": "no"
+    },
+    {
+      "page": 11,
+      "type": "itemized_bill",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Kavya Ashgrove",
+      "date_of_birth": "1980-10-04",
+      "policy_number": "TST-112074-C"
+    },
+    "discharge": {
+      "diagnosis": "Acute gastroenteritis with dehydration",
+      "admission_date": "2026-09-20",
+      "discharge_date": "2026-09-21",
+      "physician_name": "Dr. Asha Marrowind"
+    },
+    "bill": {
+      "items": [
+        {
+          "name": "ECG",
+          "amount": 900.0
+        },
+        {
+          "name": "Dietician consultation",
+          "amount": 450.0
+        },
+        {
+          "name": "Ultrasound abdomen",
+          "amount": 1000.0
+        },
+        {
+          "name": "Blood transfusion charges",
+          "amount": 8850.0
+        },
+        {
+          "name": "Laboratory tests",
+          "amount": 3000.0
+        },
+        {
+          "name": "Physiotherapy session",
+          "amount": 2550.0
+        }
+      ],
+      "total_amount": 16750.0
+    }
+  }
+}

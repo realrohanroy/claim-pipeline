@@ -1,0 +1,45 @@
+{
+  "id": "s013",
+  "split": "stress",
+  "label_version": 2,
+  "description": "ID card and discharge summary, date of birth after admission",
+  "tags": [
+    "stress",
+    "birth_after_admission"
+  ],
+  "smoke": false,
+  "pages": [
+    {
+      "page": 0,
+      "type": "identity_document",
+      "scanned": "no"
+    },
+    {
+      "page": 1,
+      "type": "discharge_summary",
+      "scanned": "no"
+    }
+  ],
+  "expected": {
+    "id": {
+      "patient_name": "Meera Brackenridge",
+      "date_of_birth": "2027-03-28",
+      "policy_number": "TST-260891-A"
+    },
+    "discharge": {
+      "diagnosis": "Fracture of left distal radius",
+      "admission_date": "2026-09-24",
+      "discharge_date": "2026-09-27",
+      "physician_name": "Dr. Farhan Sablecrest"
+    },
+    "bill": null
+  },
+  "review_expected": {
+    "flags": [
+      "id.date_of_birth"
+    ],
+    "checks_fail": [
+      "birth_before_admission"
+    ]
+  }
+}

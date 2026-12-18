@@ -1,8 +1,11 @@
-from openai import OpenAI
-import json
+import logging
 
-import os
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+from services import llm
+from services.config import get_settings
+from services.errors import LLMResponseError, error_record
+from services.text import excerpt as _page_excerpt
+
+logger = logging.getLogger(__name__)
 
 CATEGORIES = [
     "claim_forms",
@@ -16,91 +19,88 @@ CATEGORIES = [
     "other"
 ]
 
-
-
-
-
-
-def llm_segregator(pages: list) -> dict:
-    classification = {key: [] for key in CATEGORIES}
-
-    # 🔥 Build input (LIMIT to 10 pages to avoid overload)
-    input_text = ""
-    for page in pages[:10]:
-        input_text += f"\nPage {page['page_number']}:\n{page['text'][:800]}\n"
-
-    prompt = f"""
+PROMPT = """
 You are a medical document classification system.
 
+Below are {n} pages from a health insurance claim, numbered 1 to {n}.
 Classify EACH page into ONE category:
 
-- claim_forms
-- cheque_or_bank_details
-- identity_document
-- itemized_bill
-- discharge_summary
-- prescription
-- investigation_report
-- cash_receipt
-- other
+- claim_forms: an insurance claim or reimbursement form filled in by the insured
+- cheque_or_bank_details: a cheque, cancelled cheque or bank account details for payment
+- identity_document: a card that identifies the patient, including government ID cards and health insurance member cards or e-cards
+- itemized_bill: a hospital bill listing individual charges
+- discharge_summary: the hospital's summary of an admission, written at discharge
+- prescription: a doctor's prescription for medicines
+- investigation_report: lab or imaging test results
+- cash_receipt: a receipt acknowledging a payment
+- other: anything else (letters, notices, blank pages, price lists)
 
 Rules:
-- Every page MUST be classified
-- Return ONLY JSON
-- Do NOT skip any page
+- Return exactly {n} categories, one per page, in page order
+- Use only the category names above
 
-Return format:
-{{
-  "claim_forms": [],
-  "cheque_or_bank_details": [],
-  "identity_document": [],
-  "itemized_bill": [],
-  "discharge_summary": [],
-  "prescription": [],
-  "investigation_report": [],
-  "cash_receipt": [],
-  "other": []
-}}
-Return ONLY page numbers as integers (e.g., 0,1,2). Do NOT return "Page 0".
-Text:
+Return ONLY JSON in this format:
+{{"categories": ["<category of page 1>", "<category of page 2>", ...]}}
+
+Pages:
 {input_text}
 """
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0
+
+def _classify_batch(batch: list, token_budget: int) -> dict:
+    """Classify one batch; returns {category: [page numbers]} for pages in this batch only.
+
+    The model returns one category per page in order, and pages are matched
+    by position. Asking it to repeat page numbers was unreliable: it sometimes
+    counted from 1, and those pages were lost.
+    """
+    n = len(batch)
+    input_text = "".join(
+        f"\n--- Page {k} of {n} ---\n{_page_excerpt(page['text'], token_budget)}\n"
+        for k, page in enumerate(batch, 1)
     )
+    result = llm.chat_json(PROMPT.format(n=n, input_text=input_text), name="segregator")
+    numbers = [page["page_number"] for page in batch]
+    categories = result.get("categories")
+    if not isinstance(categories, list) or len(categories) != n:
+        got = len(categories) if isinstance(categories, list) else "no"
+        raise LLMResponseError(f"expected {n} categories, got {got}", stage="segregator")
 
-    content = response.choices[0].message.content.strip()
+    out = {}
+    for number, category in zip(numbers, categories):
+        if category not in CATEGORIES:
+            logger.warning("unknown category", extra={"page": number})
+            continue  # falls through to "other"
+        out.setdefault(category, []).append(number)
+    return out
 
-    # 🔥 CLEAN markdown JSON if present
-    if content.startswith("```"):
-        content = content.split("```")[1]
-        if content.startswith("json"):
-            content = content[4:]
-        content = content.strip()
 
-    try:
-        result = json.loads(content)
-    except:
-        return classification
+def llm_segregator(pages: list, errors: list | None = None) -> dict:
+    """Classify every page, in batches, into one of CATEGORIES.
 
-    # 🔥 Direct assignment (correct logic)
-    for category in CATEGORIES:
-        if category in result:
-            classification[category] = result[category]
+    A batch whose reply is unusable goes to "other" and, when `errors` is
+    given, is recorded there; pages the model skips also go to "other", so no
+    page silently disappears. A failed provider call (LLMCallError) is raised:
+    without a classification nothing else can run.
+    """
+    settings = get_settings()
+    classification = {key: [] for key in CATEGORIES}
+    size = max(1, settings.segregator_batch_pages)
 
-    # 🔥 Ensure no page is missed
-    all_pages = {page["page_number"] for page in pages}
-    classified_pages = set()
+    for start in range(0, len(pages), size):
+        batch = pages[start:start + size]
+        try:
+            batch_result = _classify_batch(batch, settings.segregator_page_tokens)
+        except LLMResponseError as exc:
+            numbers = [p["page_number"] for p in batch]
+            logger.warning("segregator batch unusable", extra={"pages": numbers, "error_code": exc.code})
+            if errors is not None:
+                errors.append(error_record(exc, pages=numbers))
+            continue
+        for category, numbers in batch_result.items():
+            classification[category].extend(numbers)
 
-    for pages_list in classification.values():
-        classified_pages.update(pages_list)
-
-    missing_pages = all_pages - classified_pages
-
-    if missing_pages:
-        classification["other"].extend(list(missing_pages))
-
+    classified = {n for numbers in classification.values() for n in numbers}
+    missing = [page["page_number"] for page in pages if page["page_number"] not in classified]
+    classification["other"].extend(missing)
     return classification
