@@ -10,6 +10,8 @@ services:
         required: false
     environment:
       - PORT=8000
+      - API_KEYS
+      - AUTH_DISABLED
       - LLM_API_KEY
       - OPENAI_API_KEY
       - LLM_MODEL

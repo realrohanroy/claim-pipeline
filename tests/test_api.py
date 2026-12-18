@@ -8,8 +8,23 @@ from services import pdf_loader
 from test_nodes import BILL_REPLY, DISCHARGE_REPLY, ID_REPLY
 
 
+API_KEY = "test-key-0123456789"
+
+
+@pytest.fixture(autouse=True)
+def api_keys(monkeypatch):
+    monkeypatch.setenv("API_KEYS", f"older-key,{API_KEY}")
+    monkeypatch.delenv("AUTH_DISABLED", raising=False)
+
+
 @pytest.fixture
 def client():
+    return TestClient(app, headers={"X-API-Key": API_KEY})
+
+
+@pytest.fixture
+def anon():
+    """A client that sends no API key."""
     return TestClient(app)
 
 
@@ -160,9 +175,11 @@ def test_ready_reports_missing_pieces(client, monkeypatch):
     monkeypatch.delenv("LLM_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setenv("TESSERACT_CMD", "no-such-tesseract-binary")
+    monkeypatch.delenv("API_KEYS")
     resp = client.get("/ready")
     assert resp.status_code == 503
-    assert resp.json() == {"status": "not_ready", "checks": {"tesseract": False, "llm_api_key": False}}
+    assert resp.json() == {"status": "not_ready",
+                           "checks": {"tesseract": False, "llm_api_key": False, "api_keys": False}}
 
 
 def test_tracing_is_off_by_default_and_hides_content_when_on(monkeypatch):
@@ -180,3 +197,60 @@ def test_tracing_is_off_by_default_and_hides_content_when_on(monkeypatch):
     monkeypatch.delenv("LANGSMITH_HIDE_OUTPUTS", raising=False)
     tracing.configure_tracing()
     assert os.environ["LANGSMITH_HIDE_INPUTS"] == "true" and os.environ["LANGSMITH_HIDE_OUTPUTS"] == "true"
+
+
+# ---------------------------------------------------------------- API keys
+
+def _upload(pdf):
+    return {"data": {"claim_id": "CLM-1"}, "files": {"file": ("claim.pdf", pdf, "application/pdf")}}
+
+
+def test_missing_key_is_401_and_nothing_runs(anon, claim_pdf, replies):
+    resp = anon.post("/api/process", **_upload(claim_pdf))
+    assert resp.status_code == 401
+    assert resp.json()["detail"]["code"] == "missing_api_key"
+    assert resp.headers["WWW-Authenticate"] == "Bearer"
+    assert replies.calls == []
+
+
+def test_wrong_key_is_401(anon, claim_pdf, replies):
+    resp = anon.post("/api/process", headers={"X-API-Key": "nope"}, **_upload(claim_pdf))
+    assert resp.status_code == 401 and resp.json()["detail"]["code"] == "invalid_api_key"
+    assert replies.calls == []
+
+
+@pytest.mark.parametrize("headers", [{"X-API-Key": "older-key"}, {"Authorization": f"Bearer {API_KEY}"}])
+def test_any_configured_key_works_in_either_header(anon, claim_pdf, replies, headers):
+    assert anon.post("/api/process", headers=headers, **_upload(claim_pdf)).status_code == 200
+
+
+def test_auth_is_checked_before_the_upload(anon, replies):
+    resp = anon.post("/api/process", **_upload(b"not a pdf"))
+    assert resp.status_code == 401
+
+
+def test_no_keys_configured_fails_closed(anon, claim_pdf, replies, monkeypatch):
+    monkeypatch.delenv("API_KEYS")
+    resp = anon.post("/api/process", **_upload(claim_pdf))
+    assert resp.status_code == 503 and resp.json()["detail"]["code"] == "auth_not_configured"
+    assert replies.calls == []
+
+
+def test_auth_can_be_disabled_on_purpose(anon, claim_pdf, replies, monkeypatch):
+    monkeypatch.delenv("API_KEYS")
+    monkeypatch.setenv("AUTH_DISABLED", "true")
+    assert anon.post("/api/process", **_upload(claim_pdf)).status_code == 200
+
+
+def test_health_needs_no_key(anon):
+    assert anon.get("/health").status_code == 200
+
+
+def test_key_never_appears_in_logs(client, claim_pdf, replies, capsys):
+    from services.logs import configure_logging
+
+    configure_logging()
+    client.post("/api/process", **_upload(claim_pdf))
+    err = capsys.readouterr().err
+    assert API_KEY not in err
+    assert '"key_id"' in err

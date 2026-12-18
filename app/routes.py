@@ -2,10 +2,11 @@ import re
 import shutil
 
 import pytesseract
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 
 from graph.workflow import build_graph
+from services.auth import auth_disabled, configured_keys, require_api_key
 from services.config import get_settings
 from services.errors import LLMCallError, PDFReadError, error_record
 from services.pdf_loader import extract_pages_from_pdf
@@ -40,7 +41,7 @@ def _read_upload(file: UploadFile) -> bytes:
     return data
 
 
-@router.post("/api/process")
+@router.post("/api/process", dependencies=[Depends(require_api_key)])
 def process_claim(claim_id: str = Form(...), file: UploadFile = File(...)):
     """Classify and extract a claim PDF.
 
@@ -71,12 +72,13 @@ def health():
 
 @router.get("/ready")
 def ready():
-    """Readiness: what a claim needs is in place (OCR binary, an LLM key). Does not call the LLM."""
+    """Readiness: what a claim needs is in place (OCR binary, an LLM key, client API keys). Does not call the LLM."""
     settings = get_settings()
     tesseract = settings.tesseract_cmd or pytesseract.pytesseract.tesseract_cmd
     checks = {
         "tesseract": bool(shutil.which(tesseract)),
         "llm_api_key": settings.llm_api_key is not None,
+        "api_keys": bool(configured_keys()) or auth_disabled(),
     }
     ok = all(checks.values())
     return JSONResponse(status_code=200 if ok else 503, content={"status": "ready" if ok else "not_ready", "checks": checks})
