@@ -1,17 +1,17 @@
 {
-  "_note": "Fill in from the provider's pricing page before trusting any cost number. Cost is reported only for models with both prices set.",
+  "_note": "Prices in USD per 1 million tokens, standard API pricing. Both models are deprecated.",
   "models": {
     "gpt-4o-mini": {
-      "input_per_1m_usd": null,
-      "output_per_1m_usd": null,
-      "source": "",
-      "checked_on": ""
+      "input_per_1m_usd": 0.25,
+      "output_per_1m_usd": 1.00,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checked_on": "2026-12-17"
     },
     "gpt-4o": {
-      "input_per_1m_usd": null,
-      "output_per_1m_usd": null,
-      "source": "",
-      "checked_on": ""
+      "input_per_1m_usd": 4.25,
+      "output_per_1m_usd": 17.00,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checked_on": "2026-12-17"
     }
   }
 }
